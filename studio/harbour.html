@@ -15,7 +15,7 @@ html,body{height:100%;background:#0E0F12;font-family:-apple-system,BlinkMacSyste
 #track{position:absolute;top:0;left:0;height:100%;width:300%;transition:transform .7s var(--ease);will-change:transform}
 #track.drag{transition:none}
 #fieldWrap{position:absolute;inset:-40px;overflow:hidden}
-#fx{position:absolute;top:0;left:0;width:33.3333%;height:100%;pointer-events:none;transition:transform .7s var(--ease);will-change:transform}
+#fx{position:absolute;top:0;left:-33.3333%;width:66.6666%;height:100%;pointer-events:none;opacity:0;transition:transform .7s var(--ease),opacity .7s var(--ease);will-change:transform,opacity}
 #track.drag #fx{transition:none}
 #fieldCv{position:absolute;inset:0;width:100%;height:100%;filter:blur(12px)}
 #grain{position:absolute;inset:0;opacity:.42;mix-blend-mode:overlay;pointer-events:none;background-size:256px 256px}
@@ -264,7 +264,7 @@ var P2=[
  T2('Nordic dusk','Twilight','#D4DCE6','#B6CEC2','#8EA6CE','#4A5E8C')];
 P=P2.concat(P);
 
-function V(n,neu,main,deep,mist,acc,comp,ak,sat){ const p=T(n,'Harbour',neu,main,deep,mist,acc,'n',ak); if(sat)p.sat=sat; if(acc!=='#FFFFFF')p.fx={c:acc,a:Math.min(.85,.58*(ak==null?1:ak))}; return p; }
+function V(n,neu,main,deep,mist,acc,comp,ak,sat){ const p=T(n,'Harbour',neu,main,deep,mist,acc,'n',ak); if(sat)p.sat=sat; if(acc!=='#FFFFFF')p.fx={c:acc,k:(ak==null?1:ak)}; return p; }
 NEU.tide=[['#EEF1F4','#DCE2E9','#C8D1DC'],['#E8ECF1','#D2DAE4','#B6C3D3'],['#D6DDE6','#B9C5D3','#93A5BC'],['#C7D0DB','#A6B4C6','#7D92AD']];
 NEU.sea=[['#F1F4F5','#E0E8EA','#CCD9DD'],['#ECF1F3','#D6E2E5','#BDD0D6'],['#DDE7EA','#C2D4D9','#9FBAC2'],['#D2DEE2','#B2C8CF','#8CABB5']];
 P=[
@@ -304,10 +304,12 @@ function stage(p){ const e=$('stage'); if(!STAGE){ e.style.background='none'; re
   'linear-gradient(180deg,'+w(0)+' '+(y-.22)+'%,'+w(.95)+' '+y+'%,'+w(0)+' '+(y+.22)+'%)',
   'linear-gradient(180deg,'+w(0)+' '+(y-2.6)+'%,'+w(.42)+' '+y+'%,'+w(0)+' '+(y+1.8)+'%)',
   'linear-gradient(180deg,'+c(d,0)+' '+(y-17)+'%,'+c(d,.16)+' '+(y-.4)+'%,'+c(m,0)+' '+y+'%,'+c(m,.10)+' '+(y+.6)+'%,'+c(m,.34)+' 100%)'].join(','); }
-const FXK=.15;
-function fxPaint(p){ const e=$('fx'); if(!p.fx){ e.style.background='none'; return; } const c=HX(p.fx.c), a=p.fx.a, r=(x)=>'rgba('+c.join(',')+','+x+')';
- e.style.background='radial-gradient(ellipse 62% 46% at -6% 64%,'+r(a)+' 0%,'+r(a*.55)+' 38%,'+r(0)+' 100%),radial-gradient(ellipse 95% 70% at -12% 60%,'+r(a*.35)+' 0%,'+r(0)+' 100%)'; }
-function fxAt(off){ $('fx').style.transform='translate3d('+(-off*(1-FXK))+'px,0,0)'; }
+/* the warm touch: it belongs to Chat (bottom left, the same light that used to sit at the start of Home).
+   Voice has none. From Chat to Home it stays pinned on the left; only Voice to Chat brings it in with the canvas. */
+function fxPaint(p){ const e=$('fx'); if(!p.fx){ e.style.background='none'; return; } const c=HX(p.fx.c), r=x=>'rgba('+c.join(',')+','+x.toFixed(3)+')';
+ const g=(x,y,rx,ry,a)=>'radial-gradient(ellipse '+rx+'% '+ry+'% at '+x+'% '+y+'%,'+r(a)+' 0%,'+r(a*.78)+' 25%,'+r(a*.37)+' 50%,'+r(a*.105)+' 75%,'+r(0)+' 100%)';
+ e.style.background=[g(60,96,74,68,.50*p.fx.k),g(52,92,39,36,.26*p.fx.k)].join(','); }
+function fxAt(off){ const e=$('fx'); e.style.transform='translate3d('+Math.max(W,-off)+'px,0,0)'; e.style.opacity=Math.max(0,Math.min(1,-off/W)).toFixed(3); }
 function load(i){ PI=(i+P.length)%P.length; const p=P[PI]; bake($('fieldCv'),p); bake($('mapCv'),p); $('grain').style.opacity=0; $('nm').textContent=p.n; fxPaint(p);
  [].forEach.call(document.querySelectorAll('.sw'),e=>e.classList.toggle('on',+e.dataset.i===PI)); }
 (function(){ const N=512, n=document.createElement('canvas'); n.width=n.height=N; const x=n.getContext('2d'), im=x.createImageData(N,N);
