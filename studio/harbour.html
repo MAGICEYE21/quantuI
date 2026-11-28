@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bond · 30 canvases under three screens</title>
+<style>
+:root{--ink:#16181C;--ink2:#5B606A;--ink3:#8A8F98;--ease:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0E0F12;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:34px}
+.phone{position:relative;width:390px;height:844px;border-radius:54px;overflow:hidden;background:#E3E7ED;box-shadow:0 0 0 10px #1B1C20,0 0 0 11px #2A2C31,0 40px 80px rgba(0,0,0,.55);isolation:isolate;touch-action:pan-y}
+@media (max-width:620px){ .stage{gap:0} .phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none} .side{display:none} }
+
+/* the canvas: three screens wide, one continuous field. The phone is a window that slides over it. */
+#track{position:absolute;top:0;left:0;height:100%;width:300%;transition:transform .7s var(--ease);will-change:transform}
+#track.drag{transition:none}
+#fieldWrap{position:absolute;inset:-40px;overflow:hidden}
+#fx{position:absolute;top:0;left:0;width:33.3333%;height:100%;pointer-events:none;transition:transform .7s var(--ease);will-change:transform}
+#track.drag #fx{transition:none}
+#fieldCv{position:absolute;inset:0;width:100%;height:100%;filter:blur(12px)}
+#grain{position:absolute;inset:0;opacity:.42;mix-blend-mode:overlay;pointer-events:none;background-size:256px 256px}
+.page{position:absolute;top:0;height:100%;width:33.3333%}
+.page.voice{left:0}.page.chat{left:33.3333%}.page.bond{left:66.6667%}
+
+/* voice */
+.pill{position:absolute;left:16px;top:58px;height:30px;padding:0 12px 0 10px;border-radius:15px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:#2A2D33;background:rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.6),0 0 0 .5px rgba(30,40,60,.14),0 4px 12px rgba(30,40,60,.06);backdrop-filter:blur(10px) saturate(1.8);-webkit-backdrop-filter:blur(10px) saturate(1.8)}
+.pill i{width:12px;height:12px;border-radius:50%;border:1.4px solid #9AA4B4;border-top-color:#3E68C8}
+.orb{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#stage{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 58%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 58%,transparent 100%)}
+
+/* chat */
+.msgs{position:absolute;left:0;right:0;top:110px;padding:0 18px;display:flex;flex-direction:column;gap:16px}
+.bm{align-self:flex-start;max-width:84%;padding:13px 16px;border-radius:22px 22px 22px 8px;font-size:16px;line-height:1.38;letter-spacing:-.01em;color:#1A1D22;
+ background:rgba(255,255,255,.44);backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.35),0 10px 26px -18px rgba(30,45,90,.35)}
+.um{align-self:flex-end;max-width:78%;text-align:right;font-size:16px;line-height:1.38;letter-spacing:-.01em;color:#1A1D22;padding:2px 4px}
+.when{align-self:center;font-size:11.5px;color:rgba(30,35,45,.55)}
+.composer{position:absolute;left:14px;right:14px;bottom:96px;height:52px;border-radius:26px;display:flex;align-items:center;gap:10px;padding:0 6px 0 8px;
+ background:rgba(255,255,255,.46);backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.6),0 0 0 .5px rgba(30,40,60,.12)}
+.composer .pl{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:300;color:#3A3F47}
+.composer .ph{flex:1;font-size:16px;color:rgba(30,35,45,.5)}
+.composer .tk{width:40px;height:40px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(20,30,50,.12)}
+
+/* bond */
+.cards{position:absolute;left:14px;right:14px;top:104px}
+.card{position:relative;border-radius:32px;padding:7px;margin-bottom:14px;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.10));
+ backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.4),inset 0 -1px 0 rgba(40,60,110,.10),0 1px 2px rgba(20,30,60,.05),0 22px 44px -26px rgba(30,50,110,.35)}
+.sheet{border-radius:25px;background:rgba(252,253,255,.86);padding:18px 18px 16px;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(10,20,40,.05)}
+.eb{font-size:13px;color:var(--ink2)}.h1{font-size:30px;font-weight:400;letter-spacing:-.04em;line-height:1.08;margin-top:10px}.p{font-size:15px;color:var(--ink2);line-height:1.35;margin-top:9px}
+.acts{display:flex;align-items:center;gap:22px;padding:12px 8px 6px}.bt{height:40px;padding:0 20px;border-radius:20px;background:#121418;color:#fff;font-size:15px;font-weight:500;border:0}.nn{font-size:15px;color:#3E434C}
+.tr{display:flex;align-items:center;gap:14px}.mini{width:46px;height:46px;flex:none}.tt{font-size:16px;font-weight:600}.ts{font-size:13px;color:var(--ink2);margin-top:2px}
+.tm{margin-left:auto;text-align:right}.tm b{display:block;font-size:22px;font-weight:400;letter-spacing:-.02em}.tm span{font-size:12px;color:var(--ink2)}
+.week{display:flex;gap:6px;padding:8px 1px 2px}.d{flex:1;height:62px;border-radius:20px;background:rgba(252,253,255,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;letter-spacing:-.02em}
+.d small{font-size:9.5px;color:var(--ink3);margin-bottom:2px}.d.on{background:#121418;color:#fff}
+.foot{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px 6px;font-size:12.5px;color:#3E434C}.foot b{font-size:19px;font-weight:400;color:var(--ink)}
+.plus{position:absolute;left:50%;margin-left:-24px;top:612px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:300;color:#222;
+ background:rgba(255,255,255,.38);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.4),0 6px 16px rgba(30,40,70,.08)}
+
+/* the bar stays still while the canvas moves under it */
+.bar{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:10px;z-index:5}
+.call,.tabs{height:50px;border-radius:25px;background:rgba(255,255,255,.42);backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.6),0 0 0 .5px rgba(30,40,60,.12),0 6px 18px rgba(30,40,60,.06)}
+.call{width:50px;display:flex;align-items:center;justify-content:center}
+.tabs{position:relative;display:flex;padding:4px;gap:2px}
+.tab{position:relative;z-index:1;height:42px;width:78px;border-radius:21px;border:0;background:transparent;font-size:15px;color:#5D636D;font-family:inherit;transition:color .4s;cursor:pointer}
+.tab.on{color:#16181C}
+.knob{position:absolute;top:4px;left:4px;width:78px;height:42px;border-radius:21px;background:rgba(255,255,255,.86);box-shadow:0 1px 3px rgba(20,30,50,.08);transition:transform .7s var(--ease)}
+
+/* beside the phone: the whole canvas, and the window moving on it */
+.side{width:300px;color:#C9CDD4;font-size:13px}
+.side h2{font-size:15px;font-weight:600;color:#fff;margin-bottom:6px}
+.side p{color:#8C919A;line-height:1.5;margin-bottom:16px}
+.map{position:relative;width:300px;height:216px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #2A2C31}
+.map canvas{width:100%;height:100%;display:block;filter:blur(3px)}
+.win{position:absolute;top:0;height:100%;width:33.333%;border-radius:12px;box-shadow:0 0 0 2px #fff,0 0 0 2000px rgba(14,15,18,.38);transition:left .7s var(--ease)}
+.lab{display:flex;justify-content:space-between;margin-top:8px;color:#8C919A;font-size:12px}.lab span{width:33.3%;text-align:center}
+.side{max-height:860px;display:flex;flex-direction:column}
+.list{margin-top:10px;overflow:auto;flex:1;padding-right:6px}
+.srow{margin-top:16px}.srow label{display:flex;justify-content:space-between;margin-bottom:6px;color:#C9CDD4}.srow input{width:100%;accent-color:#fff}
+.fam{font-size:11.5px;color:#8C919A;margin:14px 0 6px}
+.sw{display:flex;align-items:center;gap:10px;width:100%;padding:5px;border-radius:10px;border:0;background:transparent;color:#C9CDD4;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.sw canvas{width:108px;height:32px;border-radius:6px;filter:blur(1.2px);flex:none}
+.sw:hover{background:#17181C}.sw.on{background:#22242A;color:#fff}
+.chip{position:absolute;left:50%;transform:translateX(-50%);bottom:92px;z-index:6;display:none;align-items:center;gap:4px;height:34px;padding:0 4px;border-radius:17px;background:rgba(255,255,255,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(30,40,60,.12);font-size:12.5px;color:#2A2D33;white-space:nowrap}
+.chip button{width:28px;height:28px;border:0;border-radius:14px;background:transparent;font-size:18px;color:#2A2D33}
+@media (max-width:620px){ .side:not(.open){display:none!important} .chip{display:flex} .phone .composer{bottom:136px} .side.open{display:flex;position:fixed;left:8px;right:8px;bottom:8px;top:30%;width:auto;z-index:30;background:rgba(18,19,23,.96);border-radius:22px;padding:16px;max-height:none} .side.open .map,.side.open .lab,.side.open p{display:none} }
+</style></head>
+<body>
+<div class="stage">
+ <div class="phone" id="ph">
+  <div id="track">
+   <div id="fieldWrap"><canvas id="fieldCv" width="216" height="128"></canvas><div id="grain"></div></div><div id="fx"></div>
+   <section class="page voice"><div class="pill"><i></i>Approve flight · ₪412</div><canvas class="orb" id="orbCv"></canvas></section>
+   <section class="page chat">
+    <div class="msgs">
+     <div class="when">Today 08:12</div>
+     <div class="bm">Morning. The Athens flight dropped to ₪412. Want me to book it?</div>
+     <div class="um">Yes, a window seat please.</div>
+     <div class="bm">Done. Seat 14A on Thursday at 07:40. The ticket is in your Documents.</div>
+     <div class="um">Perfect. And move my standup?</div>
+     <div class="bm">Moved to 10:00. I told the team.</div>
+    </div>
+    <div class="composer"><div class="pl">+</div><div class="ph">Ask Bond</div><div class="tk"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3" fill="#2F6AC8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#2F6AC8" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div></div>
+   </section>
+   <section class="page bond">
+    <div class="cards">
+     <div class="card"><div class="sheet"><div class="eb">Bond can take this off you</div><div class="h1">Your work mail.</div><div class="p">Connect Outlook and Bond handles work mail as well.</div></div><div class="acts"><button class="bt">Connect Outlook</button><span class="nn">Not now</span></div></div>
+     <div class="card"><div class="sheet" style="padding:14px 16px"><div class="tr"><canvas class="mini" id="miniCv" width="92" height="92"></canvas><div><div class="tt">Today</div><div class="ts">Standup, 10:00</div></div><div class="tm"><b>10:00</b><span>in 1 h 20</span></div></div></div>
+      <div class="week"><div class="d on">22</div><div class="d"><small>M</small>23</div><div class="d"><small>T</small>24</div><div class="d"><small>W</small>25</div><div class="d"><small>T</small>26</div><div class="d"><small>F</small>27</div><div class="d"><small>S</small>28</div></div>
+      <div class="foot"><span>Bond gave you back this week</span><span><b>4:35</b> hours</span></div></div>
+    </div>
+    <div class="plus">+</div>
+   </section>
+  </div>
+  <div class="chip"><button id="prev" aria-label="Previous">‹</button><span id="nm"></span><button id="next" aria-label="Next">›</button></div>
+  <div class="bar"><div class="call"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#2F6AC8" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div>
+   <div class="tabs"><div class="knob" id="knob"></div><button class="tab on" data-i="0">Voice</button><button class="tab" data-i="1">Chat</button><button class="tab" data-i="2">Home</button></div></div>
+ </div>
+ <div class="side" id="side">
+  <h2>30 canvases under three screens</h2>
+  <p>Each screen is the natural continuation of the one beside it. Voice is the quiet, bright end. Chat carries more steel. The Bond page is where the slate and the ember come through. Tap the tabs or swipe.</p>
+  <div class="map"><canvas id="mapCv" width="216" height="128"></canvas><div class="win" id="win" style="left:0"></div></div>
+  <div class="lab"><span>Voice</span><span>Chat</span><span>Home</span></div>
+  <div class="list" id="list"></div>
+ </div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id), ph=$('ph'), track=$('track');
+const DPR=Math.min(window.devicePixelRatio||1,3);
+let W=ph.clientWidth,H=ph.clientHeight, I=0;
+
+/* the canvases. Each: four bases (top, middle, bottom) at the left edge of Voice, Chat, Home and the far right,
+   then soft lights: [colour, u, v, size] with optional [stretch, angle] for the long shafts. u runs 0 to 3 across the three screens. */
+const HX=h=>[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)];
+var NEU={
+ cool:  [['#F4F6F8','#E6EAEF','#D5DCE5'],['#F1F3F7','#DEE4EC','#C2CEDE'],['#E5E8EE','#CDD4DF','#AAB8CE'],['#DDE1E8','#C4CCD8','#9FAEC6']],
+ stone: [['#F6F5F3','#EBE9E6','#DCDBDA'],['#F3F2F0','#E3E1DE','#CDCDCE'],['#EAE8E5','#D6D3D0','#B9B9BC'],['#E4E1DD','#CDC9C5','#AFAFB3']],
+ paper: [['#F7F5F2','#EDEAE6','#DFDDDB'],['#F5F3EF','#E6E2DD','#D0CFCF'],['#EEEAE5','#DAD5CF','#BDBCBE'],['#E9E4DE','#D2CCC5','#B3B3B7']],
+ grey:  [['#F5F5F6','#E9EAEC','#DADCDF'],['#F2F3F4','#E1E2E5','#CACDD2'],['#E8E9EB','#D2D4D8','#B4B8BF'],['#E2E3E6','#CACCD1','#AAAEB6']],
+ pearl: [['#F6F6F8','#ECEDF1','#DEE1E7'],['#F4F4F7','#E6E8EE','#D3D8E1'],['#ECEDF2','#DADDE6','#C1C8D6'],['#E7E8EE','#D3D7E1','#B8C0D0']],
+ blush: [['#F8F5F5','#EFE8E9','#E2D9DC'],['#F6F2F3','#EAE1E3','#D8CBD0'],['#F0E9EB','#DFD3D7','#C7B8BF'],['#EBE3E6','#D7CACF','#BCABB4']],
+ lilac: [['#F6F5F8','#ECE9F1','#DFDAE7'],['#F4F2F7','#E5E1EE','#D2CBE0'],['#ECE9F2','#DAD4E6','#C0B7D5'],['#E7E3EE','#D2CBE1','#B5AACC']],
+ aqua:  [['#F4F7F8','#E6EEF0','#D4E1E5'],['#F1F6F7','#DEEAED','#C4D8DD'],['#E7EFF1','#CFE0E4','#AFCAD1'],['#E1EBEE','#C6DADF','#A3C2CA']],
+ sage:  [['#F5F7F5','#E9EEEA','#DAE2DC'],['#F2F5F2','#E2E9E3','#CDD8CF'],['#E9EEEA','#D4DED6','#BACBBE'],['#E4EAE5','#CCD8CE','#B0C3B4']],
+ champ: [['#F8F6F2','#EFEAE1','#E3DBCD'],['#F6F3EE','#EAE3D7','#D9CEBC'],['#EFEAE1','#E0D6C5','#CBBDA5'],['#EAE4D9','#D8CCB8','#C0B095']]};
+var W0=['#FFFFFF',.20,.20,.42,.75], HZ=['#FFFFFF',.50,.58,.55,.32,'hz'];
+/* every canvas keeps the approved composition: Voice the bright end, Chat the soft continuation, Home where the colour shows.
+   Only the pairs change: one neutral base, one main tone, one deep tone, one mist, and a single accent. */
+function T(n,f,neu,main,deep,mist,acc,comp,ak){ ak=ak==null?1:ak; comp=comp||'a';
+ var L=[W0,HZ,[main,.92,.88,.36,.30],[main,1.08,.82,.42,.34],['#FFFFFF',1.55,.06,.46,.70],[main,1.90,.52,.34,.22],[mist,1.98,.06,.24,.18],['#FFFFFF',1.45,.55,.32,.30],
+  [deep,2.98,-.02,.50,.62],[main,2.58,.04,.46,.42],[mist,2.12,.06,.30,.32],[main,2.02,.62,.48,.42],['#FFFFFF',2.52,.56,.32,.48],[main,2.80,.82,.44,.40],['#FFFFFF',2.45,.30,.30,.28]];
+ if(comp==='a'){ L.push([acc,2.05,.17,.17,.66*ak],[acc,2.80,.42,.19,.56*ak]); }
+ if(comp==='b'){ L.push([acc,2.20,.96,.34,.50*ak],[acc,1.92,.92,.18,.26*ak]); }
+ if(comp==='c'){ L.push([acc,2.10,-.02,.30,.52*ak],[acc,1.96,.04,.16,.30*ak]); }
+ return {n:n,f:f,base:NEU[neu],L:L,g:.40,main:main,deep:deep}; }
+var P=[
+ T('Steel, slate and ember','Steel','cool','#7B90B3','#4E5A88','#9690A0','#D8692F','a'),
+ T('Morning steel','Steel','cool','#8FA2C0','#5B6A94','#B3AAB0','#E09060','c',.9),
+ T('Iron and ember','Steel','cool','#6C7EA0','#3F4766','#8E8798','#D8692F','a',1.15),
+ T('Steel and blush','Steel','cool','#8698B6','#56638C','#A8A0AC','#E3AFA2','b'),
+ T('Dusk steel','Steel','cool','#8A92B0','#4A4F78','#A898A8','#E29A78','a'),
+ T('Harbour','Steel','cool','#7F9AB2','#3F5E7C','#A9B4BC','#D9B79C','b',.9),
+
+ T('Stone and cobalt','Stone and paper','stone','#7C93C2','#3E5A9E','#A59E98','#E3B48E','b'),
+ T('Paper and slate','Stone and paper','paper','#8C9AB0','#55607A','#B8AEA4','#C98A6A','a'),
+ T('Paper and ember','Stone and paper','paper','#A3ACBA','#6B7588','#CDBFB2','#D8692F','a',.9),
+ T('Sand and steel','Stone and paper','paper','#8FA0B4','#59697E','#CDBFAE','#D79A6B','c'),
+ T('Bone and terracotta','Stone and paper','stone','#9AA6B6','#5D6676','#C2B4A8','#C46F4E','a',.9),
+ T('Linen and navy','Stone and paper','paper','#7E8BA6','#2E3B62','#C7BBAF','#D8B08C','b'),
+
+ T('Ink and white','Ink and cobalt','cool','#7D8FB0','#2F3F66','#A9AEBC','#FFFFFF','a'),
+ T('Porcelain and cobalt','Ink and cobalt','pearl','#8FA8DA','#3E64B8','#D3D7DE','#FFFFFF','c'),
+ T('Cobalt and clay','Ink and cobalt','cool','#6D88C2','#34519A','#B8A6AE','#D69882','a',.9),
+ T('Slate and saffron','Ink and cobalt','cool','#8C96AC','#4C5672','#B0A8A6','#E2A84E','b',.85),
+ T('Night pearl','Ink and cobalt','pearl','#7F8FB0','#39446E','#9E9CB0','#E6B08C','a',.9),
+ T('Ice and copper','Ink and cobalt','pearl','#A3BEDC','#5D83B6','#C2C8D2','#C9784A','a',.85),
+
+ T('Pearl and champagne','Pearl and ice','pearl','#B9C2CF','#8792A6','#D6CABB','#E2C49C','c'),
+ T('Silver and ice','Pearl and ice','pearl','#9DB8D8','#5F84B8','#C5CCD6','#BFDDE6','b'),
+ T('Glacier','Pearl and ice','pearl','#A9C6E2','#6A97C8','#CBD5E0','#EEF5FA','c'),
+ T('Moonlight','Pearl and ice','pearl','#B5BED3','#7B86A8','#CFC8D3','#EADFD2','b'),
+ T('Fog and lilac','Pearl and ice','pearl','#A3A8C4','#66698F','#B9B2C2','#CDB8D8','c',.9),
+ T('Sea salt','Pearl and ice','pearl','#A7BDC6','#6C8C9A','#C9CBC8','#EAD8C4','b'),
+
+ T('Graphite and copper','Graphite and metal','grey','#8D939E','#4F5562','#A39C99','#C8784A','a'),
+ T('Smoke and amber','Graphite and metal','grey','#9A9EA6','#5A5E68','#AFA49B','#E3A35C','b',.85),
+ T('Concrete and peach','Graphite and metal','grey','#A2A7AE','#6E737C','#BDB4AE','#EDB394','c'),
+ T('Atelier','Graphite and metal','stone','#9EA3AA','#5E636B','#C1B6AA','#B86A48','a',.85),
+ T('Stone and violet','Graphite and metal','stone','#9A9BB0','#565878','#BCB2AA','#D9B5A0','b'),
+ T('Mist and teal','Graphite and metal','grey','#8FAAB5','#4F7280','#B4BCC0','#E0B79A','a',.85),
+
+ T('Rose quartz','Rose','blush','#C99AA8','#8A5068','#D8C2C8','#FFFFFF','c'),
+ T('Rose and pearl','Rose','blush','#D3A6B2','#9A6478','#E2CFD3','#F2E3D8','b'),
+ T('Blush and slate','Rose','blush','#C7A0AC','#5E6584','#D9C7CB','#F0C6C8','a'),
+ T('Wine and silver','Rose','blush','#B48A9A','#6B3550','#CDBFC6','#E8D6DE','c'),
+ T('Petal','Rose','blush','#E0AFBB','#A86A80','#EBD6DA','#FFFFFF','b'),
+ T('Rose and cobalt','Rose','blush','#C99CAC','#3E5A9E','#DCCBD0','#F4D9DE','a'),
+
+ T('Lilac','Lilac and violet','lilac','#AFA0CC','#6A5A9A','#CFC6DE','#FFFFFF','c'),
+ T('Lavender and pearl','Lilac and violet','lilac','#BBB0D6','#7C6FAE','#D9D2E6','#EADFF2','b'),
+ T('Violet dusk','Lilac and violet','lilac','#9D8DC2','#4E3F86','#C3B8D6','#E8C8DC','a'),
+ T('Iris and silver','Lilac and violet','lilac','#A3A8D4','#5560A8','#C9CCE0','#DCE6F6','c'),
+ T('Plum and mist','Lilac and violet','lilac','#B096B6','#6A4270','#CDBFD0','#EAD3E0','b'),
+ T('Lilac haze','Lilac and violet','lilac','#B8A6D8','#7A62B4','#D6CCE8','#CFE0F2','a'),
+
+ T('Clear sky','Sky and water','aqua','#93B9E2','#3F78C6','#C6D6EA','#FFFFFF','c'),
+ T('Aqua and glass','Sky and water','aqua','#8CC8CC','#2F8A94','#C2DEDF','#E6F6F4','b'),
+ T('Lagoon','Sky and water','aqua','#7FBAC4','#2C6F86','#B9D2D8','#D9EEF2','a'),
+ T('Sky and blush','Sky and water','aqua','#9FC0E2','#4A7CC0','#CAD6E6','#F2CCD2','a'),
+ T('Teal and pearl','Sky and water','aqua','#86B3B8','#3D7480','#C2D2D4','#EEE6DA','c'),
+ T('Ice blue','Sky and water','aqua','#A8CCEA','#5A92CC','#D0DEEC','#EEF6FC','b'),
+
+ T('Sage','Sage','sage','#A4B8A6','#5E7A66','#C8D2C6','#FFFFFF','c'),
+ T('Eucalyptus','Sage','sage','#96B4AC','#4C7268','#C2D0CA','#E4EEE6','b'),
+ T('Olive and stone','Sage','sage','#AEB39A','#6C7254','#CCCDBE','#E8E2CE','a'),
+ T('Mint and silver','Sage','sage','#A6CABF','#5A9484','#CBDAD4','#EAF4F0','c'),
+ T('Moss and pearl','Sage','sage','#9CAE96','#566A52','#C4CCC0','#EDE7DA','b'),
+ T('Sage and lilac','Sage','sage','#A6B6AA','#5E7468','#C9CFC8','#D6C8E2','a'),
+
+ T('Champagne','Champagne and gold','champ','#D4C2A2','#9C845A','#E2D8C6','#FFFFFF','c'),
+ T('Gold leaf','Champagne and gold','champ','#D8BE86','#A07E3C','#E6D9BC','#F6EBCF','a'),
+ T('Honey and pearl','Champagne and gold','champ','#DCC59A','#A88A50','#E8DDCA','#FFF6E4','b'),
+ T('Sand and gold','Champagne and gold','champ','#CDBB9E','#8C7656','#DCD2C2','#E8CC8A','a'),
+ T('Champagne and steel','Champagne and gold','champ','#CDC0A8','#5C6A86','#DCD5C8','#EFE2C6','c'),
+ T('Ivory and bronze','Champagne and gold','champ','#D6C8B0','#8A6A48','#E4DCCD','#C9A273','b')];
+
+/* 7.74 · real colour combinations: each screen takes its own hue from the same canvas (Voice light, Chat soft, Home where it blooms), blended so the seams never show. */
+function MIX(a,b,t){ var A=HX(a),B=HX(b); return '#'+[0,1,2].map(function(i){ var v=Math.round(A[i]+(B[i]-A[i])*t); return (v<16?'0':'')+v.toString(16); }).join(''); }
+function T2(n,f,c0,c1,c2,deep,acc){ acc=acc||'#FFFFFF';
+ var N=[['#F7F7F8','#ECEDF0','#DFE1E6'],['#F5F5F7','#E8E9ED','#D9DBE2'],['#F0F0F3','#E1E2E8','#CDD0DA'],['#ECECF0','#DCDDE4','#C5C8D4']];
+ var tint=[c0,MIX(c0,c1,.5),MIX(c1,c2,.5),c2], amt=[.10,.14,.20,.26];
+ var base=N.map(function(col,i){ return col.map(function(h,j){ return MIX(h,tint[i],amt[i]*(.7+.3*j)); }); });
+ var L=[W0,HZ,
+  [c0,.30,.92,.40,.40],[c0,.80,.70,.36,.34],['#FFFFFF',.55,.10,.40,.70],
+  [MIX(c0,c1,.5),1.05,.88,.40,.34],
+  [c1,1.35,.78,.42,.44],[c1,1.70,.25,.36,.32],['#FFFFFF',1.50,.06,.44,.66],['#FFFFFF',1.45,.55,.30,.30],
+  [MIX(c1,c2,.5),2.02,.60,.42,.42],
+  [c2,2.45,.18,.44,.52],[c2,2.85,.72,.46,.56],[c2,2.20,.92,.36,.40],[deep,2.98,-.02,.42,.46],[deep,2.75,1.02,.30,.26],
+  ['#FFFFFF',2.50,.42,.30,.40],[acc,2.15,.08,.20,.36]];
+ return {n:n,f:f,base:base,L:L,g:.40,main:c1,deep:deep}; }
+var P2=[
+ T2('Dawn','Dawn and bloom','#F4BA9E','#EFA6BC','#B9A4E2','#7A62C0'),
+ T2('Sorbet','Dawn and bloom','#F6C694','#F2B2C2','#DC8EB2','#A0507E'),
+ T2('Champagne bloom','Dawn and bloom','#EED8AE','#EDBAC6','#C6B2E6','#8A6FC0'),
+ T2('Golden hour','Dawn and bloom','#F0D8A8','#F4B690','#E696AC','#B05870'),
+ T2('Petal sky','Dawn and bloom','#F2C2CE','#F6CFB2','#9CC6EE','#4A7EC8'),
+ T2('Mint and coral','Dawn and bloom','#A8E0CE','#F6C4A8','#F09C90','#C25E5E'),
+ T2('Opaline','Sea and sky','#A2DACE','#9EC6EE','#C2AAE8','#6E5AC2'),
+ T2('Lagoon dusk','Sea and sky','#92D4D8','#86A8EA','#A48EE2','#4E3FA8'),
+ T2('Sea glass','Sea and sky','#B8D8C2','#94CED6','#90B8EE','#3F6FC4'),
+ T2('Citrus sky','Sea and sky','#F2E4A0','#AADEC8','#90C2EE','#3C78C8'),
+ T2('Ocean pearl','Sea and sky','#DCE2EE','#98D2DA','#62B2BE','#2C7488'),
+ T2('Sky and saffron','Sea and sky','#A8CCF0','#F0DCA8','#F0C072','#C0843A'),
+ T2('Rosewater','Garden','#F0C8CE','#CEB8E8','#A8C8EE','#5E7CC8'),
+ T2('Blush and sage','Garden','#BED6BE','#F0BEC6','#C89CBA','#7E4E80'),
+ T2('Morning orchard','Garden','#DAE6AA','#A8DCC8','#86C6D8','#357C98'),
+ T2('Jade and lilac','Garden','#90CEBA','#AACCEA','#BCA6E6','#6A54B8'),
+ T2('Peony','Garden','#F4C8D4','#EEA0BE','#D47CB2','#94407E'),
+ T2('Moonrose','Garden','#E2DEEE','#D4B0C8','#C27EA0','#7C3E68'),
+ T2('Aurora','Twilight','#A4E0CE','#BAA8EC','#EFA8CA','#8A4FA8'),
+ T2('Twilight','Twilight','#AAB6EE','#9E8EE0','#E4A4C2','#4C3C98'),
+ T2('Iris and peach','Twilight','#BAAAE8','#9CB0EE','#F4BA9E','#D27A5C'),
+ T2('Glacier rose','Twilight','#B6D6F0','#C8B6EA','#EAA6C2','#A45088'),
+ T2('Lavender field','Twilight','#CABAEC','#AA9AE4','#9C7ACA','#5A3E98'),
+ T2('Nordic dusk','Twilight','#D4DCE6','#B6CEC2','#8EA6CE','#4A5E8C')];
+P=P2.concat(P);
+
+function V(n,neu,main,deep,mist,acc,comp,ak,sat){ const p=T(n,'Harbour',neu,main,deep,mist,acc,'n',ak); if(sat)p.sat=sat; if(acc!=='#FFFFFF')p.fx={c:acc,a:Math.min(.85,.58*(ak==null?1:ak))}; return p; }
+NEU.tide=[['#EEF1F4','#DCE2E9','#C8D1DC'],['#E8ECF1','#D2DAE4','#B6C3D3'],['#D6DDE6','#B9C5D3','#93A5BC'],['#C7D0DB','#A6B4C6','#7D92AD']];
+NEU.sea=[['#F1F4F5','#E0E8EA','#CCD9DD'],['#ECF1F3','#D6E2E5','#BDD0D6'],['#DDE7EA','#C2D4D9','#9FBAC2'],['#D2DEE2','#B2C8CF','#8CABB5']];
+P=[
+ V('Harbour','cool','#7F9AB2','#3F5E7C','#A9B4BC','#D9B79C','b',.9),
+ V('Harbour, muted','cool','#7F9AB2','#3F5E7C','#A9B4BC','#D9B79C','b',.9,.9),
+ V('Harbour mist','pearl','#A2B6C8','#6682A0','#C6CDD4','#E6D2C0','b',.6),
+ V('Harbour deep','tide','#6A87A2','#1F3A58','#93A1AE','#D2A886','b',1.1),
+ V('Harbour at dusk','cool','#7F9AB2','#3F5E7C','#B4AEB8','#D49A8E','b',1.25),
+ V('Harbour and sand','cool','#7F9AB2','#3F5E7C','#B6B4B0','#D2A47C','a',1.25),
+ V('Harbour stone','stone','#8A9CAD','#4B5E72','#B9B5AE','#D2AC8C','b',1),
+ V('Harbour teal','sea','#6FA0AE','#245966','#A0BDC2','#D9B79C','b',.9),
+ V('Harbour night','tide','#62809C','#16263C','#8D99A6','#D6A986','b',1.1,1.1),
+ V('Harbour pearl','pearl','#8FA6BC','#4D6A86','#C1C8CE','#FFFFFF','c')];
+
+let PI=0;
+function bake(cv,p){ const x=cv.getContext('2d'), C=cv.width, R=cv.height, im=x.createImageData(C,R), base=p.base.map(b=>b.map(HX)), LS=p.L.map(l=>({c:HX(l[0]),u:l[1],v:l[2],l}));
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){ const u=c/(C-1)*3, v=r/(R-1);
+  let k=Math.min(2.999,u), i0=Math.floor(k), f=k-i0; f=f*f*(3-2*f);
+  const col3=s=>v<.5?s[0].map((q,j)=>q+(s[1][j]-q)*(v/.5)):s[1].map((q,j)=>q+(s[2][j]-q)*((v-.5)/.5));
+  const a=col3(base[i0]), b=col3(base[i0+1]); let col=a.map((q,j)=>q+(b[j]-q)*f);
+  for(const o of LS){ const l=o.l; let d, w;
+   if(l[5]==='hz'){ d=Math.abs(v-l[2])/.045+Math.max(0,Math.abs(u-l[1])-.5)*6; w=l[4]; }
+   else if(l.length>=7){ // a long shaft: [c,u,v,length,thickness,angle,alpha]
+     const an=l[5]*Math.PI/180, dx=(u-l[1])*.46, dy=v-l[2], along=dx*Math.cos(an)+dy*Math.sin(an), across=-dx*Math.sin(an)+dy*Math.cos(an);
+     d=Math.sqrt(Math.pow(along/l[3],2)+Math.pow(across/l[4],2)); w=l[6]; }
+   else { const dx=(u-l[1])*.46, dy=v-l[2]; d=Math.sqrt(dx*dx+dy*dy)/l[3]; w=l[4]; }
+   const m=w*Math.exp(-d*d); col=col.map((q,j)=>q+(o.c[j]-q)*m); }
+  const lu=.299*col[0]+.587*col[1]+.114*col[2]; col=col.map(q=>{ let z=lu+(q-lu)*(p.sat||1.3); z=246-(246-z)*1.12; return Math.max(0,Math.min(255,z)); });
+  const q=(r*C+c)*4; im.data[q]=col[0]; im.data[q+1]=col[1]; im.data[q+2]=col[2]; im.data[q+3]=255; }
+ x.putImageData(im,0,0); }
+/* the stage under the orb, in Voice only: a fine horizon at its base, a glossy floor in the palette's own tone that deepens toward you,
+   a sheen right under the orb for the mirror to sit on. It dissolves to the right, before Chat, so the canvas stays one piece. */
+let STAGE=1;
+function stage(p){ const e=$('stage'); if(!STAGE){ e.style.background='none'; return; } const k=STAGE, y=43.8, m=HX(p.main), d=HX(p.deep), c=(r,a)=>'rgba('+r[0]+','+r[1]+','+r[2]+','+(a*k).toFixed(3)+')', w=a=>'rgba(255,255,255,'+(a*k).toFixed(3)+')';
+ e.style.background=[
+  'radial-gradient(ellipse 34% 4.5% at 50% '+(y+1.6)+'%,'+w(.62)+' 0%,'+w(0)+' 100%)',
+  'linear-gradient(180deg,'+w(0)+' '+(y-.22)+'%,'+w(.95)+' '+y+'%,'+w(0)+' '+(y+.22)+'%)',
+  'linear-gradient(180deg,'+w(0)+' '+(y-2.6)+'%,'+w(.42)+' '+y+'%,'+w(0)+' '+(y+1.8)+'%)',
+  'linear-gradient(180deg,'+c(d,0)+' '+(y-17)+'%,'+c(d,.16)+' '+(y-.4)+'%,'+c(m,0)+' '+y+'%,'+c(m,.10)+' '+(y+.6)+'%,'+c(m,.34)+' 100%)'].join(','); }
+const FXK=.15;
+function fxPaint(p){ const e=$('fx'); if(!p.fx){ e.style.background='none'; return; } const c=HX(p.fx.c), a=p.fx.a, r=(x)=>'rgba('+c.join(',')+','+x+')';
+ e.style.background='radial-gradient(ellipse 62% 46% at -6% 64%,'+r(a)+' 0%,'+r(a*.55)+' 38%,'+r(0)+' 100%),radial-gradient(ellipse 95% 70% at -12% 60%,'+r(a*.35)+' 0%,'+r(0)+' 100%)'; }
+function fxAt(off){ $('fx').style.transform='translate3d('+(-off*(1-FXK))+'px,0,0)'; }
+function load(i){ PI=(i+P.length)%P.length; const p=P[PI]; bake($('fieldCv'),p); bake($('mapCv'),p); $('grain').style.opacity=0; $('nm').textContent=p.n; fxPaint(p);
+ [].forEach.call(document.querySelectorAll('.sw'),e=>e.classList.toggle('on',+e.dataset.i===PI)); }
+(function(){ const N=512, n=document.createElement('canvas'); n.width=n.height=N; const x=n.getContext('2d'), im=x.createImageData(N,N);
+ for(let i=0;i<im.data.length;i+=4){ const v=128+(Math.random()+Math.random()+Math.random()-1.5)*92|0; im.data[i]=im.data[i+1]=im.data[i+2]=Math.max(0,Math.min(255,v)); im.data[i+3]=255; }
+ x.putImageData(im,0,0); $('grain').style.backgroundImage='url('+n.toDataURL()+')'; })();
+
+/* the orb and its mirror */
+const oc=$('orbCv'), ox=oc.getContext('2d'), ORB_R=58;
+function rings(ctx,cx,cy,r,t,alpha,lw){ const cols=['#1F4FB8','#3E78E0','#7FA6EC','#2C5FC8','#5A8BE6','#A9C2F0'];
+ for(let i=0;i<6;i++){ const p=t*.00035*(1+i*.13)+i*1.7, rx=r*(1+.03*Math.sin(p)), ry=r*(1+.03*Math.cos(p*1.3)), rot=.3*Math.sin(p*.7)+i*.5;
+  ctx.beginPath(); ctx.ellipse(cx+Math.sin(p)*1.2,cy+Math.cos(p*.9)*1.2,rx,ry,rot,0,Math.PI*2); ctx.strokeStyle=cols[i]; ctx.globalAlpha=alpha*(i<2?.95:.55); ctx.lineWidth=lw*(i<2?1.25:.8); ctx.stroke(); } ctx.globalAlpha=1; }
+function drawOrb(t){ ox.setTransform(DPR,0,0,DPR,0,0); ox.clearRect(0,0,W,H); const cx=W/2, cy=H*.34; rings(ox,cx,cy,ORB_R,t,1,1.15);
+ const top=cy+ORB_R+H*.035; ox.save(); ox.beginPath(); ox.rect(0,top,W,ORB_R*2.2); ox.clip(); ox.translate(0,top); ox.scale(1,-.58); ox.translate(0,-(cy+ORB_R)); rings(ox,cx,cy,ORB_R,t,.42,1); ox.restore();
+ ox.save(); ox.globalCompositeOperation='destination-out'; const g=ox.createLinearGradient(0,top,0,top+ORB_R*1.25); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,1)'); ox.fillStyle=g; ox.fillRect(0,top,W,ORB_R*2.4); ox.restore(); }
+const mc=$('miniCv'), mx=mc.getContext('2d');
+function frame(t){ drawOrb(t); mx.setTransform(2,0,0,2,0,0); mx.clearRect(0,0,46,46); rings(mx,23,23,17,t,1,.8); requestAnimationFrame(frame); }
+
+/* moving the window over the canvas */
+const tabs=[].slice.call(document.querySelectorAll('.tab'));
+function go(i,drag){ I=Math.max(0,Math.min(2,i)); track.style.transform='translate3d('+(-I*W)+'px,0,0)'; fxAt(-I*W); $('knob').style.transform='translateX('+(I*80)+'px)';
+ tabs.forEach((b,k)=>b.classList.toggle('on',k===I)); $('win').style.left=(I*33.333)+'%'; }
+tabs.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+let sx=null, sy=null, dx=0, horiz=null;
+ph.addEventListener('pointerdown',e=>{ if(e.target.closest('.bar'))return; sx=e.clientX; sy=e.clientY; dx=0; horiz=null; });
+window.addEventListener('pointermove',e=>{ if(sx==null)return; const ddx=e.clientX-sx, ddy=e.clientY-sy; if(horiz==null&&Math.abs(ddx)+Math.abs(ddy)>8)horiz=Math.abs(ddx)>Math.abs(ddy);
+ if(!horiz)return; dx=ddx; let off=-I*W+dx; if(off>0)off*=.3; if(off<-2*W)off=-2*W+(off+2*W)*.3; track.classList.add('drag'); track.style.transform='translate3d('+off+'px,0,0)'; fxAt(off); $('win').style.left=(Math.max(0,Math.min(2,-off/W))*33.333)+'%'; });
+window.addEventListener('pointerup',()=>{ if(sx==null)return; track.classList.remove('drag'); if(horiz&&Math.abs(dx)>W*.18)go(I+(dx<0?1:-1)); else go(I); sx=null; });
+
+function size(){ W=ph.clientWidth; H=ph.clientHeight; oc.width=W*DPR; oc.height=H*DPR; oc.style.width=W+'px'; oc.style.height=H+'px'; go(I); }
+window.addEventListener('resize',size); size(); requestAnimationFrame(frame);
+window.__go=go;
+// the swatches: one strip per canvas, grouped by family
+(function(){ const box=$('list'); let fam=null, h='';
+ P.forEach((p,i)=>{ if(p.f!==fam){ fam=p.f; h+='<div class="fam">'+fam+'</div>'; } h+='<button class="sw" data-i="'+i+'"><canvas width="108" height="32"></canvas><span>'+p.n+'</span></button>'; });
+ box.innerHTML=h; [].forEach.call(box.querySelectorAll('.sw'),e=>{ bake(e.querySelector('canvas'),P[+e.dataset.i]); e.addEventListener('click',()=>{ load(+e.dataset.i); $('side').classList.remove('open'); }); });
+ $('prev').addEventListener('click',()=>load(PI-1)); $('next').addEventListener('click',()=>load(PI+1)); $('nm').addEventListener('click',()=>$('side').classList.toggle('open'));
+ load(0); })();
+window.__load=load; window.__stage=v=>{ STAGE=v; stage(P[PI]); };
+})();
+</script>
+</body></html>
