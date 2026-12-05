@@ -3,7 +3,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bond Beeper"><meta name="theme-color" content="#0B1226">
-<meta name="bbv" content="20261206000402"><link rel="apple-touch-icon" href="icon.png"><title>Bond Beeper</title>
+<meta name="bbv" content="20261206000507"><link rel="apple-touch-icon" href="icon.png"><title>Bond Beeper</title>
 <script>(function(){try{var v=document.querySelector('meta[name=bbv]').content;fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){var m=x.match(/name="bbv" content="([^"]+)"/);if(m&&m[1]!==v){location.replace(location.pathname+'?v='+m[1]);}}).catch(function(){});}catch(e){}})();</script><style>
 :root{--font:-apple-system,"SF Pro Text","Inter",system-ui,sans-serif;--disp:-apple-system,"SF Pro Display","Inter Display","Inter",system-ui,sans-serif;--ink:#18150F}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -83,6 +83,7 @@ body.showguide.overh .guide{border-color:#FF8A6B}
 .sc{transition:padding .5s cubic-bezier(.3,.7,.2,1)}
 .sc.closed .mxw{grid-template-rows:0fr;margin-top:0;opacity:0}
 .sc.closed{padding-bottom:var(--pt);cursor:pointer}
+.sc .mx .tm{display:block;font:300 34px/1.15 var(--disp);letter-spacing:-.6px;font-variant-numeric:tabular-nums;padding:2px 0 4px}
 .sc.noctx.noorb .mx{margin-top:0}
 .sc.noorb .o{display:none}
 /* Bond at the start of the line, beside the grey line */
@@ -374,9 +375,9 @@ document.getElementById('copy').addEventListener('click',()=>{
 });
 
 /* ---------- the buttons act ---------- */
-let T=[], busy=null, typer=null;
+let T=[], busy=null, typer=null, callT=null;
 const later=(f,ms)=>{T.push(setTimeout(f,ms));};
-function clearAll(){ T.forEach(clearTimeout); T=[]; if(typer){clearInterval(typer);typer=null;} stopListening(); btx.querySelectorAll('.rec').forEach(x=>x.classList.remove('rec')); }
+function clearAll(){ T.forEach(clearTimeout); T=[]; if(typer){clearInterval(typer);typer=null;} if(callT){clearInterval(callT);callT=null;} stopListening(); btx.querySelectorAll('.rec').forEach(x=>x.classList.remove('rec')); }
 function setOrb(s){ fq.classList.remove('listen','think','speak'); if(s)fq.classList.add(s); }
 function say(ctx,text,o){ o=o||{}; ctxEl.textContent=ctx; if(typer){clearInterval(typer);typer=null;} mxEl.textContent='';
   if(!o.type){mxEl.textContent=text; if(o.caret)caret(true); return;}
@@ -404,10 +405,12 @@ function answer(){ stopListening(); if(typer){clearInterval(typer);typer=null;}
 const ACT={
   /* stop: the text closes and the screen shrinks until only Bond is left; the whole card gets shorter */
   stop(){ clearAll(); busy='closed'; setOrb(''); caret(false); sc.classList.add('closed'); },
-  phone(){ clearAll(); open(); busy='call'; setOrb('think'); say(TX.calling,TX.ringing);
-    later(()=>{ let s=0; setOrb('speak'); say(TX.oncall+'00',TX.here,{type:1});
-      const tick=()=>{ s++; ctxEl.textContent=TX.oncall+(s<10?'0':'')+s; if(s<9)later(tick,1000); }; later(tick,1000); later(()=>setOrb('listen'),2400); },1500);
-    back(11500); },
+  /* a call shows no writing: it rings, then the call's time runs, until Call is pressed again or Stop */
+  phone(){ if(busy==='call'){ reset(); return; }
+    clearAll(); open(); busy='call'; setOrb('think'); caret(false); mxEl.innerHTML='<span class="tm">Ringing…</span>';
+    later(()=>{ let n=0; const show=()=>{ const m=Math.floor(n/60), x=n%60; mxEl.innerHTML='<span class="tm">'+m+':'+(x<10?'0':'')+x+'</span>'; };
+      show(); setOrb('speak');
+      callT=setInterval(()=>{ n++; show(); setOrb(Math.floor(n/4)%2?'listen':'speak'); },1000); },1600); },
   voice(g){ if(busy==='listen'){ busy='answer'; g.classList.remove('rec'); answer(); return; }
     clearAll(); open(); busy='listen'; g.classList.add('rec'); listen(); later(()=>{ if(busy==='listen'){ busy='answer'; g.classList.remove('rec'); answer(); } },9000); }
 };
