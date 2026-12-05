@@ -3,7 +3,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bond Beeper"><meta name="theme-color" content="#0B1226">
-<meta name="bbv" content="20261206004549"><link rel="apple-touch-icon" href="icon.png"><title>Bond Beeper</title>
+<meta name="bbv" content="20261206004611"><link rel="apple-touch-icon" href="icon.png"><title>Bond Beeper</title>
 <script>(function(){function chk(){try{var v=document.querySelector('meta[name=bbv]').content;fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){var m=x.match(/name="bbv" content="([^"]+)"/);if(m&&m[1]!==v){location.replace(location.pathname+'?v='+m[1]);}}).catch(function(){});}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script><style>
 :root{--font:-apple-system,"SF Pro Text","Inter",system-ui,sans-serif;--disp:-apple-system,"SF Pro Display","Inter Display","Inter",system-ui,sans-serif;--ink:#18150F}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -385,7 +385,7 @@ document.querySelectorAll('#fstyle button').forEach(b=>b.addEventListener('click
 if(MQ){ try{MQ.addEventListener('change',()=>apply());}catch(e){ try{MQ.addListener(()=>apply());}catch(_){} } }
 const toast=m=>{const t=document.querySelector('.toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),1900);};
 document.getElementById('copy').addEventListener('click',()=>{
-  const txt='מסגרת בהיר: '+(S.fstyle==='silver'?'מתכת כסופה'+(S.mcol?' ('+S.mcol+')':'')+', ברק '+S.sheen+', גוון '+S.tone:'זכוכית ('+S.gL+')')+', שקיפות '+S.aL+' | מסגרת כהה: '+(S.fstyle==='silver'?'מתכת כסופה'+(S.mcol?' ('+S.mcol+')':''):'זכוכית ('+S.gD+')')+', שקיפות '+S.aD+' | בונד: למעלה באמצע, גודל 16, בלי שורה אפורה | מסך: גרפיט כהה (#2C2C2E), שקיפות 100'+' | קצה: כמעט שקוף (#3A3A3C), שקיפות 5 | גובה המסך: 0 | כפתורים: טלפון, דיבור, עצירה, עיגול, בלי חומר, גודל '+S.bt.size+', מרווח '+S.bt.gap+', סמל 135, בהירות '+S.bt.br+', צבעים לפעולות | חלק תחתון: בלי מדרגה, קו כפול, כמו המסגרת, גובה '+S.low.h;
+  const txt='מסגרת בהיר: '+(S.fstyle==='silver'?'מתכת כסופה'+(S.mcol?' ('+S.mcol+')':'')+', ברק '+S.sheen+', גוון '+S.tone:'זכוכית ('+S.gL+')')+', שקיפות '+S.aL+' | מסגרת כהה: '+(S.fstyle==='silver'?'מתכת כסופה'+(S.mcol?' ('+S.mcol+')':''):'זכוכית ('+S.gD+')')+', שקיפות '+S.aD+' | בונד: למעלה באמצע, גודל 16, בלי שורה אפורה | מסך: גרפיט כהה (#2C2C2E), שקיפות 100'+' | קצה: כמעט שקוף (#3A3A3C), שקיפות 5 | גובה המסך: 0 | כפתורים: טלפון, דיבור, עצירה, עיגול, בלי חומר, גודל '+S.bt.size+', מרווח '+S.bt.gap+', סמל 135, בהירות '+S.bt.br+', צבעים לפעולות | חלק תחתון: בלי מדרגה, קו כפול, כמו המסגרת, גובה '+S.low.h+' | ביפר סגור: '+(S.float?'פס צף מזכוכית, כהות '+S.fdark:'בתוך המסגרת');
   const done=()=>toast('ההגדרות הועתקו');
   const fb=()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){toast(txt);}a.remove();};
   try{navigator.clipboard.writeText(txt).then(done,fb);}catch(e){fb();}
