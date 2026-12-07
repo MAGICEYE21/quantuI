@@ -195,6 +195,11 @@ document.documentElement.lang=LANG; document.documentElement.dir=LANG==='he'?'rt
 var IMG=IMGS[LANG]||IMGS.en;
 function tr(s){ return (LANG==='he'&&HE[s])||s; }
 var DL=LANG==='he'?['\u05d0\u05f3','\u05d1\u05f3','\u05d2\u05f3','\u05d3\u05f3','\u05d4\u05f3','\u05d5\u05f3','\u05e9\u05f3']:['S','M','T','W','T','F','S'];
+/* inside the app: the page says which screen it is on and how tall it stands, so the app can let it sit under its own top card or take the whole screen */
+var QTOP=0;
+function tell(){ if(!EMB)return; try{ app.style.paddingTop=(S.scr==='page'&&QTOP)?QTOP+'px':''; parent.postMessage({qflow:1,scr:S.scr},'*'); }catch(e){} }
+if(EMB){ window.addEventListener('message',function(e){ var d=e.data; if(d&&typeof d.qtop==='number'&&d.qtop!==QTOP){ QTOP=d.qtop; if(S.scr==='page')app.style.paddingTop=QTOP+'px'; } });
+  window.addEventListener('scroll',function(){ try{ if(S.scr==='page')parent.postMessage({qflow:1,y:window.scrollY},'*'); }catch(e){} },{passive:true}); }
 function trDom(){ if(LANG!=='he')return; var w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,null), n; while((n=w.nextNode())){ var v=n.nodeValue, t=v.trim(); if(t&&HE[t])n.nodeValue=v.replace(t,HE[t]); } }
 var S={scr:'page',added:[],sel:{},cur:null,water:{}};
 var app=document.getElementById('app');
@@ -281,7 +286,7 @@ function render(keep){ var y=window.scrollY, h='';
     h+='<div class="fr">'+card(d,true)+'</div>';
     h+='<p class="lab">What Bond runs here</p><p class="hint">Tap a circle to add it. Tap again to take it off.</p>'+circles(d,true);
     h+='<div class="fr" style="margin-top:10px">'+board(d)+'</div></div>'; }
-  app.innerHTML=h; trDom(); if(S.scr==='add')fitH(); if(S.scr==='page')fitPk(); if(keep)window.scrollTo(0,y); else window.scrollTo(0,0);
+  app.innerHTML=h; trDom(); tell(); if(S.scr==='add')fitH(); if(S.scr==='page')fitPk(); if(keep)window.scrollTo(0,y); else window.scrollTo(0,0);
   if(keep){ var sc=app.querySelectorAll('.scr'); for(var i=0;i<sc.length;i++)sc[i].style.animation='none'; } }
 app.addEventListener('click',function(e){ var t=e.target, el;
   if((el=t.closest('[data-go]'))){ S.scr=el.getAttribute('data-go'); render(); return; }
