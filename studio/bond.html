@@ -293,6 +293,7 @@ html.qpclean #L-field.qmute,html.qpclean #L-horizon.qmute,html.qpclean #L-sun.qm
 #lk[hidden]{display:none}
 #lk-home{position:absolute;inset:0;overflow:hidden}
 #lk-hw{position:absolute;inset:-48px;background:linear-gradient(170deg,#1A2B52 0%,#0F1A33 55%,#0B1226 100%) center/cover no-repeat;transform:scale(var(--hz,1.06));will-change:transform}
+#lk-hw.pic{filter:brightness(.94)}
 #lk-hw.img{filter:blur(30px) saturate(1.25) brightness(.8)}
 #lk-dock{position:absolute;left:12px;right:12px;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) - 6px));height:96px;border-radius:36px;display:grid;place-items:center;
  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.1));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1.5px 0 rgba(255,255,255,.38),0 18px 40px -24px rgba(0,0,0,.6);
@@ -334,7 +335,7 @@ html.qpclean #L-field.qmute,html.qpclean #L-horizon.qmute,html.qpclean #L-sun.qm
  ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend','mousedown','mouseup','click','dblclick','contextmenu','wheel'].forEach(function(n){ lk.addEventListener(n,function(e){ e.stopPropagation(); if(n==='contextmenu')e.preventDefault(); }); });
 
  /* the wallpaper he chose on the beeper page lives only on his phone; the home screen wears it softly blurred */
- try{ var w=localStorage.getItem('bondBeeperWall'); if(w){ hw.style.backgroundImage='url("'+w+'")'; hw.classList.add('img'); } }catch(e){}
+ var w=null; try{ w=localStorage.getItem('bondBeeperWall'); }catch(e){} if(w){ hw.style.backgroundImage='url("'+w+'")'; hw.classList.add('img'); } else { hw.style.backgroundImage='url("bond-wall-home.jpg")'; hw.classList.add('pic'); }
 
  /* the safe area at the top, measured here, because a frame inside the page cannot see it */
  function inset(){ try{ var p=document.createElement('i'); p.style.cssText='position:fixed;left:0;top:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none'; document.body.appendChild(p); var h=p.getBoundingClientRect().height||0; p.parentNode.removeChild(p); return Math.round(h); }catch(e){ return 0; } }
@@ -359,7 +360,7 @@ html.qpclean #L-field.qmute,html.qpclean #L-horizon.qmute,html.qpclean #L-sun.qm
   clearTimeout(hintT); hintT=setTimeout(function(){ if(!unlocked&&!G)hint.classList.add('on'); },3200);
  }
  fr.addEventListener('load',dress);
- fr.src='beeper.html';
+ fr.src='beeper.html?wall=bond-wall.jpg';
 
  /* ---------- the swipe: the lock screen follows the finger up, the home screen comes forward under it ---------- */
  var G=null, cur=0;
@@ -952,7 +953,7 @@ html,body{background:var(--cv) fixed!important}
 </style>
 <div class="app" dir="rtl" lang="he">
   <header class="top">
-    <div class="brand"><i aria-hidden="true"></i>סטודיו קוונטו <span style="font-weight:400;color:var(--m);margin-inline-start:6px">9.43</span><a href="night.html" style="margin-inline-start:8px;font-size:12px;color:var(--m)">לסטודיו של הלילה</a></div>
+    <div class="brand"><i aria-hidden="true"></i>סטודיו קוונטו <span style="font-weight:400;color:var(--m);margin-inline-start:6px">9.44</span><a href="night.html" style="margin-inline-start:8px;font-size:12px;color:var(--m)">לסטודיו של הלילה</a></div>
     <div class="seg" id="modeSeg" role="group" aria-label="מה רואים בטלפון"><button data-v="app" title="האפליקציה של נימר, כמו שהיא">האפליקציה</button><button data-v="canvas" title="רק הרקע, הכדור והבר">רקע וכדור</button></div>
     <div class="seg" id="themeSeg" role="group" aria-label="ערכה"><button data-v="light">יום</button><button data-v="dark">לילה</button></div>
     <div class="seg" id="devSeg" role="group" aria-label="תצוגה"><button data-v="frame">מסגרת</button><button data-v="full">מסך מלא</button></div>
@@ -7883,7 +7884,7 @@ html.qm .tip{display:none!important}
  ['input','change'].forEach(function(ev){ window.addEventListener(ev,function(e){ if(PASS||!G||e.target!==G.el||G.mode==='h')return; e.stopImmediatePropagation(); if(G.el.value!==G.v0)G.el.value=G.v0; },true); });
 })();
 </script>
-<script id="qm-update">/* the studio on the phone keeps itself current: a small file beside the page names the released version */(function(){try{var V="9.43",h=location.hostname,q0=new URLSearchParams(location.search);if(!/github\.io$/.test(h)&&q0.get("qup")!=="1")return;var busy=0;function chk(){if(busy)return;busy=1;fetch("bond-version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){busy=0;t=(t||"").trim();if(!/^\d+\.\d+$/.test(t)||t===V)return;var q=new URLSearchParams(location.search);if(q.get("v")===t){var n=0;try{n=+(sessionStorage.getItem("qmr")||0);sessionStorage.setItem("qmr",String(n+1));}catch(e){}if(n<6)setTimeout(function(){q.set("r",String(Date.now()));location.replace(location.pathname+"?"+q.toString());},9000);return;}q.set("v",t);location.replace(location.pathname+"?"+q.toString());}).catch(function(){busy=0});}chk();setInterval(function(){if(!document.hidden)chk();},30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});window.addEventListener("pageshow",function(e){if(e.persisted)chk();});}catch(e){}})();</script>
+<script id="qm-update">/* the studio on the phone keeps itself current: a small file beside the page names the released version */(function(){try{var V="9.44",h=location.hostname,q0=new URLSearchParams(location.search);if(!/github\.io$/.test(h)&&q0.get("qup")!=="1")return;var busy=0;function chk(){if(busy)return;busy=1;fetch("bond-version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){busy=0;t=(t||"").trim();if(!/^\d+\.\d+$/.test(t)||t===V)return;var q=new URLSearchParams(location.search);if(q.get("v")===t){var n=0;try{n=+(sessionStorage.getItem("qmr")||0);sessionStorage.setItem("qmr",String(n+1));}catch(e){}if(n<6)setTimeout(function(){q.set("r",String(Date.now()));location.replace(location.pathname+"?"+q.toString());},9000);return;}q.set("v",t);location.replace(location.pathname+"?"+q.toString());}).catch(function(){busy=0});}chk();setInterval(function(){if(!document.hidden)chk();},30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});window.addEventListener("pageshow",function(e){if(e.persisted)chk();});}catch(e){}})();</script>
 <div id="islW"><div id="isl" role="status" aria-live="polite">
  <div class="v bn"><div class="sh"><span class="dot"></span><div class="tx"><b class="bt"></b><i class="bl"></i><div class="bar"><span class="bp"></span></div></div><div class="rt"><em class="bs"></em><span class="bc"></span></div></div></div>
  <div class="v lst"><div class="sh"><div class="k">Bond is working</div><div class="lb"></div></div></div>
