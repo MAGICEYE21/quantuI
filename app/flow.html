@@ -126,7 +126,7 @@ button.ci:active .oc{transform:scale(.94)}
 .wkf{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:14px 12px 8px;font-size:14.5px;color:rgba(20,23,28,.72)}
 .wkf b{font-size:17px;font-weight:400;color:#14171C}.wkf b i{font-style:normal;font-size:13px;color:rgba(20,23,28,.55)}
 /* on the add page the card's frame ends where the card ends; its circles stand apart under it */
-.dom{margin:0 0 30px}
+.dom{margin:0 0 46px}
 .dom .fr{margin-bottom:0}
 .dom .cir{padding:16px 0 0}
 .cimg.hm{margin-top:4px}
@@ -179,6 +179,10 @@ html.emb .done{bottom:98px}
 html.emb .top{margin-top:34px}
 /* inside the app the page fills whatever width the app is drawn at, and a card takes the same share of the screen as in the approved reference */
 html.emb main{max-width:none;padding-left:8.35vw;padding-right:8.35vw}
+
+/* Roi, Dec 7, 22:35: inside the app the heading of the page sits under the connect card, near it, on the language's side. The empty top strip is for the other screens' back button */
+html.emb .top:empty{display:none}
+html.emb .top:empty+h1{margin-top:12px}
 </style>
 </head>
 <body>
