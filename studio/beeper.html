@@ -213,7 +213,10 @@ body.real .sc .mx.fin{animation:finr .6s ease}
 #card.mini .low{transition:max-height var(--td,.5s) cubic-bezier(.3,.7,.2,1),opacity .1s ease,margin var(--td,.5s) cubic-bezier(.3,.7,.2,1),padding var(--td,.5s) cubic-bezier(.3,.7,.2,1)}
 /* Roi, Dec 7, 14:09: "Bond is not seen well enough in the capsule when it is closed". On clear glass over a light picture his lines are drawn heavier and in a deeper blue */
 .sc .o{transition:opacity .3s ease .12s,filter .35s ease}
-#card.mini.float.ltbar .sc .o{filter:brightness(.6) saturate(1.7) contrast(1.15)}
+#card.mini.float.ltbar .sc .o{filter:brightness(.78) saturate(1.35)}
+#card.mini.float .sc .o{height:auto}
+#card.mini.float .sc .fq{width:31px;height:31px}
+#card.mini.float .sc{padding-top:5px!important;padding-bottom:5px!important}
 @media (prefers-reduced-motion:reduce){#card,#card .low,#card .sc::before,#card .sc::after,.sc .o{transition:none!important}}
 
 .mxw{transition:grid-template-rows var(--td,.5s) cubic-bezier(.3,.7,.2,1),margin-top var(--td,.5s) cubic-bezier(.3,.7,.2,1),opacity .3s ease,transform .4s cubic-bezier(.3,.7,.2,1)}
@@ -582,7 +585,7 @@ document.getElementById('home').addEventListener('click',()=>{S.lift=0;apply();}
 /* Apple's limit: a dashed frame the height Apple allows, drawn when the beeper is open; it turns orange when the beeper is taller */
 function guide(){ const open=!card.classList.contains('mini'), h=card.getBoundingClientRect().height;
   /* on a clear strip Bond's lines draw a little stronger, so he still reads on light glass */
-  window.QOPTW=(!open&&S.float)?.75+1.35*(1-(S.flink?S.scr.a:S.fdark)/100):.75; /* Dec 7: heavier still, so he reads in the clear capsule */
+  window.QOPTW=(!open&&S.float)?.3:.75; /* Roi, Dec 7, 15:14: the Bond in this capsule did not even look like the real Bond, the original object. Heavy lines at this size ran into one thick ring. In the capsule he is now drawn larger, with his own fine lines, so the strands read apart as they do in the app */
   document.body.classList.toggle('showguide',!!S.guide&&open); document.body.classList.toggle('overh',h>160.5);
   const g=document.getElementById('guidesw'); if(g)g.classList.toggle('on',!!S.guide); }
 document.getElementById('guidesw').addEventListener('click',()=>{S.guide=S.guide?0:1;apply();});
