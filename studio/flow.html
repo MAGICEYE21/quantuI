@@ -230,7 +230,7 @@ function winH(d){ var im=IMG[d.k]?'<img class="cimg hm" alt="" draggable="false"
   if(d.k==='wal')return '<div class="pk pt" data-f=".53">'+im+'</div>';
   if(d.k==='trv')return '<div class="pk pb" data-f=".56">'+im+'</div>';
   if(d.k==='hom')return '<div class="pk pt" data-f=".815">'+im+'</div>';
-  if(d.k==='ppl')return '<div class="pk pt" data-f=".835">'+im+'</div>';
+  if(d.k==='ppl')return '<div class="pk pt" data-f="'+(LANG==='he'?'.7':'.835')+'">'+im+'</div>';
   if(d.k==='inv')return '<div class="st">'+shortH(d)+'<div class="pk pt" data-m="1">'+im+'</div></div>';
   if(d.pv==='week'){ var L=DL,h=''; for(var i=0;i<7;i++)h+='<div'+(i===0?' class="on"':'')+'>'+L[i]+'<b>'+(22+i)+'</b></div>'; return '<div class="wkc">'+h+'</div><div class="xp"><div class="xpi"><p class="wkf"><span>Bond gave you back this week</span><b>4:35 <i>hours</i></b></p></div></div>'; }
   return shortH(d); }
