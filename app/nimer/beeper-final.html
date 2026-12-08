@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0c1424">
-<title>Bond beeper</title>
+<title>הביפר של בונד</title>
 <style>
 :root{--sf:-apple-system,"SF Pro Text","SF Pro Display",system-ui,sans-serif;--ease:cubic-bezier(.32,.72,0,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -60,6 +60,9 @@ body.nfact #nf .nact{display:flex}
 .b.call svg{width:calc(var(--ico) * .53);height:calc(var(--ico) * .53)}
 .b.talk svg{width:calc(var(--ico) * .56);height:calc(var(--ico) * .56)}
 .b.stop svg{width:calc(var(--ico) * .37);height:calc(var(--ico) * .37)}
+.b.call svg{transition:transform .35s var(--ease)}.b.call{transition:color .25s,transform .15s}
+.bp[data-s="call"].live .b.call{color:#FF453A}
+.bp[data-s="call"].live .b.call svg{transform:rotate(135deg)}
 .base[data-s="listen"] .orb,.base[data-s="call"] .orb,.base[data-s="work"] .orb{filter:var(--of,brightness(1)) drop-shadow(0 0 7px rgba(70,150,255,.95)) brightness(1.15)}
 .base[data-s="fold"] .tx,.base[data-s="fold"] .btns{opacity:0;pointer-events:none;position:absolute;right:0}
 .base[data-s="fold"] .cap{width:var(--pw);height:var(--ph);border-radius:var(--pr);padding:0;justify-content:center;cursor:pointer;box-shadow:var(--prim),var(--drop)}
@@ -344,7 +347,7 @@ function markup(d){
 function build(){ $('#bpw').innerHTML=markup(D); var bp=$('#bp');
  var talkEl=bp.querySelector(D==='mid'?'.core':(D==='charm'?'.jewel':(D==='key'?'.crys':'.b.talk')));
  talkEl.addEventListener('click',function(e){ e.stopPropagation(); if(S==='fold'){ unfold(); return; } talk(); });
- bp.querySelector('.call').addEventListener('click',function(e){ e.stopPropagation(); if(S==='fold'){ unfold(); return; } call(); });
+ bp.querySelector('.call').addEventListener('click',function(e){ e.stopPropagation(); if(S==='fold'){ unfold(); return; } if(S==='call'){ if($('#bp').classList.contains('live'))hang(); return; } call(); });
  bp.querySelector('.stop').addEventListener('click',function(e){ e.stopPropagation(); if(S==='fold'){ unfold(); return; } stop(); });
  bp.addEventListener('click',function(){ if(S==='fold')unfold(); });
  apply(); idle(true); if(ED&&G==='pill'){ bp.classList.add('na'); set('fold'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ bp.classList.remove('na'); }); }); }
@@ -378,7 +381,7 @@ function showNf(t,act){ var n=$('#nf'); n.querySelector('p').textContent=t; docu
 function hideNf(){ if(!NFH&&!document.body.classList.contains('nfon'))return; document.body.classList.remove('nfon','nfact'); NFH=0; $('#bpw').style.setProperty('--y','99px'); place(); }
 function later(ms,f){ TT.push(setTimeout(f,ms)); }
 function clear(){ TT.forEach(clearTimeout); TT=[]; clearInterval(TM); TM=null; }
-function set(s){ S=s; var bp=$('#bp'); if(!bp)return; bp.setAttribute('data-s',s); place(); }
+function set(s){ S=s; var bp=$('#bp'); if(!bp)return; bp.setAttribute('data-s',s); bp.classList.remove('live'); var cb=bp.querySelector('.b.call'); if(cb)cb.setAttribute('aria-label','Call'); place(); }
 function say(a,b,big){ var bp=$('#bp'); if(!bp)return; var t1=bp.querySelector('.t1'), t2=bp.querySelector('.t2');
  function put(){ t1.textContent=a; t1.classList.toggle('big',!!big); if(t2)t2.textContent=b||''; t1.classList.remove('fade'); if(t2)t2.classList.remove('fade'); }
  t1.classList.add('fade'); if(t2)t2.classList.add('fade'); setTimeout(put,140); }
@@ -393,8 +396,9 @@ function talk(){ if(S==='listen'){ idle(); return; } clear(); hideNf(); set('lis
    later(3600,function(){ LAST='Table at Taizu, 20:30.'; idle(); }); }); })(); });
 }
 function call(){ if(S==='call')return; clear(); hideNf(); set('call'); say(WRD('inbound'),ONE()?'':'Opening a line'); sec=0;
- later(1500,function(){ function tk(){ var t=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2); var bp=$('#bp'); var t1=bp.querySelector('.t1'); t1.textContent=t; t1.classList.add('big'); var t2=bp.querySelector('.t2'); if(t2)t2.textContent=NOTE[LANG].line; sec++; } tk(); TM=setInterval(tk,1000); }); }
+ later(1500,function(){ var bq=$('#bp'); bq.classList.add('live'); var cq=bq.querySelector('.b.call'); if(cq)cq.setAttribute('aria-label','End call'); function tk(){ var t=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2); var bp=$('#bp'); var t1=bp.querySelector('.t1'); t1.textContent=t; t1.classList.add('big'); var t2=bp.querySelector('.t2'); if(t2)t2.textContent=NOTE[LANG].line; sec++; } tk(); TM=setInterval(tk,1000); }); }
 function stop(){ clear(); set('fold'); }
+function hang(){ clear(); idle(); }
 function approve(){ clear(); showNf(NOTE[LANG].done); if(S!=='fold'){ set('work'); say(WRD('done')); later(2800,function(){ idle(); }); } }
 $('#nact').addEventListener('click',function(e){ e.stopPropagation(); approve(); });
 $('#nf').addEventListener('click',function(){ if(!document.body.classList.contains('nfact'))hideNf(); });
@@ -478,6 +482,6 @@ function setLang(l){ LANG=l; try{ if(!FINAL)localStorage.setItem('bondBeeperLang
 $$('#lsw button').forEach(function(b){ b.addEventListener('click',function(){ setLang(b.dataset.l); }); });
 tabs(); segs(); build(); chips(); ctl(); setLang(QS.lang==='he'?'he':(QS.lang==='en'?'en':LANG));
 if(QS.edit==='1'&&!FINAL){ ED=true; document.body.classList.add('ed'); setTimeout(function(){ chips(); ctl(); view(); place(); },60); }
-window.QLAB={lang:function(l){setLang(l);},approve:function(){approve();},set:setD,talk:function(){talk();},call:function(){call();},stop:function(){stop();},edit:function(g,k){ ED=true; document.body.classList.add('ed'); if(g)G=g; if(k)PK=k; tabs(); chips(); ctl(); view(); place(); },tap:function(){ var bp=$('#bp'); if(S==='fold')unfold(); },S:function(){return S;}};
+window.QLAB={hang:function(){hang();},lang:function(l){setLang(l);},approve:function(){approve();},set:setD,talk:function(){talk();},call:function(){call();},stop:function(){stop();},edit:function(g,k){ ED=true; document.body.classList.add('ed'); if(g)G=g; if(k)PK=k; tabs(); chips(); ctl(); view(); place(); },tap:function(){ var bp=$('#bp'); if(S==='fold')unfold(); },S:function(){return S;}};
 })();
 </script></body></html>
