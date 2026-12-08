@@ -234,7 +234,7 @@ var FRS=[['none','ללא'],['line','קו'],['metal','מתכת'],['glass','זכו
 
 var DEF={
  base:{h:65,w:380,soft:100,y:99,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:24,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26,obr:0,ogl:0,pframe:'metal',pfw:6,pfcol:'silver'},
- glass:{h:65,w:380,soft:66,y:99,bg:'#3A3A3C',tone:-24,tr:36,glass:12,sheen:1,shadow:18,frame:'metal',fw:3.5,fcol:'graphite',orb:34,orbc:'blue',txt:16,word:'Sir.',ico:38,gap:62,pal:'today',pw:66,ph:58,porb:34,obr:75,ogl:66,pframe:'metal',pfw:1.5,pfcol:'graphite'},
+ glass:{h:65,w:380,soft:66,y:99,bg:'#3A3A3C',tone:-24,tr:36,glass:0,sheen:1,shadow:18,frame:'metal',fw:3.5,fcol:'graphite',orb:34,orbc:'blue',txt:16,word:'Sir.',ico:38,gap:62,pal:'today',pw:66,ph:58,porb:34,obr:75,ogl:66,pframe:'metal',pfw:1.5,pfcol:'graphite'},
  mid:{h:84,w:380,soft:100,y:92,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:34,orbc:'blue',txt:13.5,word:'Sir.',ico:46,gap:52,pal:'today',pw:88,ph:38,porb:26,obr:0,ogl:0,pframe:'metal',pfw:6,pfcol:'silver'},
  white:{h:65,w:380,soft:100,y:99,bg:'#FAFAFB',tone:0,tr:8,glass:24,sheen:0,shadow:32,frame:'none',fw:0,fcol:'white',orb:24,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26,obr:0,ogl:0,pframe:'none',pfw:0,pfcol:'white'},
  charm:{h:84,w:300,soft:100,y:84,bg:'#13264A',tone:-12,tr:0,glass:0,sheen:80,shadow:50,frame:'metal',fw:4,fcol:'silver',orb:44,txt:15,word:'Sir.',ico:44,gap:20,pal:'today'},
@@ -271,7 +271,7 @@ var PR={
 var OV={charm:{h:{n:'גודל',min:52,max:150},gap:{min:4,max:60},ico:{min:28,max:64},orb:{min:16,max:110}},
  key:{h:{min:44,max:130},w:{min:200},gap:{n:'כיפות',min:18,max:70},ico:{n:'סמלים',min:10,max:28,pp:12}}};
 var HIDE={charm:{w:1},key:{},mid:{gap:1}};
-var GROUPS={shape:['h','w','soft','y'],mat:['bg','tone','tr','glass','sheen','shadow'],frame:['frame','fw','fcol'],bond:['orb','orbc','obr','ogl'],cnt:['txt','word','ico','gap','pal'],pill:['pw','ph','porb','pframe','pfw','pfcol']};
+var GROUPS={shape:['h','w','soft'],mat:['bg','tone','tr','sheen','shadow'],frame:['frame','fw','fcol'],bond:['orb','orbc','obr','ogl'],cnt:['txt','word','ico','gap','pal'],pill:['pw','ph','porb','pframe','pfw','pfcol']};
 
 function pr(k){ var b=PR[k], o=(OV[D]&&OV[D][k])||{}, r={}; for(var a in b)r[a]=b[a]; for(var a2 in o)r[a2]=o[a2]; return r; }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -323,8 +323,8 @@ function apply(){ var p=P(), bp=$('#bp'); if(!bp)return; var s=bp.style;
  if(light){ if(lum(ct)>0.6)ct='#1C1C1E'; if(p.pal==='white'){ cc=ct=cs='#1C1C1E'; } }
  var r=Math.min(p.h,D==='key'?p.h:p.h)/2*p.soft/100;
  s.setProperty('--h',p.h+'px'); s.setProperty('--w',p.w+'px'); s.setProperty('--r',r.toFixed(1)+'px');
- $('#bpw').style.setProperty('--y',p.y+'px');
- s.setProperty('--bgc',rgba(B,a)); s.setProperty('--gl',p.glass+'px'); s.setProperty('--sh',(p.sheen/100).toFixed(3));
+ $('#bpw').style.setProperty('--y','99px');
+ s.setProperty('--bgc',rgba(B,a)); s.setProperty('--gl','0px'); s.setProperty('--sh',(p.sheen/100).toFixed(3));
  s.setProperty('--orb',p.orb+'px'); s.setProperty('--pw',p.pw+'px'); s.setProperty('--ph',p.ph+'px'); s.setProperty('--pr',(p.ph/2*p.soft/100).toFixed(1)+'px'); s.setProperty('--porb',p.porb+'px'); s.setProperty('--prim',rim(p.pframe,p.pfw,p.pfcol));
  var g=p.ogl/100, wb=p.orbc==='white'; s.setProperty('--of','brightness('+(1+p.obr/100*.8).toFixed(3)+') saturate('+(1+p.obr/100*.35).toFixed(3)+')'+(g>0?' drop-shadow(0 0 '+(1.5+g*2.5).toFixed(1)+'px '+(wb?'rgba(255,255,255,'+(.8*g).toFixed(3)+')':'rgba(150,200,255,'+(.85*g).toFixed(3)+')')+') drop-shadow(0 0 '+(3+g*11).toFixed(1)+'px '+(wb?'rgba(255,255,255,'+(.55*g).toFixed(3)+')':'rgba(60,140,255,'+(.9*g).toFixed(3)+')')+')':'')); s.setProperty('--txt',p.txt+'px'); s.setProperty('--ico',p.ico+'px'); s.setProperty('--gap',p.gap+'px');
  s.setProperty('--cc',cc); s.setProperty('--ct',ct); s.setProperty('--cs',cs); s.setProperty('--tc',light?'#1C1C1E':'#F3F1EB');
@@ -407,8 +407,8 @@ function ctl(){ var k=PK, q=pr(k), p=P(), c=$('#ctl');
  $$('[data-v]',c).forEach(function(b){ b.addEventListener('click',function(){ var v=b.dataset.v; p[k]=v; if(k==='frame'&&v!=='none'&&p.fw<1)p.fw=v==='metal'?6:1; if(k==='pframe'&&v!=='none'&&p.pfw<1)p.pfw=v==='metal'?5:1; changed(true); ctl(); }); });
 }
 function changed(redraw){ apply(); refreshChips(); save(); if(redraw&&!pr(PK).t)ctl(); }
-function note(){ var p=P(), n=$('#nt'); if(!n)return; var warn=p.tr>0&&p.glass>0;
- n.className='nt'+(warn?' warn':''); n.innerHTML='<i></i>'+(warn?'טשטוש של הטפט מאחורי צורה משלנו לא קיים באייפון. זכוכית אמיתית יש רק במשטח הרגיל של אפל.':'אפשרי במסך הנעילה'); }
+function note(){ var p=P(), n=$('#nt'); if(!n)return; var warn=false;
+ n.className='nt'+(warn?' warn':''); n.innerHTML='<i></i>'+'כך זה ייראה באייפון'; }
 
 function setD(d){ if(d===D)return; D=d; clear(); S='idle'; segs(); build(); chips(); ctl(); save(); }
 $$('#dsw button,#dseg button').forEach(function(b){ b.addEventListener('click',function(){ setD(b.dataset.d); }); });
@@ -419,7 +419,7 @@ $('#done').addEventListener('click',function(){ ED=false; document.body.classLis
 var rstT=null; $('#rst').addEventListener('click',function(){ var b=this; if(!rstT){ b.textContent='שוב לאיפוס'; rstT=setTimeout(function(){ b.textContent='איפוס'; rstT=null; },2200); return; } clearTimeout(rstT); rstT=null; b.textContent='איפוס'; PS[D]=clone(DEF[D]); apply(); chips(); ctl(); save(); toast('חזר לברירת המחדל'); });
 function toast(t){ var e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('on'); },1600); }
 $('#cpy').addEventListener('click',function(){ var p=P(); var names={base:'Today’s base (round)',glass:'Glass in the base frame',mid:'Bond in the centre',white:'White',charm:'The Charm',key:'The Key'};
- var txt='Bond beeper — '+names[D]+'\n'+JSON.stringify(Object.assign({design:D,units:'points',radius:+(p.h/2*p.soft/100).toFixed(1)},p),null,2);
+ var out=Object.assign({design:D,units:'points',radius:+(p.h/2*p.soft/100).toFixed(1)},p); delete out.glass; delete out.y; var txt='Bond beeper — '+names[D]+'\n'+JSON.stringify(out,null,2);
  function ok(){ toast('הועתק, אפשר להדביק לנימר'); }
  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok,function(){ fb(txt); }); } else fb(txt);
  function fb(t){ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){} ta.remove(); } });
