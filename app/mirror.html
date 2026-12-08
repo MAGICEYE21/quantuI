@@ -37,7 +37,7 @@
 <script>
 (function(){
   /* the mirror as it is in the app now, and the range of each control as the studio has it */
-  var BASE={a:.66,v:30,soft:92,gap:0,blur:0,depth:0,tone:.3}, KEY='bondMirrorEd';
+  var BASE={a:.66,v:16,soft:92,gap:0,blur:0,depth:0,tone:.3}, KEY='bondMirrorEd';
   var R={a:[0,1,.01],v:[3,100,1],soft:[0,100,1],gap:[-150,150,1],blur:[0,20,.5],depth:[0,1,.01],tone:[0,1,.01]};
   var M={}, k; for(k in BASE)M[k]=BASE[k];
   try{ var sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv)for(k in sv)if(k in BASE)M[k]=+sv[k]; }catch(e){}
