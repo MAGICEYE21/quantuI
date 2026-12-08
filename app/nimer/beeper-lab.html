@@ -231,7 +231,7 @@ var FRS=[['none','ללא'],['line','קו'],['metal','מתכת'],['glass','זכו
 
 var DEF={
  base:{h:65,w:380,soft:100,y:99,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:24,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26},
- glass:{h:65,w:380,soft:100,y:99,bg:'#202938',tone:0,tr:58,glass:24,sheen:14,shadow:18,frame:'metal',fw:6,fcol:'silver',orb:26,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26},
+ glass:{h:65,w:380,soft:66,y:99,bg:'#3A3A3C',tone:-24,tr:36,glass:12,sheen:1,shadow:18,frame:'metal',fw:5.5,fcol:'graphite',orb:34,orbc:'blue',txt:16,word:'Sir.',ico:38,gap:62,pal:'today',pw:88,ph:38,porb:26},
  mid:{h:84,w:380,soft:100,y:92,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:34,orbc:'blue',txt:13.5,word:'Sir.',ico:46,gap:52,pal:'today',pw:88,ph:38,porb:26},
  white:{h:65,w:380,soft:100,y:99,bg:'#FAFAFB',tone:0,tr:8,glass:24,sheen:0,shadow:32,frame:'none',fw:0,fcol:'white',orb:24,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26},
  charm:{h:84,w:300,soft:100,y:84,bg:'#13264A',tone:-12,tr:0,glass:0,sheen:80,shadow:50,frame:'metal',fw:4,fcol:'silver',orb:44,txt:15,word:'Sir.',ico:44,gap:20,pal:'today'},
@@ -267,10 +267,10 @@ var GROUPS={shape:['h','w','soft','y'],mat:['bg','tone','tr','glass','sheen','sh
 
 function pr(k){ var b=PR[k], o=(OV[D]&&OV[D][k])||{}, r={}; for(var a in b)r[a]=b[a]; for(var a2 in o)r[a2]=o[a2]; return r; }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
-var D='base', PS=clone(DEF), G='shape', PK='h', ED=false;
-try{ var sv=JSON.parse(localStorage.getItem('bondBeeperLab4')||'null'); if(!sv){ sv=JSON.parse(localStorage.getItem('bondBeeperLab3')||'null'); if(sv&&sv.PS&&sv.PS.glass){ sv.PS.glass.orbc='blue'; sv.PS.glass.pal='today'; } } if(sv&&sv.PS){ for(var d in DEF){ PS[d]=Object.assign(clone(DEF[d]),sv.PS[d]||{}); } if(DEF[sv.D])D=sv.D; } }catch(e){}
+var D='glass', PS=clone(DEF), G='shape', PK='h', ED=false;
+try{ var sv=JSON.parse(localStorage.getItem('bondBeeperLab4')||'null'); if(!sv){ sv=JSON.parse(localStorage.getItem('bondBeeperLab3')||'null'); if(sv&&sv.PS&&sv.PS.glass){ sv.PS.glass.orbc='blue'; sv.PS.glass.pal='today'; } } if(sv&&sv.PS){ for(var d in DEF){ PS[d]=Object.assign(clone(DEF[d]),sv.PS[d]||{}); } if(DEF[sv.D])D=sv.D; if((sv.ver||0)<5){ PS.glass=clone(DEF.glass); D='glass'; } } }catch(e){}
 var QS={}; try{ QS=Object.fromEntries(new URLSearchParams(location.search)); }catch(e){} if(QS.d&&DEF[QS.d])D=QS.d;
-var svT=null; function save(){ clearTimeout(svT); svT=setTimeout(function(){ try{ localStorage.setItem('bondBeeperLab4',JSON.stringify({D:D,PS:PS})); }catch(e){} },250); }
+var svT=null; function save(){ clearTimeout(svT); svT=setTimeout(function(){ try{ localStorage.setItem('bondBeeperLab4',JSON.stringify({D:D,PS:PS,ver:5})); }catch(e){} },250); }
 function P(){ return PS[D]; }
 
 /* colour helpers */
@@ -306,7 +306,7 @@ function build(){ $('#bpw').innerHTML=markup(D); var bp=$('#bp');
  bp.querySelector('.call').addEventListener('click',function(e){ e.stopPropagation(); if(S==='fold'){ unfold(); return; } call(); });
  bp.querySelector('.stop').addEventListener('click',function(e){ e.stopPropagation(); if(S==='fold'){ unfold(); return; } stop(); });
  bp.addEventListener('click',function(){ if(S==='fold')unfold(); });
- apply(); idle(true); if(!(ED&&G!=='pill')){ bp.classList.add('na'); set('fold'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ bp.classList.remove('na'); }); }); }
+ apply(); idle(true); if(ED&&G==='pill'){ bp.classList.add('na'); set('fold'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ bp.classList.remove('na'); }); }); }
 }
 function apply(){ var p=P(), bp=$('#bp'); if(!bp)return; var s=bp.style;
  var B=toned(p.bg,p.tone), a=1-p.tr/100, light=lum(B)>0.55&&a>0.5;
@@ -405,10 +405,10 @@ $$('#dsw button,#dseg button').forEach(function(b){ b.addEventListener('click',f
 function view(){ if(G==='pill'){ if(S!=='fold'){ clear(); set('fold'); } } else if(S==='fold'){ idle(); } }
 $$('#tabs button').forEach(function(b){ b.addEventListener('click',function(){ G=b.dataset.g; tabs(); chips(); ctl(); view(); }); });
 $('#edit').addEventListener('click',function(){ ED=true; document.body.classList.add('ed'); chips(); ctl(); view(); place(); });
-$('#done').addEventListener('click',function(){ ED=false; document.body.classList.remove('ed'); if(S!=='fold')stop(); place(); save(); });
+$('#done').addEventListener('click',function(){ ED=false; document.body.classList.remove('ed'); if(G==='pill'&&S==='fold')idle(); place(); save(); });
 var rstT=null; $('#rst').addEventListener('click',function(){ var b=this; if(!rstT){ b.textContent='שוב לאיפוס'; rstT=setTimeout(function(){ b.textContent='איפוס'; rstT=null; },2200); return; } clearTimeout(rstT); rstT=null; b.textContent='איפוס'; PS[D]=clone(DEF[D]); apply(); chips(); ctl(); save(); toast('חזר לברירת המחדל'); });
 function toast(t){ var e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('on'); },1600); }
-$('#cpy').addEventListener('click',function(){ var p=P(); var names={base:'Today’s base (round)',charm:'The Charm',key:'The Key'};
+$('#cpy').addEventListener('click',function(){ var p=P(); var names={base:'Today’s base (round)',glass:'Glass in the base frame',mid:'Bond in the centre',white:'White',charm:'The Charm',key:'The Key'};
  var txt='Bond beeper — '+names[D]+'\n'+JSON.stringify(Object.assign({design:D,units:'points',radius:+(p.h/2*p.soft/100).toFixed(1)},p),null,2);
  function ok(){ toast('הועתק, אפשר להדביק לנימר'); }
  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok,function(){ fb(txt); }); } else fb(txt);
