@@ -47,8 +47,8 @@ body.desk #app{inset:auto;left:50%;top:50%;width:402px;height:874px;border-radiu
 .b.stop svg{width:calc(var(--ico) * .37);height:calc(var(--ico) * .37)}
 .base[data-s="listen"] .orb,.base[data-s="call"] .orb,.base[data-s="work"] .orb{filter:drop-shadow(0 0 7px rgba(70,150,255,.95)) brightness(1.25)}
 .base[data-s="fold"] .tx,.base[data-s="fold"] .btns{opacity:0;pointer-events:none;position:absolute;right:0}
-.base[data-s="fold"] .cap{width:84px;height:36px;border-radius:18px;padding:0;justify-content:center;background:rgba(255,255,255,.94);box-shadow:0 10px 22px -12px rgba(0,0,0,.55);cursor:pointer}
-.base[data-s="fold"] .orb{width:22px;height:22px}
+.base[data-s="fold"] .cap{width:var(--pw);height:var(--ph);border-radius:var(--pr);padding:0;justify-content:center;cursor:pointer}
+.base[data-s="fold"] .orb{width:var(--porb);height:var(--porb)}
 
 /* Bond in the centre */
 .mid .cap{position:relative;width:var(--w);height:var(--h);border-radius:var(--r);background:var(--bgc);box-shadow:var(--rim),var(--drop);-webkit-backdrop-filter:blur(var(--gl)) saturate(1.5);backdrop-filter:blur(var(--gl)) saturate(1.5);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--h) * .5 - var(--ico) * .5 + 2px);color:var(--tc);transition:width .5s var(--ease),height .5s var(--ease),border-radius .5s var(--ease),background-color .3s,padding .5s var(--ease)}
@@ -60,8 +60,8 @@ body.desk #app{inset:auto;left:50%;top:50%;width:402px;height:874px;border-radiu
 .mid .b{position:relative}
 .mid[data-s="listen"] .orb,.mid[data-s="call"] .orb,.mid[data-s="work"] .orb{filter:drop-shadow(0 0 8px rgba(70,150,255,.95)) brightness(1.2)}
 .mid[data-s="fold"] .b,.mid[data-s="fold"] .t1{opacity:0;pointer-events:none}
-.mid[data-s="fold"] .cap{width:84px;height:36px;border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 10px 22px -12px rgba(0,0,0,.55);cursor:pointer}
-.mid[data-s="fold"] .orb{width:22px;height:22px}
+.mid[data-s="fold"] .cap{width:var(--pw);height:var(--ph);border-radius:var(--pr);padding:0;cursor:pointer}
+.mid[data-s="fold"] .orb{width:var(--porb);height:var(--porb)}
 .mid[data-s="fold"] .core{gap:0}
 .base[data-s="listen"] .orb.w,.base[data-s="call"] .orb.w,.base[data-s="work"] .orb.w{filter:drop-shadow(0 0 3px rgba(170,210,255,1)) drop-shadow(0 0 9px rgba(80,150,255,.95))}
 .tl .pv .orb{display:block}
@@ -69,6 +69,7 @@ body.desk #app{inset:auto;left:50%;top:50%;width:402px;height:874px;border-radiu
 .bz{position:absolute;inset:calc(var(--fw) * -1);border-radius:calc(var(--r) + var(--fw));padding:var(--fw);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(0,0,0,0) 62%,rgba(0,0,0,.28)),var(--cmetal);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;display:none}
 .bp.mt .bz{display:block}
 .bz.s{inset:calc(var(--fw2) * -1);border-radius:50%;padding:var(--fw2)}
+.na,.na *{transition:none!important}
 /* the charm */
 .charm{display:flex;flex-direction:column;align-items:center}
 .charm .trio{display:flex;align-items:center}
@@ -143,7 +144,7 @@ body.ed #sheet{transform:none}
 .tb.strong{color:#6AA6FF;font-weight:600}
 #dseg{display:flex;gap:2px;padding:3px;border-radius:16px;background:rgba(118,118,128,.24)}
 #dseg button.on{background:rgba(255,255,255,.92);color:#14171c}
-.tabs{display:flex;justify-content:center;gap:22px;margin:12px 0 2px}
+.tabs{display:flex;justify-content:center;gap:18px;margin:12px 0 2px}
 .tabs button{position:relative;height:30px;font-size:15px;font-weight:600;color:rgba(255,255,255,.45);transition:color .2s}
 .tabs button.on{color:#fff}
 .tabs button.on::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:2px;border-radius:1px;background:#fff}
@@ -192,7 +193,6 @@ body.ed #sheet{transform:none}
  <div id="ls">
   <div id="wall"></div>
   <div id="dt"></div><div id="tm"></div>
-  <div id="wg"><i></i><div><b>Sir.</b><span>Flight booked.</span></div></div>
   <div id="bpw"></div>
   <div class="cn l"><svg viewBox="0 0 24 24"><path d="M8.5 3h7v3.2L14 9v11.5a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5V9L8.5 6.2z"/><path d="M12 13v2"/></svg></div>
   <div class="cn r"><svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.4-2h6.2L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg></div>
@@ -204,7 +204,7 @@ body.ed #sheet{transform:none}
   <div class="hd"><button id="rst" class="tb" type="button">איפוס</button>
    <div id="dseg"><button data-d="base" type="button">בסיס</button><button data-d="glass" type="button">זכוכית</button><button data-d="mid" type="button">מרכז</button><button data-d="white" type="button">לבן</button></div>
    <button id="done" class="tb strong" type="button">סיום</button></div>
-  <div class="tabs" id="tabs"><button data-g="shape" type="button">צורה</button><button data-g="mat" type="button">חומר</button><button data-g="frame" type="button">מסגרת</button><button data-g="cnt" type="button">תוכן</button></div>
+  <div class="tabs" id="tabs"><button data-g="shape" type="button">צורה</button><button data-g="mat" type="button">חומר</button><button data-g="frame" type="button">מסגרת</button><button data-g="cnt" type="button">תוכן</button><button data-g="pill" type="button">גלולה</button></div>
   <div class="chips" id="chips"></div>
   <div class="ctl" id="ctl"></div>
   <div class="ft"><span class="nt" id="nt"></span><button id="cpy" type="button">העתק לנימר</button></div>
@@ -230,10 +230,10 @@ var BGS=['#1C1C1E','#000000','#2C2C2E','#0F1A2E','#16294A','#3A3A3C','#F2F2F7','
 var FRS=[['none','ללא'],['line','קו'],['metal','מתכת'],['glass','זכוכית'],['glow','הילה']];
 
 var DEF={
- base:{h:65,w:380,soft:100,y:99,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:24,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today'},
- glass:{h:65,w:380,soft:100,y:99,bg:'#202938',tone:0,tr:58,glass:24,sheen:14,shadow:18,frame:'metal',fw:6,fcol:'silver',orb:26,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today'},
- mid:{h:84,w:380,soft:100,y:92,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:34,orbc:'blue',txt:13.5,word:'Sir.',ico:46,gap:52,pal:'today'},
- white:{h:65,w:380,soft:100,y:99,bg:'#FAFAFB',tone:0,tr:8,glass:24,sheen:0,shadow:32,frame:'none',fw:0,fcol:'white',orb:24,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today'},
+ base:{h:65,w:380,soft:100,y:99,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:24,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26},
+ glass:{h:65,w:380,soft:100,y:99,bg:'#202938',tone:0,tr:58,glass:24,sheen:14,shadow:18,frame:'metal',fw:6,fcol:'silver',orb:26,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26},
+ mid:{h:84,w:380,soft:100,y:92,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:34,orbc:'blue',txt:13.5,word:'Sir.',ico:46,gap:52,pal:'today',pw:88,ph:38,porb:26},
+ white:{h:65,w:380,soft:100,y:99,bg:'#FAFAFB',tone:0,tr:8,glass:24,sheen:0,shadow:32,frame:'none',fw:0,fcol:'white',orb:24,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26},
  charm:{h:84,w:300,soft:100,y:84,bg:'#13264A',tone:-12,tr:0,glass:0,sheen:80,shadow:50,frame:'metal',fw:4,fcol:'silver',orb:44,txt:15,word:'Sir.',ico:44,gap:20,pal:'today'},
  key:{h:68,w:356,soft:40,y:99,bg:'#0F1E3D',tone:0,tr:0,glass:0,sheen:70,shadow:50,frame:'metal',fw:1.5,fcol:'silver',orb:34,txt:15,word:'Sir.',ico:16,gap:24,pal:'today'}};
 var PR={
@@ -256,11 +256,14 @@ var PR={
  word:{g:'cnt',n:'פנייה',t:'tx'},
  ico:{g:'cnt',n:'כפתורים',min:24,max:60,st:1,pp:5,gl:'<circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/>'},
  gap:{g:'cnt',n:'מרווח',min:28,max:72,st:1,pp:5,gl:'<path d="M4 6v12M20 6v12M7.5 12h9M10 9.5 7.5 12 10 14.5M14 9.5l2.5 2.5-2.5 2.5"/>'},
- pal:{g:'cnt',n:'צבעים',t:'pal'}};
+ pal:{g:'cnt',n:'צבעים',t:'pal'},
+ pw:{g:'pill',n:'רוחב',min:36,max:220,st:1,pp:2,gl:'<path d="M3.5 12h17M7 8.5 3.5 12 7 15.5M17 8.5 20.5 12 17 15.5"/>'},
+ ph:{g:'pill',n:'גובה',min:24,max:90,st:1,pp:4,gl:'<path d="M12 3.5v17M8.5 7 12 3.5 15.5 7M8.5 17 12 20.5 15.5 17"/>'},
+ porb:{g:'pill',n:'בונד',min:12,max:64,st:1,pp:5,gl:'<circle cx="12" cy="12" r="6.8"/>'}};
 var OV={charm:{h:{n:'גודל',min:52,max:150},gap:{min:4,max:60},ico:{min:28,max:64},orb:{min:16,max:110}},
  key:{h:{min:44,max:130},w:{min:200},gap:{n:'כיפות',min:18,max:70},ico:{n:'סמלים',min:10,max:28,pp:12}}};
 var HIDE={charm:{w:1},key:{},mid:{gap:1}};
-var GROUPS={shape:['h','w','soft','y'],mat:['bg','tone','tr','glass','sheen','shadow'],frame:['frame','fw','fcol'],cnt:['orb','orbc','txt','word','ico','gap','pal']};
+var GROUPS={shape:['h','w','soft','y'],mat:['bg','tone','tr','glass','sheen','shadow'],frame:['frame','fw','fcol'],cnt:['orb','orbc','txt','word','ico','gap','pal'],pill:['pw','ph','porb']};
 
 function pr(k){ var b=PR[k], o=(OV[D]&&OV[D][k])||{}, r={}; for(var a in b)r[a]=b[a]; for(var a2 in o)r[a2]=o[a2]; return r; }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -303,7 +306,7 @@ function build(){ $('#bpw').innerHTML=markup(D); var bp=$('#bp');
  bp.querySelector('.call').addEventListener('click',function(e){ e.stopPropagation(); if(S==='fold'){ unfold(); return; } call(); });
  bp.querySelector('.stop').addEventListener('click',function(e){ e.stopPropagation(); if(S==='fold'){ unfold(); return; } stop(); });
  bp.addEventListener('click',function(){ if(S==='fold')unfold(); });
- apply(); idle(true);
+ apply(); idle(true); if(!(ED&&G!=='pill')){ bp.classList.add('na'); set('fold'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ bp.classList.remove('na'); }); }); }
 }
 function apply(){ var p=P(), bp=$('#bp'); if(!bp)return; var s=bp.style;
  var B=toned(p.bg,p.tone), a=1-p.tr/100, light=lum(B)>0.55&&a>0.5;
@@ -313,7 +316,7 @@ function apply(){ var p=P(), bp=$('#bp'); if(!bp)return; var s=bp.style;
  s.setProperty('--h',p.h+'px'); s.setProperty('--w',p.w+'px'); s.setProperty('--r',r.toFixed(1)+'px');
  $('#bpw').style.setProperty('--y',p.y+'px');
  s.setProperty('--bgc',rgba(B,a)); s.setProperty('--gl',p.glass+'px'); s.setProperty('--sh',(p.sheen/100).toFixed(3));
- s.setProperty('--orb',p.orb+'px'); s.setProperty('--txt',p.txt+'px'); s.setProperty('--ico',p.ico+'px'); s.setProperty('--gap',p.gap+'px');
+ s.setProperty('--orb',p.orb+'px'); s.setProperty('--pw',p.pw+'px'); s.setProperty('--ph',p.ph+'px'); s.setProperty('--pr',(p.ph/2*p.soft/100).toFixed(1)+'px'); s.setProperty('--porb',p.porb+'px'); s.setProperty('--txt',p.txt+'px'); s.setProperty('--ico',p.ico+'px'); s.setProperty('--gap',p.gap+'px');
  s.setProperty('--cc',cc); s.setProperty('--ct',ct); s.setProperty('--cs',cs); s.setProperty('--tc',light?'#1C1C1E':'#F3F1EB');
  var sd=p.shadow/100; s.setProperty('--drop',sd>0?('0 '+(p.h*.16).toFixed(1)+'px '+(p.h*.42).toFixed(1)+'px -'+(p.h*.12).toFixed(1)+'px rgba(0,0,0,'+(sd*.62).toFixed(3)+')'):'0 0 0 0 transparent');
  s.setProperty('--rim',rim(p.frame,p.fw,p.fcol));
@@ -346,7 +349,6 @@ function call(){ if(S==='call')return; clear(); set('call'); say('Bonding…',ON
  later(1500,function(){ function tk(){ var t=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2); var bp=$('#bp'); var t1=bp.querySelector('.t1'); t1.textContent=t; t1.classList.add('big'); var t2=bp.querySelector('.t2'); if(t2)t2.textContent='On the line'; sec++; } tk(); TM=setInterval(tk,1000); }); }
 function stop(){ clear(); set('fold'); }
 function unfold(){ idle(); }
-$('#wg').addEventListener('click',function(){ if(S==='fold')unfold(); else stop(); });
 
 /* edit mode placement: keep the beeper above the sheet */
 var dy=0;
@@ -400,9 +402,10 @@ function note(){ var p=P(), n=$('#nt'); if(!n)return; var warn=p.tr>0&&p.glass>0
 
 function setD(d){ if(d===D)return; D=d; clear(); S='idle'; segs(); build(); chips(); ctl(); save(); }
 $$('#dsw button,#dseg button').forEach(function(b){ b.addEventListener('click',function(){ setD(b.dataset.d); }); });
-$$('#tabs button').forEach(function(b){ b.addEventListener('click',function(){ G=b.dataset.g; tabs(); chips(); ctl(); }); });
-$('#edit').addEventListener('click',function(){ ED=true; document.body.classList.add('ed'); chips(); ctl(); place(); });
-$('#done').addEventListener('click',function(){ ED=false; document.body.classList.remove('ed'); place(); save(); });
+function view(){ if(G==='pill'){ if(S!=='fold'){ clear(); set('fold'); } } else if(S==='fold'){ idle(); } }
+$$('#tabs button').forEach(function(b){ b.addEventListener('click',function(){ G=b.dataset.g; tabs(); chips(); ctl(); view(); }); });
+$('#edit').addEventListener('click',function(){ ED=true; document.body.classList.add('ed'); chips(); ctl(); view(); place(); });
+$('#done').addEventListener('click',function(){ ED=false; document.body.classList.remove('ed'); if(S!=='fold')stop(); place(); save(); });
 var rstT=null; $('#rst').addEventListener('click',function(){ var b=this; if(!rstT){ b.textContent='שוב לאיפוס'; rstT=setTimeout(function(){ b.textContent='איפוס'; rstT=null; },2200); return; } clearTimeout(rstT); rstT=null; b.textContent='איפוס'; PS[D]=clone(DEF[D]); apply(); chips(); ctl(); save(); toast('חזר לברירת המחדל'); });
 function toast(t){ var e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('on'); },1600); }
 $('#cpy').addEventListener('click',function(){ var p=P(); var names={base:'Today’s base (round)',charm:'The Charm',key:'The Key'};
@@ -418,7 +421,7 @@ clock(); setInterval(clock,10000);
 function fit(){ var desk=innerWidth>560; document.body.classList.toggle('desk',desk); if(desk)document.body.style.setProperty('--dk',Math.min(1,(innerHeight-40)/874).toFixed(3)); place(); }
 addEventListener('resize',fit); fit();
 tabs(); segs(); build(); chips(); ctl();
-if(QS.edit==='1'){ ED=true; document.body.classList.add('ed'); setTimeout(function(){ chips(); ctl(); place(); },60); }
-window.QLAB={set:setD,talk:function(){talk();},call:function(){call();},stop:function(){stop();},edit:function(g,k){ ED=true; document.body.classList.add('ed'); if(g)G=g; if(k)PK=k; tabs(); chips(); ctl(); place(); },S:function(){return S;}};
+if(QS.edit==='1'){ ED=true; document.body.classList.add('ed'); setTimeout(function(){ chips(); ctl(); view(); place(); },60); }
+window.QLAB={set:setD,talk:function(){talk();},call:function(){call();},stop:function(){stop();},edit:function(g,k){ ED=true; document.body.classList.add('ed'); if(g)G=g; if(k)PK=k; tabs(); chips(); ctl(); view(); place(); },tap:function(){ var bp=$('#bp'); if(S==='fold')unfold(); },S:function(){return S;}};
 })();
 </script></body></html>
