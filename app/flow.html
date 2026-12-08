@@ -554,10 +554,10 @@ function cardH(d){ return barH(d)+winH(d)+moreH(d); }
 function fitPk(){ var p=app.querySelectorAll('.card .pk'), miss=0;
   for(var i=0;i<p.length;i++){ var el=p[i], im=el.querySelector('img'), ex=el.closest('.card').classList.contains('ex');
     if(!im.naturalWidth){ im.addEventListener('load',fitPk,{once:true}); miss=1; continue; }
-    if(!el._w)el._w=el.clientWidth;
+    if(!ex){ var cw9=el.clientWidth; if(cw9)el._w=cw9; } else if(!el._w)el._w=Math.max(0,el.clientWidth-2*WIDE); /* always the width the card has at rest, measured fresh */
     if(!el._w){ miss=1; continue; } /* the page is hidden behind another tab: measure again until it shows */
     var r=im.naturalHeight/im.naturalWidth, full=Math.round(r*(el._w+2*WIDE))+4, rest;
-    if(el.getAttribute('data-m')){ var s=el.parentNode.firstElementChild; if(!el._r||el._r<=8)el._r=s.offsetHeight+8; rest=el._r; }
+    if(el.getAttribute('data-m')){ var s=el.parentNode.firstElementChild; rest=s.offsetHeight+8; /* the dark board's own height, measured fresh every time */ }
     else rest=Math.round(r*el._w*(+el.getAttribute('data-f')));
     el.style.height=(ex?full:rest)+'px'; } clearTimeout(window.FPK9); if(miss)window.FPK9=setTimeout(fitPk,400); }
 /* a page drawn while hidden (behind another tab) measures again the moment it shows */
