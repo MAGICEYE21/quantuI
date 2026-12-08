@@ -231,7 +231,7 @@ var FRS=[['none','ללא'],['line','קו'],['metal','מתכת'],['glass','זכו
 
 var DEF={
  base:{h:65,w:380,soft:100,y:99,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:24,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today'},
- glass:{h:65,w:380,soft:100,y:99,bg:'#202938',tone:0,tr:58,glass:24,sheen:14,shadow:18,frame:'metal',fw:6,fcol:'silver',orb:26,orbc:'white',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'soft'},
+ glass:{h:65,w:380,soft:100,y:99,bg:'#202938',tone:0,tr:58,glass:24,sheen:14,shadow:18,frame:'metal',fw:6,fcol:'silver',orb:26,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today'},
  mid:{h:84,w:380,soft:100,y:92,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:34,orbc:'blue',txt:13.5,word:'Sir.',ico:46,gap:52,pal:'today'},
  white:{h:65,w:380,soft:100,y:99,bg:'#FAFAFB',tone:0,tr:8,glass:24,sheen:0,shadow:32,frame:'none',fw:0,fcol:'white',orb:24,orbc:'blue',txt:15.5,word:'Sir.',ico:38,gap:52,pal:'today'},
  charm:{h:84,w:300,soft:100,y:84,bg:'#13264A',tone:-12,tr:0,glass:0,sheen:80,shadow:50,frame:'metal',fw:4,fcol:'silver',orb:44,txt:15,word:'Sir.',ico:44,gap:20,pal:'today'},
@@ -265,8 +265,8 @@ var GROUPS={shape:['h','w','soft','y'],mat:['bg','tone','tr','glass','sheen','sh
 function pr(k){ var b=PR[k], o=(OV[D]&&OV[D][k])||{}, r={}; for(var a in b)r[a]=b[a]; for(var a2 in o)r[a2]=o[a2]; return r; }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 var D='base', PS=clone(DEF), G='shape', PK='h', ED=false;
-try{ var sv=JSON.parse(localStorage.getItem('bondBeeperLab3')||'null'); if(sv&&sv.PS){ for(var d in DEF){ PS[d]=Object.assign(clone(DEF[d]),sv.PS[d]||{}); } if(DEF[sv.D])D=sv.D; } }catch(e){}
-var svT=null; function save(){ clearTimeout(svT); svT=setTimeout(function(){ try{ localStorage.setItem('bondBeeperLab3',JSON.stringify({D:D,PS:PS})); }catch(e){} },250); }
+try{ var sv=JSON.parse(localStorage.getItem('bondBeeperLab4')||'null'); if(!sv){ sv=JSON.parse(localStorage.getItem('bondBeeperLab3')||'null'); if(sv&&sv.PS&&sv.PS.glass){ sv.PS.glass.orbc='blue'; sv.PS.glass.pal='today'; } } if(sv&&sv.PS){ for(var d in DEF){ PS[d]=Object.assign(clone(DEF[d]),sv.PS[d]||{}); } if(DEF[sv.D])D=sv.D; } }catch(e){}
+var svT=null; function save(){ clearTimeout(svT); svT=setTimeout(function(){ try{ localStorage.setItem('bondBeeperLab4',JSON.stringify({D:D,PS:PS})); }catch(e){} },250); }
 function P(){ return PS[D]; }
 
 /* colour helpers */
