@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>עורך המראה</title>
+<style>
+  /* Roi, Dec 8, 03:08: the mirror under the object, a touch less. A small editor only for it: the app itself behind, a few sliders over the bar, and a button that copies the settings */
+  html,body{margin:0;height:100%;background:#CCD1D8;overflow:hidden}
+  body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+  #f{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #ed{position:fixed;z-index:5;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;padding:12px 16px;border-radius:22px;color:#fff;font-size:13.5px;background:rgba(20,23,28,.58);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 0 0 .75px rgba(255,255,255,.22);transition:opacity .3s ease}
+  #ed.wait{opacity:.45;pointer-events:none}
+  #ed b{font-weight:600;white-space:nowrap}
+  #ed input{width:100%;margin:0;height:28px;accent-color:#fff}
+  #ed .bt{grid-column:1/-1;display:flex;gap:6px;justify-content:center;margin-top:4px}
+  #ed .bt button{font:inherit;font-size:13px;font-weight:600;height:30px;padding:0 13px;border:0;border-radius:15px;color:#fff;background:rgba(255,255,255,.16);cursor:pointer}
+  #ed .bt button[data-a="cp"]{background:#fff;color:#14171C}
+</style>
+</head>
+<body>
+<iframe id="f" src="index.html?lock=0" title="Bond"></iframe>
+<div id="ed" class="wait">
+  <b>עוצמה</b><input type="range" data-k="a" min="0" max="1" step="0.01">
+  <b>כמה רואים</b><input type="range" data-k="v" min="3" max="100" step="1">
+  <b>רכות</b><input type="range" data-k="soft" min="0" max="100" step="1">
+  <b>מרחק</b><input type="range" data-k="gap" min="-150" max="150" step="1">
+  <b>טשטוש</b><input type="range" data-k="blur" min="0" max="20" step="0.5">
+  <b>עומק</b><input type="range" data-k="depth" min="0" max="1" step="0.01">
+  <b>כהות</b><input type="range" data-k="tone" min="0" max="1" step="0.01">
+  <div class="bt"><button data-a="0">איפוס</button><button data-a="cp">העתקת ההגדרות</button></div>
+</div>
+<script>
+(function(){
+  /* the mirror as it is in the app now (9.77) */
+  var BASE={a:.66,v:30,soft:92,gap:0,blur:0,depth:0,tone:.3}, KEY='bondMirrorEd';
+  var M={}; for(var k in BASE)M[k]=BASE[k];
+  try{ var sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv)for(var q in sv)if(q in BASE)M[q]=+sv[q]; }catch(e){}
+  var ed=document.getElementById('ed'), f=document.getElementById('f'), ins=[].slice.call(ed.querySelectorAll('input'));
+  function fill(){ ins.forEach(function(i){ i.value=M[i.getAttribute('data-k')]; }); }
+  function send(o){ try{ var w=f.contentWindow; if(w&&w.QMIR)return w.QMIR({mirror:o}); }catch(e){} return null; }
+  function keep(){ try{ localStorage.setItem(KEY,JSON.stringify(M)); }catch(e){} }
+  fill();
+  ins.forEach(function(i){ i.addEventListener('input',function(){ var k=i.getAttribute('data-k'), o={}; M[k]=+i.value; o[k]=M[k]; send(o); keep(); }); });
+  /* the app inside takes a moment to load: the sliders wake once its mirror answers */
+  var tries=0; (function wake(){ var r=send(M); if(r){ ed.classList.remove('wait'); quiet(0); return; } if(++tries<200)setTimeout(wake,300); })();
+  /* the line "touch Bond to talk" would stand half under the sliders: here it leaves, as it does after the first touch in the app */
+  function quiet(n){ try{ var d=f.contentDocument.getElementById('app').contentDocument; d.documentElement.classList.add('qtap9'); return; }catch(e){} if(n<40)setTimeout(function(){ quiet(n+1); },300); }
+  ed.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; var a=b.getAttribute('data-a');
+    if(a==='0'){ for(var k in BASE)M[k]=BASE[k]; try{ localStorage.removeItem(KEY); }catch(x){} fill(); send(M); return; }
+    if(a==='cp'){ var t=JSON.stringify({mirror:M}), ok=function(){ b.textContent='הועתק'; setTimeout(function(){ b.textContent='העתקת ההגדרות'; },1600); };
+      var fb=function(){ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.cssText='position:fixed;opacity:0'; document.body.appendChild(x); x.select(); try{ document.execCommand('copy'); ok(); }catch(z){} x.remove(); };
+      try{ navigator.clipboard.writeText(t).then(ok,fb); }catch(z){ fb(); } } });
+})();
+</script>
+</body>
+</html>
