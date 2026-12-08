@@ -427,7 +427,7 @@ html.emb .scr.in>.fr{margin-inline:-10px}
 .bb2{display:flex;align-items:center;justify-content:center;gap:7px;height:32px;margin:6px 6px 0;padding:0 12px;border-radius:11px;background:rgba(20,28,40,.05);font-size:13px;color:rgba(20,23,28,.6);direction:ltr;letter-spacing:-.005em}
 .bb2 img{flex:none;width:15px;height:15px;border-radius:4px}
 .bb2 span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bc2{--ch:204px;position:relative;max-height:var(--ch);overflow:hidden;transition:max-height .5s cubic-bezier(.32,.72,0,1)}
+.bc2{--ch:300px;position:relative;max-height:var(--ch);overflow:hidden;transition:max-height .5s cubic-bezier(.32,.72,0,1)}
 .mine.ex .bc2{max-height:var(--fh,720px)}
 .bc2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58px;background:linear-gradient(rgba(255,255,255,0),#fff 88%);opacity:0;pointer-events:none;transition:opacity .3s ease}
 .bc2.cut::after{opacity:1}.mine.ex .bc2::after{opacity:0}
@@ -474,6 +474,8 @@ html.emb .scr.in>.fr{margin-inline:-10px}
 .bi2 .bp b,.bi2 .bs2 li b{transition:opacity .21s ease}.bi2 .dim{opacity:0}
 .nws em{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;margin-top:3px;font-style:normal;font-size:13.5px;line-height:1.35;color:rgba(20,23,28,.6)}
 .nws b[dir=auto],.nws em[dir=auto]{text-align:start}
+/* Roi, Dec 8, 02:27: the board of your own stands wide, as a card does after one tap, and longer; a tap opens it to everything the site gave */
+.card.mine,.card.mine.ex{margin:0 -10px 22px}
 </style>
 </head>
 <body>
@@ -673,7 +675,7 @@ function liveGo(o){ if(!o||!o.feed||(LIVE[o.k]&&LIVE[o.k].st==='go'))return; var
   var to=setTimeout(function(){ if(!done){ done=true; LIVE[o.k]=prev&&prev.st==='ok'?prev:{st:'no'}; } },5000);
   try{ fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(o.feed)).then(function(r){ return r.json(); }).then(function(j){ if(done)return; done=true; clearTimeout(to);
       if(!j||j.status!=='ok'||!j.items||!j.items.length){ LIVE[o.k]=prev&&prev.st==='ok'?prev:{st:'no'}; return; }
-      LIVE[o.k]={st:'ok',items:j.items.slice(0,6).map(function(x){ var t=txt(x.title), l=txt(x.description); if(l.indexOf(t)===0)l=l.slice(t.length).trim(); return [guessTh(t+' '+l),t,hhmm(x.pubDate),l,'L']; })};
+      LIVE[o.k]={st:'ok',items:j.items.slice(0,10).map(function(x){ var t=txt(x.title), l=txt(x.description); if(l.indexOf(t)===0)l=l.slice(t.length).trim(); return [guessTh(t+' '+l),t,hhmm(x.pubDate),l,'L']; })};
     }).catch(function(){ if(!done){ done=true; clearTimeout(to); LIVE[o.k]=prev&&prev.st==='ok'?prev:{st:'no'}; } }); }catch(e){ done=true; clearTimeout(to); LIVE[o.k]={st:'no'}; } }
 function pageH(r){ var P=r.pg||{}, h='<p class="bt">'+esc(P.t)+'</p><div class="bp"><i>'+esc(tr(P.lol))+'</i><b>'+esc(P.lo)+'</b></div><ul class="bs2">'; P.rows.forEach(function(x){ h+='<li><span>'+esc(tr(x[0]))+'</span><b>'+esc(x[1])+'</b></li>'; }); return h+'</ul>'; }
 /* the page itself, inside the window: only what was asked for */
@@ -686,7 +688,7 @@ function winIn(o,r){
 var GROW='<svg class="g1" viewBox="0 0 20 20"><path d="M11.5 4.5h4v4M8.5 15.5h-4v-4"/></svg><svg class="g2" viewBox="0 0 20 20"><path d="M15.5 8.5h-4v-4M4.5 11.5h4v4"/></svg>';
 function ownH(k){ var o=own(k), s=S.o[k], r=ost(o,s);
   return '<div class="fr card mine'+(s.ex?' ex':'')+(s.ph==='load'?' ld':'')+'" data-own="'+k+'" role="button" aria-label="'+esc(tr(o.title))+'"><div class="plate wb">'
-   +'<div class="tb"><span class="ring ic" style="--r:'+o.r+'">'+svg(o.ic)+'</span><div class="tt"><b class="ot">'+esc(tr(o.title))+'</b></div><span class="gx" aria-hidden="true">'+GROW+'</span></div>'
+   +'<div class="tb"><span class="ring ic" style="--r:'+o.r+'">'+svg(o.ic)+'</span><div class="tt"><b class="ot">'+esc(tr(o.title))+'</b></div></div>'
    +'<div class="bw2"><div class="bb2"><img alt="" src="'+fav(o.url)+'" onerror="this.parentNode.removeChild(this)"><span>'+esc(o.url)+'</span></div><div class="bc2"><div class="bi2">'+winIn(o,r)+'</div></div></div>'
    +'</div></div>'; }
 /* closed, the board shows the top of the page in the window; open, all of it */
