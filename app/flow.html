@@ -525,6 +525,7 @@ html.emb main{--gx:8.35vw}
 .wq::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--q)}
 .wsw{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:13px;color:rgba(20,23,28,.58)}
 .wsw b{font-weight:500;color:#14171C;direction:ltr;unicode-bidi:isolate}
+.ocw .bst{font-size:12.5px}.ocw .bst b{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -869,7 +870,7 @@ function ocWave(){ if(OCW&&Date.now()-OCW.t<6e5)return;
     OCW=r; ocSet('wv'); var pe=oel('wv'), pb=pe&&pe.querySelector('.bi2'); if(pb)swap(pb,winIn(own('wv'),OCW)); }).catch(function(){}); }catch(e){} }
 function ocDots(){ var d=app.querySelectorAll('.ocd i'), i; for(i=0;i<d.length;i++)d[i].classList.toggle('on',i===OCI); }
 function ocGo(i){ var a=document.getElementById('oca'); if(!a)return; var s=a.children[i]; if(!s)return; OCI=i; ocDots(); try{ a.scrollTo({left:s.offsetLeft-a.firstElementChild.offsetLeft,behavior:'smooth'}); }catch(e){ a.scrollLeft=s.offsetLeft-a.firstElementChild.offsetLeft; } }
-function ocOn(){ var a=document.getElementById('oca'); if(!a)return; a.scrollLeft=a.children[OCI]?a.children[OCI].offsetLeft-a.firstElementChild.offsetLeft:0;
+function ocOn(){ var a=document.getElementById('oca'); if(!a)return; OCU=Date.now()-3000; a.scrollLeft=a.children[OCI]?a.children[OCI].offsetLeft-a.firstElementChild.offsetLeft:0;
   a.addEventListener('scroll',function(){ var w=a.children[1]?a.children[1].offsetLeft-a.children[0].offsetLeft:1, i=Math.round(a.scrollLeft/w); if(i!==OCI&&i>=0&&i<OC.length){ OCI=i; ocDots(); } },{passive:true});
   ['touchstart','pointerdown','wheel'].forEach(function(n){ a.addEventListener(n,function(){ OCU=Date.now(); },{passive:true}); });
   ocWave(); var o=own('nw'); if(o&&!(LIVE.nw&&(LIVE.nw.st==='ok'||LIVE.nw.st==='go')))liveGo(o);
