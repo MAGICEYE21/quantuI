@@ -551,17 +551,18 @@ function winH(d){ var im=IMG[d.k]?'<img class="cimg hm" alt="" draggable="false"
   if(d.pv==='week'){ var L=DL,h=''; for(var i=0;i<7;i++)h+='<div'+(i===0?' class="on"':'')+'>'+L[i]+'<b>'+(22+i)+'</b></div>'; return '<div class="wkc">'+h+'</div><div class="xp"><div class="xpi"><p class="wkf"><span>Bond gave you back this week</span><b>4:35 <i>hours</i></b></p></div></div>'; }
   return shortH(d); }
 function cardH(d){ return barH(d)+winH(d)+moreH(d); }
-function fitPk(){ var p=app.querySelectorAll('.card .pk');
+function fitPk(){ var p=app.querySelectorAll('.card .pk'), miss=0;
   for(var i=0;i<p.length;i++){ var el=p[i], im=el.querySelector('img'), ex=el.closest('.card').classList.contains('ex');
-    if(!im.naturalWidth){ im.addEventListener('load',fitPk,{once:true}); continue; }
+    if(!im.naturalWidth){ im.addEventListener('load',fitPk,{once:true}); miss=1; continue; }
     if(!el._w)el._w=el.clientWidth;
-    if(!el._w)continue; /* measured while the page was hidden: wait until it shows */
+    if(!el._w){ miss=1; continue; } /* the page is hidden behind another tab: measure again until it shows */
     var r=im.naturalHeight/im.naturalWidth, full=Math.round(r*(el._w+2*WIDE))+4, rest;
     if(el.getAttribute('data-m')){ var s=el.parentNode.firstElementChild; if(!el._r||el._r<=8)el._r=s.offsetHeight+8; rest=el._r; }
     else rest=Math.round(r*el._w*(+el.getAttribute('data-f')));
-    el.style.height=(ex?full:rest)+'px'; } }
+    el.style.height=(ex?full:rest)+'px'; } clearTimeout(window.FPK9); if(miss)window.FPK9=setTimeout(fitPk,400); }
 /* a page drawn while hidden (behind another tab) measures again the moment it shows */
 window.addEventListener('resize',function(){ try{ if(S.scr==='page')fitPk(); }catch(e){} });
+try{ new ResizeObserver(function(){ try{ if(S.scr==='page')fitPk(); }catch(e){} }).observe(document.documentElement); }catch(e){}
 function circles(d,pick){ var s=S.sel[d.k]||[], h='';
   d.c.forEach(function(c){ var on=s.indexOf(c.k)>=0;
     h+=pick?'<button class="ci'+(on?' sel':'')+'" data-c="'+c.k+'" aria-pressed="'+on+'"><span class="ring oc" style="--c:'+c.c+'">'+svg(c.ic)+'</span><b>'+esc(c.n)+'</b></button>'
