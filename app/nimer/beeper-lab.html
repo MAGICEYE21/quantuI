@@ -266,6 +266,7 @@ function pr(k){ var b=PR[k], o=(OV[D]&&OV[D][k])||{}, r={}; for(var a in b)r[a]=
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 var D='base', PS=clone(DEF), G='shape', PK='h', ED=false;
 try{ var sv=JSON.parse(localStorage.getItem('bondBeeperLab4')||'null'); if(!sv){ sv=JSON.parse(localStorage.getItem('bondBeeperLab3')||'null'); if(sv&&sv.PS&&sv.PS.glass){ sv.PS.glass.orbc='blue'; sv.PS.glass.pal='today'; } } if(sv&&sv.PS){ for(var d in DEF){ PS[d]=Object.assign(clone(DEF[d]),sv.PS[d]||{}); } if(DEF[sv.D])D=sv.D; } }catch(e){}
+var QS={}; try{ QS=Object.fromEntries(new URLSearchParams(location.search)); }catch(e){} if(QS.d&&DEF[QS.d])D=QS.d;
 var svT=null; function save(){ clearTimeout(svT); svT=setTimeout(function(){ try{ localStorage.setItem('bondBeeperLab4',JSON.stringify({D:D,PS:PS})); }catch(e){} },250); }
 function P(){ return PS[D]; }
 
@@ -417,6 +418,7 @@ clock(); setInterval(clock,10000);
 function fit(){ var desk=innerWidth>560; document.body.classList.toggle('desk',desk); if(desk)document.body.style.setProperty('--dk',Math.min(1,(innerHeight-40)/874).toFixed(3)); place(); }
 addEventListener('resize',fit); fit();
 tabs(); segs(); build(); chips(); ctl();
+if(QS.edit==='1'){ ED=true; document.body.classList.add('ed'); setTimeout(function(){ chips(); ctl(); place(); },60); }
 window.QLAB={set:setD,talk:function(){talk();},call:function(){call();},stop:function(){stop();},edit:function(g,k){ ED=true; document.body.classList.add('ed'); if(g)G=g; if(k)PK=k; tabs(); chips(); ctl(); place(); },S:function(){return S;}};
 })();
 </script></body></html>
