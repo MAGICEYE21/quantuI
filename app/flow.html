@@ -522,17 +522,12 @@ var app=document.getElementById('app');
 function svg(k,vb){ return '<svg viewBox="0 0 '+(vb||20)+' '+(vb||20)+'">'+I[k]+'</svg>'; }
 function dom(k){ for(var i=0;i<D.length;i++)if(D[i].k===k)return D[i]; }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-/* Nimer's empty copy (Roi, Dec 8, 04:44: "completely empty, as if the person has done nothing yet"): every area keeps its name and what it does, and nothing else */
-var E0=false; try{ E0=window.top!==window&&window.top.QPRE==='empty'; }catch(e){} if(E0)CAL={};
-function barE(d){ return '<div class="tb"><span class="ring ic" style="--r:'+d.r+'">'+svg(d.ic)+'</span><div class="tt"><b>'+esc(d.n)+'</b><i>'+esc(d.k==='cal'?'Meetings, free time and reminders':d.sub)+'</i></div></div>'; }
-function moreE(d){ return '<div class="xp"><div class="xpi m"><div class="mr"><div class="bond"><u></u><span>Nothing here yet. Tap again to choose what Bond runs here.</span></div></div></div></div>'; }
-function partE(c){ return '<div class="part" data-part="'+c.k+'"><div class="hd"><span class="ring so" style="--c:'+c.c+'">'+svg(c.ic)+'</span><div class="nm"><small>'+esc(c.n)+'</small><b>Nothing yet</b></div></div><p class="sub">Bond fills this as soon as there is something to show.</p></div>'; }
-function bar(d){ if(E0)return barE(d); if(IMG[d.k])return '<img class="bimg" alt="'+esc(d.n)+'" draggable="false" src="'+IMG[d.k].b+'">';
+function bar(d){ if(IMG[d.k])return '<img class="bimg" alt="'+esc(d.n)+'" draggable="false" src="'+IMG[d.k].b+'">';
   return '<div class="tb"><span class="ring ic bnd" style="--r:'+d.r+'"></span><div class="tt"><b>'+esc(d.bn||d.n)+'</b><i>'+esc(d.sub)+'</i></div><div class="tv"><b>'+d.v+'</b><i>'+esc(d.vs)+'</i></div></div>'; }
 function preview(d){ if(IMG[d.k])return '<img class="cimg" alt="" draggable="false" src="'+IMG[d.k].c+'">';
   var L=DL,h=''; for(var i=0;i<7;i++)h+='<div'+(i===0?' class="on"':'')+'>'+L[i]+'<b>'+(22+i)+'</b></div>';
   return '<div class="wkc">'+h+'</div><p class="wkf"><span>Bond gave you back this week</span><b>4:35 <i>hours</i></b></p>'; }
-function card(d,open){ if(E0)return bar(d); return bar(d)+'<div class="xp'+(open?' on':'')+'"><div class="xpi">'+preview(d)+'</div></div>'; }
+function card(d,open){ return bar(d)+'<div class="xp'+(open?' on':'')+'"><div class="xpi">'+preview(d)+'</div></div>'; }
 /* the page itself: the cards as they stood there. At rest a card is its bar with its short content under it, at the narrow width; one tap opens it to its full content and widens it a little; the next tap goes in */
 function barH(d){ return '<div class="tb"><span class="ring ic'+(d.k==='cal'?' bnd':'')+'" style="--r:'+d.r+'">'+(d.k==='cal'?'':svg(d.ic))+'</span><div class="tt"><b>'+esc(d.bn||d.n)+'</b><i>'+esc(d.sub)+'</i></div><div class="tv"><b>'+d.v+'</b><i>'+esc(d.vs)+'</i></div></div>'; }
 function shortH(d){
@@ -555,15 +550,18 @@ function winH(d){ var im=IMG[d.k]?'<img class="cimg hm" alt="" draggable="false"
   if(d.k==='inv')return '<div class="st">'+shortH(d)+'<div class="pk pt" data-m="1">'+im+'</div></div>';
   if(d.pv==='week'){ var L=DL,h=''; for(var i=0;i<7;i++)h+='<div'+(i===0?' class="on"':'')+'>'+L[i]+'<b>'+(22+i)+'</b></div>'; return '<div class="wkc">'+h+'</div><div class="xp"><div class="xpi"><p class="wkf"><span>Bond gave you back this week</span><b>4:35 <i>hours</i></b></p></div></div>'; }
   return shortH(d); }
-function cardH(d){ if(E0)return barE(d)+moreE(d); return barH(d)+winH(d)+moreH(d); }
+function cardH(d){ return barH(d)+winH(d)+moreH(d); }
 function fitPk(){ var p=app.querySelectorAll('.card .pk');
   for(var i=0;i<p.length;i++){ var el=p[i], im=el.querySelector('img'), ex=el.closest('.card').classList.contains('ex');
     if(!im.naturalWidth){ im.addEventListener('load',fitPk,{once:true}); continue; }
     if(!el._w)el._w=el.clientWidth;
+    if(!el._w)continue; /* measured while the page was hidden: wait until it shows */
     var r=im.naturalHeight/im.naturalWidth, full=Math.round(r*(el._w+2*WIDE))+4, rest;
-    if(el.getAttribute('data-m')){ var s=el.parentNode.firstElementChild; if(!el._r)el._r=s.offsetHeight+8; rest=el._r; }
+    if(el.getAttribute('data-m')){ var s=el.parentNode.firstElementChild; if(!el._r||el._r<=8)el._r=s.offsetHeight+8; rest=el._r; }
     else rest=Math.round(r*el._w*(+el.getAttribute('data-f')));
     el.style.height=(ex?full:rest)+'px'; } }
+/* a page drawn while hidden (behind another tab) measures again the moment it shows */
+window.addEventListener('resize',function(){ try{ if(S.scr==='page')fitPk(); }catch(e){} });
 function circles(d,pick){ var s=S.sel[d.k]||[], h='';
   d.c.forEach(function(c){ var on=s.indexOf(c.k)>=0;
     h+=pick?'<button class="ci'+(on?' sel':'')+'" data-c="'+c.k+'" aria-pressed="'+on+'"><span class="ring oc" style="--c:'+c.c+'">'+svg(c.ic)+'</span><b>'+esc(c.n)+'</b></button>'
@@ -587,8 +585,8 @@ function part(d,c){ var hd='<div class="hd"><span class="ring so" style="--c:'+c
   else { h=hd+'</div>'+'</div><ul class="ls">'; c.rows.forEach(function(r){ h+='<li><span>'+esc(r[0])+'</span><i>'+esc(r[1])+'</i></li>'; }); h+='</ul>'+(c.sub?'<p class="sub">'+esc(c.sub)+'</p>':'')+(c.act?'<div class="lsa"><span class="pill">'+esc(c.act)+'</span></div>':''); }
   return '<div class="part" data-part="'+c.k+'">'+h+'</div>'; }
 function board(d){ var s=S.sel[d.k]||[]; if(!s.length)return '<div class="board"><div class="empty">Pick a circle above. Each one gets its own place on this board, and Bond keeps it current.</div></div>';
-  var h=''; s.forEach(function(k){ d.c.forEach(function(c){ if(c.k===k)h+=E0?partE(c):part(d,c); }); });
-  if(s.length>1&&!E0)h+='<div class="part"><div class="bond"><u></u><span>'+esc(d.say)+'</span></div></div>';
+  var h=''; s.forEach(function(k){ d.c.forEach(function(c){ if(c.k===k)h+=part(d,c); }); });
+  if(s.length>1)h+='<div class="part"><div class="bond"><u></u><span>'+esc(d.say)+'</span></div></div>';
   return '<div class="board">'+h+'</div>'; }
 /* the head line of every area stays on one line on any phone: all of them take the same size, the largest at which every one fits */
 function fitH(){ var L=app.querySelectorAll('.hdr b'), i, sz; for(sz=14.5; sz>=12.5; sz-=0.25){ var ok=true; for(i=0;i<L.length;i++){ L[i].style.fontSize=sz+'px'; if(L[i].scrollWidth>L[i].clientWidth+0.5)ok=false; } if(ok)break; } }
@@ -610,7 +608,7 @@ function render(keep){ var y=window.scrollY, h='';
   else { var d=dom(S.cur);
     h='<div class="scr in"><div class="top"><button class="back" data-go="page" aria-label="Back">'+BACK+'</button></div>';
     /* Roi, Dec 7, 23:21: the calendar keeps its own screen. The month and the day's board stand in the card; whatever the circles add comes under them */
-    h+=d.k==='cal'?'<div class="fr">'+bar(d)+monthH()+'</div><div class="fr"><div class="plate dy" id="dy">'+dayH()+'</div></div>':'<div class="fr">'+card(d,true)+(d.brief&&!E0?'<div class="mr brf"><small>'+esc(d.brief[0])+'</small><div class="bond"><u></u><span>'+esc(d.brief[1])+'</span></div></div>':'')+'</div>';
+    h+=d.k==='cal'?'<div class="fr">'+bar(d)+monthH()+'</div><div class="fr"><div class="plate dy" id="dy">'+dayH()+'</div></div>':'<div class="fr">'+card(d,true)+(d.brief?'<div class="mr brf"><small>'+esc(d.brief[0])+'</small><div class="bond"><u></u><span>'+esc(d.brief[1])+'</span></div></div>':'')+'</div>';
     h+='<p class="lab">What Bond runs here</p><p class="hint">Tap a circle to add it. Tap again to take it off.</p>'+circles(d,true);
     h+='<div class="fr" style="margin-top:10px">'+board(d)+'</div></div>'; }
   app.innerHTML=h; trDom(); tell(); if(S.scr==='add')fitH(); if(S.scr==='page'){ fitPk(); fitOwns(); } if(keep)window.scrollTo(0,y); else window.scrollTo(0,0);
