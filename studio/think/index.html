@@ -48,12 +48,6 @@ button{font:inherit;color:inherit}
 .bt .w.on{opacity:1}
 
 
-/* the typing sign: the same pen line that draws Bond in the opening, now writing, from right to left */
-.pen{height:28px;display:flex;align-items:center}
-.pen svg{width:50px;height:16px;overflow:visible;transform:scaleX(-1)}
-.pen path{fill:none;stroke:var(--blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:pen 1.25s cubic-bezier(.45,.05,.25,1) infinite}
-@keyframes pen{0%{stroke-dashoffset:100;opacity:1}62%{stroke-dashoffset:0;opacity:1}88%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
-
 /* the line that shows what Bond is doing */
 .th{display:flex;align-items:center;gap:6px;width:100%;min-height:26px;margin:0;padding:0;border:0;background:none;cursor:pointer;text-align:right}
 .tw{position:relative;flex:1;height:22px;overflow:hidden}
@@ -68,15 +62,16 @@ button{font:inherit;color:inherit}
 .st{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease)}
 .st.open{grid-template-rows:1fr}
 .st>div{overflow:hidden}
-.st ol{list-style:none;margin:8px 0 4px;padding:2px 12px 2px 0;border-right:1.5px solid rgba(46,139,223,.2)}
-.st li{display:flex;align-items:flex-start;gap:9px;padding:5px 0;font-size:14px;line-height:1.45;font-weight:500;color:var(--soft);animation:rise .3s var(--ease) both}
-.st li.now{color:var(--ink)}
-.ic{flex:none;width:17px;height:17px;margin-top:1px;border-radius:50%;display:grid;place-items:center}
-.ic.ok{background:var(--blue);box-shadow:0 2px 6px -2px rgba(46,139,223,.6)}
-.ic.ok svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.ic.go{box-shadow:inset 0 0 0 1.6px rgba(46,139,223,.55)}
-.ic.go i{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(.55);opacity:.55}}
+.st ol{list-style:none;margin:8px 0 4px;padding:0}
+.st li{display:flex;align-items:flex-start;gap:12px;padding:6px 0;font-size:14px;line-height:1.45;color:rgba(20,23,28,.6);animation:rise .3s var(--ease) both}
+.st li.now{color:#14171C;font-weight:500}
+.ic{flex:none;width:16px;height:16px;margin-top:2px;display:flex;align-items:center;justify-content:center}
+.ic svg{width:14px;height:14px}
+/* the dot of the banner that drops in the Voice screen: the same size, colour, halo and breath */
+.dot{display:block;width:7px;height:7px;border-radius:50%;background:#2E6FD0;box-shadow:0 0 0 3px rgba(46,111,208,.14);animation:islPulse 1.8s ease-in-out infinite}
+@keyframes islPulse{50%{opacity:.5}}
+.tm{flex:none;width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+.tm svg{width:14px;height:14px}
 
 /* Bond's own browser, shown small inside the step */
 .win{margin:8px 0 2px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),0 0 0 .5px rgba(24,21,15,.08),0 8px 20px -12px rgba(24,21,15,.25);animation:rise .4s var(--ease) both}
@@ -107,8 +102,7 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){
  .me,.bd,.st li,.win{animation:none}
  .tw span,.st,.chev,.av,.bt .w,.seats rect{transition:none}
- .ic.go i{animation:none}
- .pen path{animation:none;stroke-dashoffset:0;opacity:.7}
+ .dot{animation:none}
  .log{scroll-behavior:auto}
 }
 </style>
@@ -269,7 +263,7 @@ window.QORB_STOPS={deep:[[0,'rgb(27,130,226)'],[.5,'rgb(22,106,185)'],[1,'rgb(18
  var el=function(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
  var down=function(){ LOG.scrollTop=LOG.scrollHeight; };
  var say=function(t){ LIVE.textContent=''; setTimeout(function(){ LIVE.textContent=t; },60); };
- var CHECK='<svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>';
+ var CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="#2E9E62" stroke-width="2" stroke-linecap="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 
  /* what Bond does for "two tickets for Thursday evening": each step has a line while it runs and a line once it is done */
  var STEPS=[
@@ -293,21 +287,21 @@ window.QORB_STOPS={deep:[[0,'rgb(27,130,226)'],[.5,'rgb(22,106,185)'],[1,'rgb(18
 
  async function think(my){
   var r=bondRow(); var bc=r.querySelector('.bc');
-  bc.innerHTML='<button class="th" aria-expanded="false" aria-controls="steps"><span class="tw"></span><svg class="chev" viewBox="0 0 14 14"><path d="M9 3L5 7l4 4"/></svg></button><div class="st" id="steps"><div><ol></ol></div></div>';
+  bc.innerHTML='<button class="th" aria-expanded="false" aria-controls="steps"><span class="tm"><span class="dot"></span></span><span class="tw"></span><svg class="chev" viewBox="0 0 14 14"><path d="M9 3L5 7l4 4"/></svg></button><div class="st" id="steps"><div><ol></ol></div></div>';
   var btn=bc.querySelector('.th'), tw=bc.querySelector('.tw'), st=bc.querySelector('.st'), ol=bc.querySelector('ol');
   btn.onclick=function(){ var o=btn.getAttribute('aria-expanded')!=='true'; btn.setAttribute('aria-expanded',o); st.classList.toggle('open',o); setTimeout(down,60); };
   function line(t){ var old=tw.querySelector('span:not(.out)'); var s=document.createElement('span'); s.className='in'; s.textContent=t; tw.appendChild(s); s.offsetWidth; s.classList.remove('in'); if(old){ old.classList.add('out'); setTimeout(function(){ old.remove(); },460); } btn.setAttribute('aria-label',t+'. לראות את כל הצעדים'); }
   state(r,'think',.22); say('בונד עובד על זה');
   for(var i=0;i<STEPS.length;i++){ if(my!==RUN)return; var S=STEPS[i];
    line(S.now);
-   var li=el('<li class="now"><span class="ic go"><i></i></span><div><div class="lt">'+S.now+'</div></div></li>'); ol.appendChild(li);
+   var li=el('<li class="now"><span class="ic"><span class="dot"></span></span><div><div class="lt">'+S.now+'</div></div></li>'); ol.appendChild(li);
    if(S.seats){ li.querySelector('div').insertAdjacentHTML('beforeend','<div class="win"><div class="wbar"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>סינמה סיטי, גלילות</div>'+seatMap()+'</div>'); }
    down();
    await sleep(S.t||1500); if(my!==RUN)return;
    if(S.seats){ [].forEach.call(ol.querySelectorAll('rect[data-p]'),function(x,j){ setTimeout(function(){ x.classList.add('p'); },j*260); }); await sleep(700); if(my!==RUN)return; }
-   li.classList.remove('now'); li.querySelector('.ic').className='ic ok'; li.querySelector('.ic').innerHTML=CHECK; li.querySelector('.lt').textContent=S.done;
+   li.classList.remove('now'); li.querySelector('.ic').innerHTML=CHECK; li.querySelector('.lt').textContent=S.done;
   }
-  line('עשיתי את זה בשש פעולות'); btn.classList.add('done'); btn.setAttribute('aria-label','עשיתי את זה בשש פעולות. לראות את הצעדים');
+  line('עשיתי את זה בשש פעולות'); btn.querySelector('.tm').innerHTML=CHECK; btn.classList.add('done'); btn.setAttribute('aria-label','עשיתי את זה בשש פעולות. לראות את הצעדים');
   return r;
  }
 
