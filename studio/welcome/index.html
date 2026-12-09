@@ -23,7 +23,9 @@ body{font-family:-apple-system,"SF Pro Text","SF Hebrew","Helvetica Neue",Arial,
 #heroWrap{position:absolute;left:84.24px;top:278.39px;width:221.52px;height:221.52px;opacity:0}
 #orbRef{position:absolute;left:84.24px;top:478.9px;width:221.52px;height:221.52px;transform:scaleY(-1);opacity:0;
  -webkit-mask-image:linear-gradient(to top,#000 0,#000 10.7%,transparent 24%);mask-image:linear-gradient(to top,#000 0,#000 10.7%,transparent 24%)}
-#dot{position:absolute;left:0;top:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:rgb(20,96,166);opacity:0;box-shadow:0 0 6px rgba(20,96,166,.35);will-change:transform,opacity}
+#dot{position:absolute;left:0;top:0;width:0;height:0;opacity:0;will-change:transform,opacity}
+#dot b{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:rgb(20,96,166);box-shadow:0 0 6px rgba(20,96,166,.35)}
+#start{position:absolute;left:0;right:0;top:561px;text-align:center;font-family:QHeb,-apple-system,sans-serif;font-size:16px;color:#85888F;opacity:0;transition:opacity .5s;pointer-events:none}
 #say{position:absolute;left:20px;right:20px;top:552px;min-height:46px;text-align:center;font-family:QHeb,-apple-system,"SF Pro Display",sans-serif;font-size:17px;line-height:1.45;color:#2A2C33;font-weight:400}
 #say i{font-style:normal;opacity:0;display:inline-block;transition:opacity .28s ease,transform .28s ease;transform:translateY(3px)}
 #say i.on{opacity:1;transform:none}
@@ -75,7 +77,7 @@ ul.pts li:before{content:"";position:absolute;right:2px;top:15px;width:6px;heigh
 #alert .ab button+button{border-right:.5px solid rgba(0,0,0,.2);font-weight:600}
 #toast{position:absolute;left:50%;top:110px;transform:translateX(-50%) translateY(-8px);padding:10px 16px;border-radius:18px;font-size:13.5px;opacity:0;transition:opacity .4s,transform .4s;white-space:nowrap}
 #toast.on{opacity:1;transform:translateX(-50%)}
-#again{position:absolute;left:18px;top:62px;font-size:13px;color:#7C808A;opacity:0;transition:opacity .5s;background:none;border:0;padding:8px}
+#again{position:absolute;left:50%;top:106px;transform:translateX(-50%);font-size:13px;color:#7C808A;opacity:0;transition:opacity .5s;background:none;border:0;padding:8px}
 #again.on{opacity:1}
 #tap{position:absolute;inset:0}
 </style>
@@ -85,10 +87,11 @@ ul.pts li:before{content:"";position:absolute;right:2px;top:15px;width:6px;heigh
  <img id="bg" src="bg.jpg" alt="">
  <div id="orbRef"></div>
  <div id="heroWrap"></div>
- <i id="dot"></i>
+ <i id="dot"><b></b></i>
  <div id="tap"></div>
  <div id="say" aria-live="polite"></div>
- <div id="hint">גע בבונד כדי לדבר</div>
+ <div id="hint">גע במסך</div>
+ <div id="start">לחיצה להתחלה</div>
  <div id="chips"></div>
  <img id="bar" src="bar.jpg" alt="">
  <div id="isl" class="gl"><i></i><span></span></div>
@@ -256,44 +259,87 @@ var AC=null;
 function ac(){ try{ if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended')AC.resume(); }catch(e){} return AC; }
 function thump(v,f){ var a=AC; if(!a)return; var o=a.createOscillator(),g=a.createGain(),t=a.currentTime; o.type='sine'; o.frequency.setValueAtTime(f||62,t); o.frequency.exponentialRampToValueAtTime((f||62)*.7,t+.16); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||.5,t+.012); g.gain.exponentialRampToValueAtTime(.001,t+.2); o.connect(g).connect(a.destination); o.start(t); o.stop(t+.22); }
 function startle(){ var a=AC; if(!a)return; var o=a.createOscillator(),g=a.createGain(),t=a.currentTime; o.type='triangle'; o.frequency.setValueAtTime(520,t); o.frequency.exponentialRampToValueAtTime(880,t+.07); o.frequency.exponentialRampToValueAtTime(300,t+.22); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.18,t+.01); g.gain.exponentialRampToValueAtTime(.001,t+.26); o.connect(g).connect(a.destination); o.start(t); o.stop(t+.28); }
+/* the voice: until the app has Bond's own voice, the phone's Hebrew voice speaks for him */
+var VOICE=null, UT=[], AUD=false;
+function pickVoice(){ try{ var v=speechSynthesis.getVoices().filter(function(x){ return /^he/i.test(x.lang); }); v.sort(function(a,b){ var q=function(x){ return /enhanced|premium/i.test(x.voiceURI+' '+x.name)?1:0; }; return q(b)-q(a); }); VOICE=v[0]||null; }catch(e){} }
+if(window.speechSynthesis){ pickVoice(); try{ speechSynthesis.addEventListener('voiceschanged',pickVoice); }catch(e){} }
+function hush(){ try{ if(window.speechSynthesis)speechSynthesis.cancel(); }catch(e){} }
+/* a browser plays nothing before the first touch: that touch opens the sound and the voice, and lets them play with the ringer off */
+function unlock(){ if(AUD)return; AUD=true; try{ if(navigator.audioSession)navigator.audioSession.type='playback'; }catch(e){} ac(); try{ var b=AC.createBuffer(1,1,22050), s=AC.createBufferSource(); s.buffer=b; s.connect(AC.destination); s.start(0); }catch(e){} try{ var u=new SpeechSynthesisUtterance(' '); u.volume=0; u.lang='he-IL'; speechSynthesis.speak(u); }catch(e){} }
+function voice(text,rate,pitch){ if(!AUD||!window.speechSynthesis)return Promise.resolve(); return new Promise(function(res){ var done=false, fin=function(){ if(!done){ done=true; res(); } };
+ try{ var u=new SpeechSynthesisUtterance(text); u.lang='he-IL'; if(VOICE)u.voice=VOICE; u.rate=rate||1; u.pitch=pitch||1; u.onend=fin; u.onerror=fin; UT.push(u); if(UT.length>12)UT.shift(); speechSynthesis.speak(u); }catch(e){ fin(); }
+ setTimeout(fin,1600+text.length*90/(rate||1)); }); }
 /* the beat you would feel in the hand: here it is a pulse of the object and a low sound */
 function beat(strong){ var w=$('heroWrap'); w.animate([{transform:'scale(1)'},{transform:'scale('+(strong?1.035:1.018)+')',offset:.18},{transform:'scale(1)'}],{duration:strong?260:420,easing:'ease-out'}); thump(strong?.55:.35); setTimeout(function(){thump(strong?.35:.22,54)},strong?120:190); }
 /* Bond's words: word after word, in the rhythm of a voice */
 function say(text,o){ o=o||{}; var el=$('say'); el.classList.remove('out'); el.innerHTML=''; var w=text.split(' '); var spans=w.map(function(x,i){ var s=document.createElement('i'); s.textContent=x; el.appendChild(s); if(i<w.length-1)el.appendChild(document.createTextNode(' ')); return s; });
- talk(true,o.amp); var my=RUN, sid=++SAYID; return new Promise(function(res){ (function nx(i){ if(my!==RUN||sid!==SAYID)return; if(i>=spans.length){ setTimeout(function(){ if(my!==RUN||sid!==SAYID)return; talk(false); res(); },o.tail==null?260:o.tail); return; } spans[i].classList.add('on'); if(o.onWord)o.onWord(i); var d=o.fast?Math.max(90,o.fast-i*14):150+w[i].length*55; setTimeout(function(){nx(i+1)},d); })(0); }); }
-async function clearSay(){ var el=$('say'); el.classList.add('out'); await sleep(360); el.innerHTML=''; el.classList.remove('out'); }
-/* the dot travels the screen and lands where the pen starts the circle */
-function travel(){ var d=$('dot'), cx=195, cy=389.15, R=.6*221.52/2*1.24, a=54*Math.PI/180, land=[cx+Math.cos(a)*R, cy+Math.sin(a)*R];
- var P=[[198,128],[318,212],[262,318],[96,286],[128,396],land];
- function cr(p0,p1,p2,p3,t){ var t2=t*t,t3=t2*t; return [0,1].map(function(k){ return .5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3); }); }
- var Q=[P[0]].concat(P,[land]), seg=P.length-1, dur=2300, t0=null, my=RUN;
- return new Promise(function(res){ function f(now){ if(my!==RUN)return; if(t0==null)t0=now; var u=Math.min(1,(now-t0)/dur), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2, x=e*seg, i=Math.min(seg-1,Math.floor(x)), p=cr(Q[i],Q[i+1],Q[i+2],Q[i+3],x-i);
-   d.style.transform='translate('+p[0]+'px,'+p[1]+'px)'; d.style.opacity=Math.min(1,u*6); if(u<1)requestAnimationFrame(f); else res(); } requestAnimationFrame(f); }); }
-/* the bond's moments */
+ if(!o.still)talk(true,o.amp); var my=RUN, sid=++SAYID, r=o.rate||1, spoken=voice(o.v||text,r,o.pitch);
+ return new Promise(function(res){ (function nx(i){ if(my!==RUN||sid!==SAYID)return; if(i>=spans.length){ spoken.then(function(){ setTimeout(function(){ if(my!==RUN||sid!==SAYID)return; if(!o.still)talk(false); res(); },o.tail==null?260:o.tail); }); return; } spans[i].classList.add('on'); if(o.onWord)o.onWord(i); var d=o.fast?Math.max(90,o.fast-i*14):(120+w[i].length*50)/r; setTimeout(function(){nx(i+1)},d); })(0); }); }
+async function clearSay(){ var el=$('say'), sid=SAYID; el.classList.add('out'); await sleep(360); if(sid!==SAYID)return; el.innerHTML=''; el.classList.remove('out'); }
+function fadeSay(ms){ var sid=SAYID; setTimeout(function(){ if(sid===SAYID&&phase==='wander')clearSay(); },ms); }
+/* where the pen starts the circle: the dot lands there */
+var LAND=(function(){ var cx=195, cy=389.15, R=.6*221.52/2*1.24, a=54*Math.PI/180; return [cx+Math.cos(a)*R, cy+Math.sin(a)*R]; })();
+/* the dot alone: it is steered toward a target, and the screen's edges are glass he can lean on but not pass */
+var DOT={x:0,y:0,vx:0,vy:0,tx:0,ty:0,vmax:80,noise:1,shove:0,on:false,ls:0};
+function place(){ $('dot').style.transform='translate('+DOT.x.toFixed(2)+'px,'+DOT.y.toFixed(2)+'px)'; }
+function pulse(k){ $('dot').firstChild.animate([{transform:'scale(1)'},{transform:'scale('+(k||1.35)+')',offset:.3},{transform:'scale(1)'}],{duration:280,easing:'ease-out'}); }
+function dotLoop(my){ var last=null; function f(now){ if(my!==RUN||!DOT.on)return; if(last==null)last=now; var dt=Math.min(.04,(now-last)/1000), t=now/1000; last=now;
+  var nx=DOT.noise*(Math.sin(t*.73)*34+Math.sin(t*1.91+1)*14), ny=DOT.noise*(Math.cos(t*.61)*28+Math.sin(t*1.37+2)*12);
+  var dx=DOT.tx+nx-DOT.x, dy=DOT.ty+ny-DOT.y, L=Math.hypot(dx,dy)||1, sp=Math.min(DOT.vmax,L*1.3), k=Math.min(1,dt*2.1);
+  DOT.vx+=(dx/L*sp-DOT.vx)*k; DOT.vy+=(dy/L*sp-DOT.vy)*k;
+  var X1=383,X0=7,Y0=95,Y1=700, inX=DOT.x>X1||DOT.x<X0;
+  if(DOT.x>X1)DOT.vx-=(DOT.x-X1)*150*dt; if(DOT.x<X0)DOT.vx+=(X0-DOT.x)*150*dt; if(DOT.y<Y0)DOT.vy+=(Y0-DOT.y)*150*dt; if(DOT.y>Y1)DOT.vy-=(DOT.y-Y1)*150*dt;
+  if(inX)DOT.vx*=1-Math.min(.5,dt*5);
+  /* against the glass he shoves, again and again */
+  if(DOT.shove&&t-DOT.ls>.46&&(DOT.shove>0?DOT.x>X1-14:DOT.x<X0+14)){ DOT.ls=t; DOT.vx+=DOT.shove*95; pulse(1.25); }
+  DOT.x+=DOT.vx*dt; DOT.y+=DOT.vy*dt; place(); requestAnimationFrame(f); } requestAnimationFrame(f); }
+function aim(x,y,v,n,sh){ DOT.tx=x; DOT.ty=y; DOT.vmax=v; DOT.noise=n; DOT.shove=sh||0; }
 var phase='', held=false, hintT=0;
-async function arrive(){ var my=RUN;
- await sleep(600); if(my!==RUN)return;
- await travel(); if(my!==RUN)return;
+async function until(f,max){ for(var t=0;!f()&&t<max;t+=60)await sleep(60); }
+/* the dot appears and looks for a way out */
+async function wander(){ var my=RUN, w=function(){ return my===RUN&&phase==='wander'; }; phase='wander';
+ DOT.x=214; DOT.y=262; DOT.vx=-14; DOT.vy=22; aim(196,330,55,1); DOT.on=true; place(); dotLoop(my);
+ var d=$('dot'); d.style.transition='opacity .9s ease'; d.style.opacity=1;
+ await sleep(1100); if(!w())return;
+ await say('רגע... איפה אני?',{onWord:function(){ pulse(); }}); if(!w())return; fadeSay(900);
+ await sleep(250); if(!w())return; aim(470,318,125,.35,1);
+ await until(function(){ return !w()||DOT.x>368; },5000); if(!w())return;
+ await sleep(1800); if(!w())return; aim(178,420,85,.6);
+ await say('לא. לא משם.',{onWord:function(){ pulse(); }}); if(!w())return; fadeSay(800);
+ await sleep(300); if(!w())return; aim(-80,300,130,.35,-1);
+ await until(function(){ return !w()||DOT.x<22; },5000); if(!w())return;
+ await sleep(1700); if(!w())return; aim(204,372,50,1);
+ await say('גם לא משם.',{onWord:function(){ pulse(); }}); if(!w())return; fadeSay(700);
+ await sleep(1500); if(!w())return;
+ await say('יש לי מקום פה בכלל?',{onWord:function(){ pulse(); }}); if(!w())return;
+ await sleep(1000); if(!w())return; await clearSay(); if(!w())return;
+ $('hint').style.transition=''; $('hint').style.opacity=1;
+ /* waiting for a hand: now and then one more half hearted try at an edge */
+ for(var n=0;w();n++){ await sleep(4200); if(!w())return; aim(n%2?-60:450,260+(n%3)*60,80,.4,n%2?-1:1); await sleep(2200); if(!w())return; aim(200,360,45,1); } }
+/* the touch settles him: he freezes, then glides to his place above the mirror and opens */
+function glide(x1,y1){ var x0=DOT.x, y0=DOT.y, dx=x1-x0, dy=y1-y0, L=Math.hypot(dx,dy)||1, cx=(x0+x1)/2-dy/L*Math.min(60,L*.25), cy=(y0+y1)/2+dx/L*Math.min(60,L*.25), dur=Math.max(1700,L/80*1000), t0=null, my=RUN;
+ return new Promise(function(res){ function f(now){ if(my!==RUN)return; if(t0==null)t0=now; var u=Math.min(1,(now-t0)/dur), e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2, a=1-e;
+  DOT.x=a*a*x0+2*a*e*cx+e*e*x1; DOT.y=a*a*y0+2*a*e*cy+e*e*y1; place(); if(u<1)requestAnimationFrame(f); else res(); } requestAnimationFrame(f); }); }
+async function settle(){ if(phase!=='wander')return; phase='settle'; var my=RUN; DOT.on=false; hush(); SAYID++; $('say').innerHTML=''; var h=$('hint'); h.style.transition='opacity .15s'; h.style.opacity=0;
+ thump(.3,90); $('dot').firstChild.animate([{transform:'scale(1)'},{transform:'scale(1.9)',offset:.25},{transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.2,.9,.3,1)'});
+ await sleep(650); if(my!==RUN)return;
+ await glide(LAND[0],LAND[1]); if(my!==RUN)return;
  makeOrb(); $('heroWrap').style.opacity=1; $('orbRef').style.opacity=.66; $('dot').animate([{opacity:1},{opacity:0}],{duration:420,fill:'forwards'});
- var drawMs=2200*window.QDRAWK+200; await sleep(drawMs); if(my!==RUN)return; hero.classList.remove('drawin');
- await sleep(500); if(my!==RUN)return; phase='self'; var go=function(){ return my===RUN&&phase==='self'; };
- await say('מה... מה קורה לי?'); await sleep(900); if(!go())return; await clearSay(); if(!go())return;
- await say('אני... עיגול?'); await sleep(900); if(!go())return; await clearSay(); if(!go())return;
- await say('לא רע. בכלל לא רע.'); await sleep(1300); if(!go())return; await clearSay(); if(!go())return;
- phase='wait'; hintT=setTimeout(function(){ if(phase==='wait')$('hint').style.opacity=1; },900); }
-async function touched(){ if(phase!=='wait'&&phase!=='self')return; phase='touch'; clearTimeout(hintT); var h=$('hint'); h.style.transition='opacity .1s'; h.style.opacity=0; $('say').innerHTML=''; ac(); var my=RUN;
- /* the start: in the hand, in a sound, in a small recoil; only values the object already has */
+ var drawMs=2200*window.QDRAWK+200, d0=performance.now(); await sleep(1000); if(my!==RUN)return;
+ await say('מה... מה קורה לי?',{still:true,rate:.9}); if(my!==RUN)return;
+ await sleep(Math.max(150,drawMs-(performance.now()-d0))); if(my!==RUN)return; hero.classList.remove('drawin'); await clearSay(); if(my!==RUN)return;
+ await sleep(350); if(my!==RUN)return;
+ /* then it lands on him that someone touched him: the start, in a sound and a small recoil; only values the object already has */
  startle(); $('heroWrap').animate([{transform:'translate(0,0)'},{transform:'translate(-5px,-14px) scale(1.05)',offset:.25},{transform:'translate(3px,2px) scale(.99)',offset:.6},{transform:'translate(0,0)'}],{duration:520,easing:'cubic-bezier(.2,.9,.3,1)'});
- await say('מה? מי זה? מי נגע בי?',{amp:.75}); await sleep(450); if(my!==RUN)return; await clearSay();
- await say('משהו חם. משהו חם נוגע בי!',{amp:.85}); await sleep(350); if(my!==RUN)return; await clearSay();
- await say('זה חי? זה חי. זה חי זה חי זה חי זה חי',{amp:1,fast:330,tail:120,onWord:function(i){ beat(true); }}); if(my!==RUN)return;
+ await say('מי נגע בי? מי זה? מי פה?!',{amp:.8,v:'מי נגע בי? מי זה? מי פה?',rate:1.15,pitch:1.15}); await sleep(350); if(my!==RUN)return; await clearSay();
+ await say('זה חי? זה חי. זה חי זה חי זה חי זה חי',{amp:1,fast:330,tail:120,v:'זה חי? זה חי. זה חי, זה חי, זה חי, זה חי!',rate:1.35,pitch:1.2,onWord:function(){ beat(true); }}); if(my!==RUN)return;
  await sleep(900); await clearSay(); if(my!==RUN)return;
  await sleep(700); if(my!==RUN)return;
- beat(false); await say('אההההה. אדם.'); await sleep(700); if(my!==RUN)return;
- await say('הבנתייי.'); await sleep(800); if(my!==RUN)return; await clearSay();
- beat(false); await say('אדם אחד. שלי.'); await sleep(900); if(my!==RUN)return;
+ beat(false); await say('אההההה. אדם.',{v:'אָהָה... אָדָם.',rate:.85}); await sleep(700); if(my!==RUN)return;
+ await say('הבנתייי.',{v:'הבנתי...',rate:.8}); await sleep(800); if(my!==RUN)return; await clearSay();
+ beat(false); await say('אדם אחד. שלי.',{v:'אָדָם אחד. שלי.',rate:.95}); await sleep(900); if(my!==RUN)return;
  var hb=setInterval(function(){ if(held)beat(false); },1100);
- await say('שלום, אדם. אני בונד.'); await sleep(1700); clearInterval(hb); if(my!==RUN)return; await clearSay();
+ await say('שלום, אדם. אני בונד.',{v:'שלום, אָדָם. אני בונד.'}); await sleep(1700); clearInterval(hb); if(my!==RUN)return; await clearSay();
  $('bar').classList.add('on'); await sleep(1100); if(my!==RUN)return;
  first(); }
 /* the first thing Bond says, with ways to start */
@@ -340,14 +386,14 @@ $('chips').addEventListener('click',async function(e){ var p=e.target.closest('[
  await say(m?'סגור, אדוני. יוצא לדרך.':'סגור, גבירתי. יוצא לדרך.'); if(my!==RUN)return;
  var t=path==='mail'?'מחבר את המייל':path==='cal'?'מחבר את היומן':'מבטל את המנוי לחדר הכושר';
  $('isl').querySelector('span').textContent=t; await sleep(400); $('isl').classList.add('on');
- await sleep(1600); if(my!==RUN)return; await clearSay(); await say(m?'אעדכן אותך כשיש משהו.':'אעדכן אותך כשיש משהו.'); await sleep(2200); if(my!==RUN)return; $('again').classList.add('on'); });
+ await sleep(1600); if(my!==RUN)return; await clearSay(); await say('אעדכן אותך כשיש משהו.',{v:m?'אעדכן אוֹתְךָ כשיש משהו.':'אעדכן אוֹתָךְ כשיש משהו.'}); await sleep(2200); if(my!==RUN)return; $('again').classList.add('on'); });
 function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); setTimeout(function(){ e.classList.remove('on'); },2200); }
-/* touching Bond */
-function onBond(e){ var r=$('heroWrap').getBoundingClientRect(), pad=40*(r.width/221.52); if(e.clientX<r.left-pad||e.clientX>r.right+pad||e.clientY<r.top-pad||e.clientY>r.bottom+pad)return false; return true; }
-$('tap').addEventListener('pointerdown',function(e){ if((phase==='wait'||phase==='self')&&onBond(e)){ held=true; touched(); } else if(phase==='touch'&&onBond(e)){ held=true; } });
+/* touching the screen */
+$('tap').addEventListener('pointerdown',function(e){ if(phase==='gate'){ unlock(); phase=''; $('start').style.opacity=0; setTimeout(function(){ wander(); },700); return; }
+ if(phase==='wander'){ held=true; settle(); return; } held=true; });
 addEventListener('pointerup',function(){ held=false; }); addEventListener('pointercancel',function(){ held=false; });
 /* from the start */
-function reset(){ RUN++; phase=''; held=false; clearTimeout(hintT); ['say','chips'].forEach(function(i){ $(i).innerHTML=''; }); $('chips').classList.remove('on'); $('hint').style.transition=''; $('hint').style.opacity=0; $('bar').classList.remove('on'); $('isl').classList.remove('on'); $('again').classList.remove('on'); $('alert').classList.remove('on'); ['shIn','shPol'].forEach(closeSheet); $('heroWrap').innerHTML=''; $('heroWrap').style.opacity=0; $('orbRef').innerHTML=''; $('orbRef').style.opacity=0; hero=null; $('dot').getAnimations().forEach(function(a){a.cancel()}); $('dot').style.opacity=0; if(window.sigReset)sigReset(); path=''; arrive(); }
+function reset(){ RUN++; phase=''; held=false; clearTimeout(hintT); ['say','chips'].forEach(function(i){ $(i).innerHTML=''; }); $('chips').classList.remove('on'); $('hint').style.transition=''; $('hint').style.opacity=0; $('bar').classList.remove('on'); $('isl').classList.remove('on'); $('again').classList.remove('on'); $('alert').classList.remove('on'); ['shIn','shPol'].forEach(closeSheet); $('heroWrap').innerHTML=''; $('heroWrap').style.opacity=0; $('orbRef').innerHTML=''; $('orbRef').style.opacity=0; hero=null; DOT.on=false; hush(); $('dot').getAnimations().forEach(function(a){a.cancel()}); $('dot').style.transition=''; $('dot').style.opacity=0; if(window.sigReset)sigReset(); path=''; if(AUD)wander(); else { phase='gate'; setTimeout(function(){ if(phase==='gate')$('start').style.opacity=1; },400); } }
 $('again').addEventListener('click',reset);
 /* the background is ready before Bond arrives */
 var bg=$('bg'); if(bg.complete)reset(); else bg.onload=reset;
