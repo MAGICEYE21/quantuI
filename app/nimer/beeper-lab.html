@@ -66,7 +66,7 @@ body.nfact #nf .nact{display:flex}
 .base[data-s="listen"] .orb,.base[data-s="call"] .orb,.base[data-s="work"] .orb{filter:var(--of,brightness(1)) drop-shadow(0 0 7px rgba(70,150,255,.95)) brightness(1.15)}
 .base[data-s="fold"] .tx,.base[data-s="fold"] .btns{opacity:0;pointer-events:none;position:absolute;right:0}
 .base[data-s="fold"] .cap{width:var(--pw);height:var(--ph);border-radius:var(--pr);padding:0;justify-content:center;cursor:pointer;box-shadow:var(--prim),var(--drop)}
-.base[data-s="fold"] .orb{width:var(--porb);height:var(--porb)}
+.base[data-s="fold"] .orb{width:var(--porb);height:var(--porb);filter:var(--pof,var(--of))}
 
 /* Bond in the centre */
 .mid .cap{position:relative;width:var(--w);height:var(--h);border-radius:var(--r);background:var(--bgc);box-shadow:var(--rim),var(--drop);-webkit-backdrop-filter:blur(var(--gl)) saturate(1.5);backdrop-filter:blur(var(--gl)) saturate(1.5);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--h) * .5 - var(--ico) * .5 + 2px);color:var(--tc);transition:width .5s var(--ease),height .5s var(--ease),border-radius .5s var(--ease),background-color .3s,padding .5s var(--ease)}
@@ -79,7 +79,7 @@ body.nfact #nf .nact{display:flex}
 .mid[data-s="listen"] .orb,.mid[data-s="call"] .orb,.mid[data-s="work"] .orb{filter:var(--of,brightness(1)) drop-shadow(0 0 8px rgba(70,150,255,.95)) brightness(1.15)}
 .mid[data-s="fold"] .b,.mid[data-s="fold"] .t1{opacity:0;pointer-events:none}
 .mid[data-s="fold"] .cap{width:var(--pw);height:var(--ph);border-radius:var(--pr);padding:0;cursor:pointer;box-shadow:var(--prim),var(--drop)}
-.mid[data-s="fold"] .orb{width:var(--porb);height:var(--porb)}
+.mid[data-s="fold"] .orb{width:var(--porb);height:var(--porb);filter:var(--pof,var(--of))}
 .mid[data-s="fold"] .core{gap:0}
 .base[data-s="listen"] .orb.w,.base[data-s="call"] .orb.w,.base[data-s="work"] .orb.w{filter:var(--of,brightness(1)) drop-shadow(0 0 3px rgba(170,210,255,1)) drop-shadow(0 0 9px rgba(80,150,255,.95))}
 .tl .pv .orb{display:block}
@@ -267,12 +267,12 @@ var FRS=[['none','ללא'],['photo','כמו בתמונה'],['clear','שקוף'],
 
 var DEF={
  base:{h:65,w:380,soft:100,y:99,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:24,orbc:'blue',txt:15.5,word:'Standing by.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26,obr:0,ogl:0,pframe:'metal',pfw:6,pfcol:'silver',psoft:100},
- glass:{h:65,w:380,soft:66,y:99,bg:'#353537',tone:0,tr:0,glass:0,sheen:0,shadow:18,frame:'photo',fw:5,fcol:'graphite',ftint:5,fedge:18,orb:34,orbc:'blue',txt:16,word:'Standing by.',ico:38,gap:62,pal:'today',pw:48,ph:48,porb:30,obr:75,ogl:66,pframe:'photo',pfw:5,pfcol:'graphite',psoft:100},
+ glass:{h:65,w:380,soft:66,y:99,bg:'#353537',tone:0,tr:0,glass:0,sheen:0,shadow:18,frame:'photo',fw:5,fcol:'graphite',ftint:5,fedge:18,orb:34,orbc:'blue',txt:16,word:'Standing by.',ico:38,gap:62,pal:'today',pw:48,ph:48,porb:30,pgl:60,obr:75,ogl:66,pframe:'photo',pfw:5,pfcol:'graphite',psoft:100},
  mid:{h:84,w:380,soft:100,y:92,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:34,orbc:'blue',txt:13.5,word:'Standing by.',ico:46,gap:52,pal:'today',pw:88,ph:38,porb:26,obr:0,ogl:0,pframe:'metal',pfw:6,pfcol:'silver',psoft:100},
  white:{h:65,w:380,soft:100,y:99,bg:'#FAFAFB',tone:0,tr:8,glass:24,sheen:0,shadow:32,frame:'none',fw:0,fcol:'white',orb:24,orbc:'blue',txt:15.5,word:'Standing by.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26,obr:0,ogl:0,pframe:'none',pfw:0,pfcol:'white',psoft:100},
  charm:{h:84,w:300,soft:100,y:84,bg:'#13264A',tone:-12,tr:0,glass:0,sheen:80,shadow:50,frame:'metal',fw:4,fcol:'silver',orb:44,txt:15,word:'Standing by.',ico:44,gap:20,pal:'today'},
  key:{h:68,w:356,soft:40,y:99,bg:'#0F1E3D',tone:0,tr:0,glass:0,sheen:70,shadow:50,frame:'metal',fw:1.5,fcol:'silver',orb:34,txt:15,word:'Standing by.',ico:16,gap:24,pal:'today'}};
-for(var dk in DEF){ if(DEF[dk].ftint==null)DEF[dk].ftint=5; if(DEF[dk].fedge==null)DEF[dk].fedge=18; if(DEF[dk].px==null)DEF[dk].px=0; if(DEF[dk].py==null)DEF[dk].py=99; } var PR={
+for(var dk in DEF){ if(DEF[dk].ftint==null)DEF[dk].ftint=5; if(DEF[dk].fedge==null)DEF[dk].fedge=18; if(DEF[dk].px==null)DEF[dk].px=0; if(DEF[dk].py==null)DEF[dk].py=99; if(DEF[dk].pgl==null)DEF[dk].pgl=0; } var PR={
  h:{g:'shape',n:'גובה',min:40,max:160,st:1,pp:3,gl:'<path d="M12 3.5v17M8.5 7 12 3.5 15.5 7M8.5 17 12 20.5 15.5 17"/>'},
  w:{g:'shape',n:'רוחב',min:120,max:380,st:1,pp:1.6,gl:'<path d="M3.5 12h17M7 8.5 3.5 12 7 15.5M17 8.5 20.5 12 17 15.5"/>'},
  soft:{g:'shape',n:'רכות',min:0,max:100,st:1,pp:2.6,u:'%',gl:'<path d="M5 19.5V12a7 7 0 0 1 7-7h7.5"/>'},
@@ -298,7 +298,7 @@ for(var dk in DEF){ if(DEF[dk].ftint==null)DEF[dk].ftint=5; if(DEF[dk].fedge==nu
  lang:{g:'cnt',n:'שפה',t:'lang'},
  pw:{g:'pill',n:'רוחב',min:36,max:220,st:1,pp:2,gl:'<path d="M3.5 12h17M7 8.5 3.5 12 7 15.5M17 8.5 20.5 12 17 15.5"/>'},
  ph:{g:'pill',n:'גובה',min:24,max:90,st:1,pp:4,gl:'<path d="M12 3.5v17M8.5 7 12 3.5 15.5 7M8.5 17 12 20.5 15.5 17"/>'},
- porb:{g:'pill',n:'בונד',min:12,max:64,st:1,pp:5,gl:'<circle cx="12" cy="12" r="6.8"/>'},
+ porb:{g:'pill',n:'בונד',min:12,max:64,st:1,pp:5,gl:'<circle cx="12" cy="12" r="6.8"/>'}, pgl:{g:'pill',n:'זוהר',min:0,max:100,st:1,pp:2.6,u:'%',gl:'<circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="8" opacity=".45"/>'},
  psoft:{g:'pill',n:'רכות',min:0,max:100,st:1,pp:2.6,u:'%',gl:'<path d="M5 19.5V12a7 7 0 0 1 7-7h7.5"/>'},
  pframe:{g:'pill',n:'מסגרת',t:'fr'},
  pfw:{g:'pill',n:'עובי',min:0,max:14,st:.5,pp:18,gl:'<path d="M4 7h16" stroke-width="1"/><path d="M4 12h16" stroke-width="2"/><path d="M4 17.5h16" stroke-width="3.2"/>'},
@@ -306,7 +306,7 @@ for(var dk in DEF){ if(DEF[dk].ftint==null)DEF[dk].ftint=5; if(DEF[dk].fedge==nu
 var OV={charm:{h:{n:'גודל',min:52,max:150},gap:{min:4,max:60},ico:{min:28,max:64},orb:{min:16,max:110}},
  key:{h:{min:44,max:130},w:{min:200},gap:{n:'כיפות',min:18,max:70},ico:{n:'סמלים',min:10,max:28,pp:12}}};
 var HIDE={charm:{w:1},key:{},mid:{gap:1}};
-var GROUPS={shape:['h','w','soft'],mat:['bg','tone','tr','sheen','shadow'],frame:['frame','fw','ftint','fedge','fcol'],bond:['orb','orbc','obr','ogl'],cnt:['txt','ico','gap','pal','lang'],pill:['pw','ph','psoft','porb','pframe','pfw','pfcol']};
+var GROUPS={shape:['h','w','soft'],mat:['bg','tone','tr','sheen','shadow'],frame:['frame','fw','ftint','fedge','fcol'],bond:['orb','orbc','obr','ogl'],cnt:['txt','ico','gap','pal','lang'],pill:['pw','ph','psoft','porb','pgl','pframe','pfw','pfcol']};
 
 function pr(k){ var b=PR[k], o=(OV[D]&&OV[D][k])||{}, r={}; for(var a in b)r[a]=b[a]; for(var a2 in o)r[a2]=o[a2]; return r; }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -361,7 +361,7 @@ function apply(){ var p=P(), bp=$('#bp'); if(!bp)return; var s=bp.style;
  posBp();
  s.setProperty('--bgc',rgba(B,a)); s.setProperty('--gl','0px'); s.setProperty('--sh',(p.sheen/100).toFixed(3));
  s.setProperty('--orb',p.orb+'px'); s.setProperty('--pw',p.pw+'px'); s.setProperty('--ph',p.ph+'px'); s.setProperty('--pr',(Math.min(p.pw,p.ph)/2*(p.psoft==null?100:p.psoft)/100).toFixed(1)+'px'); s.setProperty('--porb',p.porb+'px'); s.setProperty('--prim',rim(p.pframe,p.pfw,p.pfcol));  var ft=(p.ftint==null?5:p.ftint)/100, fe=(p.fedge==null?18:p.fedge)/100; var ring=function(st){ return st==='clear'||st==='photo'; }, band=function(st){ return st==='photo'?'rgba(32,32,33,.985)':'rgba(255,255,255,'+ft.toFixed(3)+')'; }; var cone=function(w,h,rr){ rr=Math.min(rr,w/2,h/2); var al=Math.atan2(w/2-rr+rr*Math.SQRT1_2,h/2-rr+rr*Math.SQRT1_2)*180/Math.PI, w8=function(k){ return 'rgba(255,255,255,'+Math.min(1,fe*k).toFixed(3)+')'; }, C=w8(.72), Dm=w8(.27), Bt=w8(1.12); var st=[[0,C],[2*al/3,Dm],[al+(90-al)/3,Dm],[90,C],[180-al-(90-al)/3,Bt],[180-2*al/3,Bt],[180,C],[180+2*al/3,Dm],[180+al+(90-al)/3,Dm],[270,C],[360-al-(90-al)/3,Bt],[360-2*al/3,Bt],[360,C]]; return 'conic-gradient(from 0deg,'+st.map(function(q){ return q[1]+' '+q[0].toFixed(1)+'deg'; }).join(',')+')'; }; s.setProperty('--cfw',(ring(p.frame)?p.fw:0)+'px'); s.setProperty('--pcfw',(ring(p.pframe)?p.pfw:0)+'px'); s.setProperty('--cbg',band(p.frame)); s.setProperty('--pcbg',band(p.pframe)); s.setProperty('--cha',fe.toFixed(3)); bp.classList.toggle('cl',ring(p.frame)); bp.classList.toggle('pcl',ring(p.pframe)); var pr0=Math.min(p.pw,p.ph)/2*(p.psoft==null?100:p.psoft)/100; s.setProperty('--crg',cone(p.w+2*p.fw,p.h+2*p.fw,r+p.fw)); s.setProperty('--pcrg',cone(p.pw+2*p.pfw,p.ph+2*p.pfw,pr0+p.pfw)); bp.classList.toggle('ph',p.frame==='photo'); bp.classList.toggle('pph',p.pframe==='photo');
- var g=p.ogl/100, wb=p.orbc==='white'; s.setProperty('--of','brightness('+(1+p.obr/100*.8).toFixed(3)+') saturate('+(1+p.obr/100*.35).toFixed(3)+')'+(g>0?' drop-shadow(0 0 '+(1.5+g*2.5).toFixed(1)+'px '+(wb?'rgba(255,255,255,'+(.8*g).toFixed(3)+')':'rgba(150,200,255,'+(.85*g).toFixed(3)+')')+') drop-shadow(0 0 '+(3+g*11).toFixed(1)+'px '+(wb?'rgba(255,255,255,'+(.55*g).toFixed(3)+')':'rgba(60,140,255,'+(.9*g).toFixed(3)+')')+')':'')); s.setProperty('--txt',p.txt+'px'); s.setProperty('--ico',p.ico+'px'); s.setProperty('--gap',p.gap+'px');
+ var g=p.ogl/100, wb=p.orbc==='white'; s.setProperty('--of','brightness('+(1+p.obr/100*.8).toFixed(3)+') saturate('+(1+p.obr/100*.35).toFixed(3)+')'+(g>0?' drop-shadow(0 0 '+(1.5+g*2.5).toFixed(1)+'px '+(wb?'rgba(255,255,255,'+(.8*g).toFixed(3)+')':'rgba(150,200,255,'+(.85*g).toFixed(3)+')')+') drop-shadow(0 0 '+(3+g*11).toFixed(1)+'px '+(wb?'rgba(255,255,255,'+(.55*g).toFixed(3)+')':'rgba(60,140,255,'+(.9*g).toFixed(3)+')')+')':'')); var pt=(p.pgl==null?0:p.pgl)/100, pg=Math.max(0,(pt*100-45)/65); s.setProperty('--pof','brightness('+(1+pt).toFixed(3)+') saturate('+(1+pt*.44).toFixed(3)+')'+(pg>0?' drop-shadow(0 0 '+(1.5+pg*2.5).toFixed(1)+'px '+(wb?'rgba(255,255,255,'+(.8*pg).toFixed(3)+')':'rgba(150,200,255,'+(.85*pg).toFixed(3)+')')+') drop-shadow(0 0 '+(3+pg*11).toFixed(1)+'px '+(wb?'rgba(255,255,255,'+(.55*pg).toFixed(3)+')':'rgba(60,140,255,'+(.9*pg).toFixed(3)+')')+')':'')); s.setProperty('--txt',p.txt+'px'); s.setProperty('--ico',p.ico+'px'); s.setProperty('--gap',p.gap+'px');
  s.setProperty('--cc',cc); s.setProperty('--ct',ct); s.setProperty('--cs',cs); s.setProperty('--tc',light?'#1C1C1E':'#F3F1EB');
  var sd=p.shadow/100; s.setProperty('--drop',sd>0?('0 '+(p.h*.16).toFixed(1)+'px '+(p.h*.42).toFixed(1)+'px -'+(p.h*.12).toFixed(1)+'px rgba(0,0,0,'+(sd*.62).toFixed(3)+')'):'0 0 0 0 transparent');
  s.setProperty('--rim',rim(p.frame,p.fw,p.fcol));
