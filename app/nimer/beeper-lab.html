@@ -83,7 +83,7 @@ body.nfact #nf .nact{display:flex}
 .mid[data-s="fold"] .core{gap:0}
 .base[data-s="listen"] .orb.w,.base[data-s="call"] .orb.w,.base[data-s="work"] .orb.w{filter:var(--of,brightness(1)) drop-shadow(0 0 3px rgba(170,210,255,1)) drop-shadow(0 0 9px rgba(80,150,255,.95))}
 .tl .pv .orb{display:block}
-/* polished bezel, any radius */
+/* the clear frame: a see-through glass band with a fine light edge, around the dark grey inside */ .bp .cap::before{content:"";position:absolute;inset:calc(var(--cfw,0px) * -1);border-radius:calc(var(--r) + var(--cfw,0px));padding:var(--cfw,0px);background:rgba(255,255,255,var(--cba,.05));box-shadow:inset 0 0 0 .75px rgba(255,255,255,var(--cha,.18));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;display:none;transition:inset .5s var(--ease),border-radius .5s var(--ease),padding .5s var(--ease)} .bp.cl .cap::before{display:block} .bp[data-s="fold"] .cap::before{inset:calc(var(--pcfw,0px) * -1);border-radius:calc(var(--pr) + var(--pcfw,0px));padding:var(--pcfw,0px)} .bp.pcl[data-s="fold"] .cap::before{display:block} .bp:not(.pcl)[data-s="fold"] .cap::before{display:none} /* polished bezel, any radius */
 .bz{position:absolute;inset:calc(var(--fw) * -1);border-radius:calc(var(--r) + var(--fw));padding:var(--fw);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(0,0,0,0) 62%,rgba(0,0,0,.28)),var(--cmetal);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;display:none}
 .bp.mt .bz{display:block}
 .bz.s{inset:calc(var(--fw2) * -1);border-radius:50%;padding:var(--fw2)}
@@ -262,17 +262,17 @@ var FC={silver:{n:'כסף',i:'#FFFFFF',o:'#B4BBC4',e:'#82878F',g:'#3C4148',gl:'r
  black:{n:'שחור',i:'#4A4A4D',o:'#141416',e:'#000000',g:'#C9CDD3',gl:'rgba(0,0,0,.6)'},
  blue:{n:'כחול',i:'#D5E6FF',o:'#3976D2',e:'#1D4A97',g:'#0E2448',gl:'rgba(220,235,255,.6)'}};
 var PAL={today:{n:'כמו היום',c:['#3976D2','#F4F2EC','#C76836']},soft:{n:'רך',c:['#FFFFFF','#FFFFFF','#FF9466']},white:{n:'לבן',c:['#F4F2EC','#F4F2EC','#F4F2EC']},silver:{n:'כסף',c:['#AEB5BF','#AEB5BF','#AEB5BF']},blue:{n:'כחול',c:['#4D8DF0','#8DB8FF','#4D8DF0']}};
-var BGS=['#1C1C1E','#000000','#2C2C2E','#0F1A2E','#16294A','#3A3A3C','#F2F2F7','#E9E3D7'];
-var FRS=[['none','ללא'],['line','קו'],['metal','מתכת'],['glass','זכוכית'],['glow','הילה']];
+var BGS=['#353537','#1C1C1E','#000000','#2C2C2E','#0F1A2E','#16294A','#3A3A3C','#F2F2F7','#E9E3D7'];
+var FRS=[['none','ללא'],['clear','שקוף'],['line','קו'],['metal','מתכת'],['glass','זכוכית'],['glow','הילה']];
 
 var DEF={
  base:{h:65,w:380,soft:100,y:99,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:24,orbc:'blue',txt:15.5,word:'Standing by.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26,obr:0,ogl:0,pframe:'metal',pfw:6,pfcol:'silver',psoft:100},
- glass:{h:65,w:380,soft:66,y:99,bg:'#3A3A3C',tone:-24,tr:36,glass:0,sheen:1,shadow:18,frame:'metal',fw:3.5,fcol:'graphite',orb:34,orbc:'blue',txt:16,word:'Standing by.',ico:38,gap:62,pal:'today',pw:58,ph:58,porb:41,obr:75,ogl:66,pframe:'metal',pfw:1.5,pfcol:'graphite',psoft:100},
+ glass:{h:65,w:380,soft:66,y:99,bg:'#353537',tone:0,tr:0,glass:0,sheen:0,shadow:18,frame:'clear',fw:5,fcol:'graphite',ftint:5,fedge:18,orb:34,orbc:'blue',txt:16,word:'Standing by.',ico:38,gap:62,pal:'today',pw:48,ph:48,porb:30,obr:75,ogl:66,pframe:'clear',pfw:5,pfcol:'graphite',psoft:100},
  mid:{h:84,w:380,soft:100,y:92,bg:'#1C1C1E',tone:0,tr:0,glass:0,sheen:0,shadow:0,frame:'metal',fw:6,fcol:'silver',orb:34,orbc:'blue',txt:13.5,word:'Standing by.',ico:46,gap:52,pal:'today',pw:88,ph:38,porb:26,obr:0,ogl:0,pframe:'metal',pfw:6,pfcol:'silver',psoft:100},
  white:{h:65,w:380,soft:100,y:99,bg:'#FAFAFB',tone:0,tr:8,glass:24,sheen:0,shadow:32,frame:'none',fw:0,fcol:'white',orb:24,orbc:'blue',txt:15.5,word:'Standing by.',ico:38,gap:52,pal:'today',pw:88,ph:38,porb:26,obr:0,ogl:0,pframe:'none',pfw:0,pfcol:'white',psoft:100},
  charm:{h:84,w:300,soft:100,y:84,bg:'#13264A',tone:-12,tr:0,glass:0,sheen:80,shadow:50,frame:'metal',fw:4,fcol:'silver',orb:44,txt:15,word:'Standing by.',ico:44,gap:20,pal:'today'},
  key:{h:68,w:356,soft:40,y:99,bg:'#0F1E3D',tone:0,tr:0,glass:0,sheen:70,shadow:50,frame:'metal',fw:1.5,fcol:'silver',orb:34,txt:15,word:'Standing by.',ico:16,gap:24,pal:'today'}};
-var PR={
+for(var dk in DEF){ if(DEF[dk].ftint==null)DEF[dk].ftint=5; if(DEF[dk].fedge==null)DEF[dk].fedge=18; } var PR={
  h:{g:'shape',n:'גובה',min:40,max:160,st:1,pp:3,gl:'<path d="M12 3.5v17M8.5 7 12 3.5 15.5 7M8.5 17 12 20.5 15.5 17"/>'},
  w:{g:'shape',n:'רוחב',min:120,max:380,st:1,pp:1.6,gl:'<path d="M3.5 12h17M7 8.5 3.5 12 7 15.5M17 8.5 20.5 12 17 15.5"/>'},
  soft:{g:'shape',n:'רכות',min:0,max:100,st:1,pp:2.6,u:'%',gl:'<path d="M5 19.5V12a7 7 0 0 1 7-7h7.5"/>'},
@@ -285,7 +285,7 @@ var PR={
  shadow:{g:'mat',n:'צל',min:0,max:100,st:1,pp:2.6,u:'%',gl:'<rect x="4" y="4" width="12" height="12" rx="3.5"/><path d="M19.5 9v8a2.5 2.5 0 0 1-2.5 2.5H9" opacity=".55"/>'},
  frame:{g:'frame',n:'סגנון',t:'fr'},
  fw:{g:'frame',n:'עובי',min:0,max:14,st:.5,pp:18,gl:'<path d="M4 7h16" stroke-width="1"/><path d="M4 12h16" stroke-width="2"/><path d="M4 17.5h16" stroke-width="3.2"/>'},
- fcol:{g:'frame',n:'צבע',t:'fc'},
+ fcol:{g:'frame',n:'צבע',t:'fc'},  ftint:{g:'frame',n:'מילוי',min:0,max:30,st:1,pp:8,u:'%',gl:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4.6" opacity=".45"/>'},  fedge:{g:'frame',n:'קו קצה',min:0,max:60,st:1,pp:4,u:'%',gl:'<circle cx="12" cy="12" r="8" stroke-width="2.6"/>'},
  orb:{g:'bond',n:'גודל',min:14,max:90,st:1,pp:4,gl:'<circle cx="12" cy="12" r="6.8"/>'},
  orbc:{g:'bond',n:'צבע',t:'oc'},
  obr:{g:'bond',n:'בהירות',min:0,max:100,st:1,pp:2.6,u:'%',gl:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'},
@@ -306,15 +306,15 @@ var PR={
 var OV={charm:{h:{n:'גודל',min:52,max:150},gap:{min:4,max:60},ico:{min:28,max:64},orb:{min:16,max:110}},
  key:{h:{min:44,max:130},w:{min:200},gap:{n:'כיפות',min:18,max:70},ico:{n:'סמלים',min:10,max:28,pp:12}}};
 var HIDE={charm:{w:1},key:{},mid:{gap:1}};
-var GROUPS={shape:['h','w','soft'],mat:['bg','tone','tr','sheen','shadow'],frame:['frame','fw','fcol'],bond:['orb','orbc','obr','ogl'],cnt:['txt','ico','gap','pal','lang'],pill:['pw','ph','psoft','porb','pframe','pfw','pfcol']};
+var GROUPS={shape:['h','w','soft'],mat:['bg','tone','tr','sheen','shadow'],frame:['frame','fw','ftint','fedge','fcol'],bond:['orb','orbc','obr','ogl'],cnt:['txt','ico','gap','pal','lang'],pill:['pw','ph','psoft','porb','pframe','pfw','pfcol']};
 
 function pr(k){ var b=PR[k], o=(OV[D]&&OV[D][k])||{}, r={}; for(var a in b)r[a]=b[a]; for(var a2 in o)r[a2]=o[a2]; return r; }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 var D='glass', PS=clone(DEF), G='shape', PK='h', ED=false;
-try{ var sv=JSON.parse(localStorage.getItem('bondBeeperLab4')||'null'); if(!sv){ sv=JSON.parse(localStorage.getItem('bondBeeperLab3')||'null'); if(sv&&sv.PS&&sv.PS.glass){ sv.PS.glass.orbc='blue'; sv.PS.glass.pal='today'; } } if(sv&&sv.PS){ for(var d in DEF){ PS[d]=Object.assign(clone(DEF[d]),sv.PS[d]||{}); } if(DEF[sv.D])D=sv.D; if((sv.ver||0)<6){ PS.glass=clone(DEF.glass); D='glass'; } if((sv.ver||0)<8&&PS.glass){ PS.glass.psoft=100; if(PS.glass.pw===66&&PS.glass.ph===58)PS.glass.pw=58; } if((sv.ver||0)<7){ for(var dd in PS){ if(PS[dd].word==='Sir.')PS[dd].word='Standing by.'; } } } }catch(e){}
+try{ var sv=JSON.parse(localStorage.getItem('bondBeeperLab4')||'null'); if(!sv){ sv=JSON.parse(localStorage.getItem('bondBeeperLab3')||'null'); if(sv&&sv.PS&&sv.PS.glass){ sv.PS.glass.orbc='blue'; sv.PS.glass.pal='today'; } } if(sv&&sv.PS){ for(var d in DEF){ PS[d]=Object.assign(clone(DEF[d]),sv.PS[d]||{}); } if(DEF[sv.D])D=sv.D; if((sv.ver||0)<6){ PS.glass=clone(DEF.glass); D='glass'; } if((sv.ver||0)<8&&PS.glass){ PS.glass.psoft=100; if(PS.glass.pw===66&&PS.glass.ph===58)PS.glass.pw=58; } if((sv.ver||0)<7){ for(var dd in PS){ if(PS[dd].word==='Sir.')PS[dd].word='Standing by.'; } } if((sv.ver||0)<9&&PS.glass){ Object.assign(PS.glass,{bg:'#353537',tone:0,tr:0,sheen:0,frame:'clear',fw:5,ftint:5,fedge:18,pframe:'clear',pfw:5,pw:48,ph:48,porb:30}); D='glass'; } } }catch(e){}
 if(FINAL){ PS=clone(DEF); D='glass'; document.body.classList.add('final'); }
 var QS={}; try{ QS=Object.fromEntries(new URLSearchParams(location.search)); }catch(e){} if(QS.d&&DEF[QS.d]&&!FINAL)D=QS.d;
-var svT=null; function save(){ if(FINAL)return; clearTimeout(svT); svT=setTimeout(function(){ try{ localStorage.setItem('bondBeeperLab4',JSON.stringify({D:D,PS:PS,ver:8})); }catch(e){} },250); }
+var svT=null; function save(){ if(FINAL)return; clearTimeout(svT); svT=setTimeout(function(){ try{ localStorage.setItem('bondBeeperLab4',JSON.stringify({D:D,PS:PS,ver:9})); }catch(e){} },250); }
 function P(){ return PS[D]; }
 
 /* colour helpers */
@@ -327,7 +327,7 @@ function toned(hex,t){ return t>=0?mix(hex,'#FFFFFF',t/100*0.85):mix(hex,'#00000
 function rim(style,fw,fc,k){ k=k||1; var C=FC[fc]||FC.silver; fw=fw*k;
  if(style==='none'||fw<=0)return '0 0 0 0 transparent';
  if(style==='line')return '0 0 0 '+Math.max(.5,Math.min(fw,3)*0.34).toFixed(2)+'px '+rgba(mix(C.i,C.o,.4),.75);
- if(style==='glass')return 'inset 0 1px 0 rgba(255,255,255,.42),inset 0 -.5px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.22)'+(fw>1?',0 0 0 '+fw.toFixed(2)+'px rgba(255,255,255,.16)':'');
+ if(style==='clear')return 'inset 0 0 0 .5px rgba(255,255,255,.07)';  if(style==='glass')return 'inset 0 1px 0 rgba(255,255,255,.42),inset 0 -.5px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.22)'+(fw>1?',0 0 0 '+fw.toFixed(2)+'px rgba(255,255,255,.16)':'');
  if(style==='glow')return '0 0 0 1px '+rgba(C.i,.75)+',0 0 '+(fw*3).toFixed(1)+'px '+(fw*.6).toFixed(1)+'px '+rgba(C.o,.5);
  var n=Math.max(2,Math.round(fw)), out=[];
  for(var i=1;i<=n;i++){ out.push('0 0 0 '+(fw*i/n).toFixed(2)+'px '+rgba(mix(C.i,C.o,Math.pow((i-1)/(n-1),.9)))); }
@@ -360,7 +360,7 @@ function apply(){ var p=P(), bp=$('#bp'); if(!bp)return; var s=bp.style;
  s.setProperty('--h',p.h+'px'); s.setProperty('--w',p.w+'px'); s.setProperty('--r',r.toFixed(1)+'px');
  $('#bpw').style.setProperty('--y',(99+NFH)+'px');
  s.setProperty('--bgc',rgba(B,a)); s.setProperty('--gl','0px'); s.setProperty('--sh',(p.sheen/100).toFixed(3));
- s.setProperty('--orb',p.orb+'px'); s.setProperty('--pw',p.pw+'px'); s.setProperty('--ph',p.ph+'px'); s.setProperty('--pr',(Math.min(p.pw,p.ph)/2*(p.psoft==null?100:p.psoft)/100).toFixed(1)+'px'); s.setProperty('--porb',p.porb+'px'); s.setProperty('--prim',rim(p.pframe,p.pfw,p.pfcol));
+ s.setProperty('--orb',p.orb+'px'); s.setProperty('--pw',p.pw+'px'); s.setProperty('--ph',p.ph+'px'); s.setProperty('--pr',(Math.min(p.pw,p.ph)/2*(p.psoft==null?100:p.psoft)/100).toFixed(1)+'px'); s.setProperty('--porb',p.porb+'px'); s.setProperty('--prim',rim(p.pframe,p.pfw,p.pfcol));  var ft=(p.ftint==null?5:p.ftint)/100, fe=(p.fedge==null?18:p.fedge)/100; s.setProperty('--cfw',(p.frame==='clear'?p.fw:0)+'px'); s.setProperty('--pcfw',(p.pframe==='clear'?p.pfw:0)+'px'); s.setProperty('--cba',ft.toFixed(3)); s.setProperty('--cha',fe.toFixed(3)); bp.classList.toggle('cl',p.frame==='clear'); bp.classList.toggle('pcl',p.pframe==='clear');
  var g=p.ogl/100, wb=p.orbc==='white'; s.setProperty('--of','brightness('+(1+p.obr/100*.8).toFixed(3)+') saturate('+(1+p.obr/100*.35).toFixed(3)+')'+(g>0?' drop-shadow(0 0 '+(1.5+g*2.5).toFixed(1)+'px '+(wb?'rgba(255,255,255,'+(.8*g).toFixed(3)+')':'rgba(150,200,255,'+(.85*g).toFixed(3)+')')+') drop-shadow(0 0 '+(3+g*11).toFixed(1)+'px '+(wb?'rgba(255,255,255,'+(.55*g).toFixed(3)+')':'rgba(60,140,255,'+(.9*g).toFixed(3)+')')+')':'')); s.setProperty('--txt',p.txt+'px'); s.setProperty('--ico',p.ico+'px'); s.setProperty('--gap',p.gap+'px');
  s.setProperty('--cc',cc); s.setProperty('--ct',ct); s.setProperty('--cs',cs); s.setProperty('--tc',light?'#1C1C1E':'#F3F1EB');
  var sd=p.shadow/100; s.setProperty('--drop',sd>0?('0 '+(p.h*.16).toFixed(1)+'px '+(p.h*.42).toFixed(1)+'px -'+(p.h*.12).toFixed(1)+'px rgba(0,0,0,'+(sd*.62).toFixed(3)+')'):'0 0 0 0 transparent');
@@ -444,7 +444,7 @@ function ctl(){ var k=PK, q=pr(k), p=P(), c=$('#ctl');
  if(q.t==='sw'){ var own=BGS.map(function(x){return x.toLowerCase();}).indexOf(p.bg.toLowerCase())<0; c.innerHTML='<div class="sws">'+BGS.map(function(h){ return '<button class="sw'+(h.toLowerCase()===p.bg.toLowerCase()?' on':'')+'" data-v="'+h+'" type="button" style="background:'+h+'"></button>'; }).join('')+'<label class="sw cu'+(own?' on':'')+'" style="background:'+(own?p.bg:'conic-gradient(#ff5e57,#ffd60a,#30d158,#64d2ff,#5e5ce6,#bf5af2,#ff5e57)')+'"><input type="color" id="cpk" value="'+p.bg+'"></label></div>';
   $('#cpk').addEventListener('input',function(e){ p.bg=e.target.value; changed(); var l=e.target.parentNode; l.style.background=p.bg; $$('.sw',c).forEach(function(x){ x.classList.toggle('on',x===l); }); }); }
  else if(q.t==='fc'){ c.innerHTML='<div class="sws">'+Object.keys(FC).map(function(f){ return '<button class="sw'+(f===p[k]?' on':'')+'" data-v="'+f+'" type="button" aria-label="'+FC[f].n+'" style="background:'+metal(f)+'"></button>'; }).join('')+'</div>'; }
- else if(q.t==='fr'){ c.innerHTML='<div class="tls">'+FRS.map(function(f){ return '<button class="tl'+(f[0]===p[k]?' on':'')+'" data-v="'+f[0]+'" type="button"><span class="pv"><span class="mini" style="box-shadow:'+rim(f[0],f[0]==='metal'?2.5:2,k==='pframe'?p.pfcol:p.fcol)+'"></span></span><span>'+f[1]+'</span></button>'; }).join('')+'</div>'; }
+ else if(q.t==='fr'){ c.innerHTML='<div class="tls">'+FRS.map(function(f){ return '<button class="tl'+(f[0]===p[k]?' on':'')+'" data-v="'+f[0]+'" type="button"><span class="pv"><span class="mini" style="box-shadow:'+(f[0]==='clear'?'0 0 0 2.5px rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.1)':rim(f[0],f[0]==='metal'?2.5:2,k==='pframe'?p.pfcol:p.fcol))+'"></span></span><span>'+f[1]+'</span></button>'; }).join('')+'</div>'; }
  else if(q.t==='pal'){ c.innerHTML='<div class="tls">'+Object.keys(PAL).map(function(f){ return '<button class="tl'+(f===p.pal?' on':'')+'" data-v="'+f+'" type="button"><span class="pv"><span class="dots">'+PAL[f].c.map(function(x){ return '<i style="background:'+x+'"></i>'; }).join('')+'</span></span><span>'+PAL[f].n+'</span></button>'; }).join('')+'</div>'; }
  else if(q.t==='oc'){ c.innerHTML='<div class="tls">'+[['blue','כחול'],['white','לבן']].map(function(f){ return '<button class="tl'+(f[0]===p.orbc?' on':'')+'" data-v="'+f[0]+'" type="button"><span class="pv" style="background:#1C1C1E"><i class="orb'+(f[0]==='white'?' w':'')+'" style="--orb:24px"></i></span><span>'+f[1]+'</span></button>'; }).join('')+'</div>'; }
  else if(q.t==='lang'){ c.innerHTML='<div class="tls">'+[['en','English'],['he','עברית']].map(function(f){ return '<button class="tl'+(f[0]===LANG?' on':'')+'" data-lg="'+f[0]+'" type="button"><span class="pv"><span class="aa" style="font-size:17px;font-weight:600">'+(f[0]==='he'?'עב':'EN')+'</span></span><span>'+f[1]+'</span></button>'; }).join('')+'</div>';
