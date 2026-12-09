@@ -79,7 +79,7 @@ ul.pts li:before{content:"";position:absolute;right:2px;top:15px;width:6px;heigh
 #toast.on{opacity:1;transform:translateX(-50%)}
 #again{position:absolute;left:50%;top:106px;transform:translateX(-50%);font-size:13px;color:#7C808A;opacity:0;transition:opacity .5s;background:none;border:0;padding:8px}
 #again.on{opacity:1}
-#tap{position:absolute;inset:0}
+#tap{position:absolute;inset:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -265,9 +265,21 @@ function pickVoice(){ try{ var v=speechSynthesis.getVoices().filter(function(x){
 if(window.speechSynthesis){ pickVoice(); try{ speechSynthesis.addEventListener('voiceschanged',pickVoice); }catch(e){} }
 function hush(){ try{ if(window.speechSynthesis)speechSynthesis.cancel(); }catch(e){} }
 /* a browser plays nothing before the first touch: that touch opens the sound and the voice, and lets them play with the ringer off */
-function unlock(){ if(AUD)return; AUD=true; try{ if(navigator.audioSession)navigator.audioSession.type='playback'; }catch(e){} ac(); try{ var b=AC.createBuffer(1,1,22050), s=AC.createBufferSource(); s.buffer=b; s.connect(AC.destination); s.start(0); }catch(e){} try{ var u=new SpeechSynthesisUtterance(' '); u.volume=0; u.lang='he-IL'; speechSynthesis.speak(u); }catch(e){} }
+var MUTE=null;
+function silentWav(){ var n=4000, b=new ArrayBuffer(44+n), v=new DataView(b), w=function(o,t){ for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i)); };
+ w(0,'RIFF'); v.setUint32(4,36+n,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40,n,true); for(var i=0;i<n;i++)v.setUint8(44+i,128);
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'})); }
+function unlock(){ if(AUD){ ac(); return; } AUD=true;
+ try{ if(navigator.audioSession)navigator.audioSession.type='playback'; }catch(e){}
+ /* a silent track that keeps playing tells the phone this page plays media: then sound is heard even with the ringer off */
+ try{ MUTE=new Audio(silentWav()); MUTE.loop=true; MUTE.setAttribute('playsinline',''); var p=MUTE.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){}
+ ac(); try{ var b=AC.createBuffer(1,1,22050), s=AC.createBufferSource(); s.buffer=b; s.connect(AC.destination); s.start(0); }catch(e){}
+ try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(' '); u.volume=0; u.lang='he-IL'; UT.push(u); speechSynthesis.speak(u); }catch(e){}
+ chime(); }
+/* a soft sound as the dot is born */
+function chime(){ var a=AC; if(!a)return; [[392,0],[587,.11]].forEach(function(n){ var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+n[1]; o.type='sine'; o.frequency.setValueAtTime(n[0],t); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.12,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.9); o.connect(g).connect(a.destination); o.start(t); o.stop(t+.95); }); }
 function voice(text,rate,pitch){ if(!AUD||!window.speechSynthesis)return Promise.resolve(); return new Promise(function(res){ var done=false, fin=function(){ if(!done){ done=true; res(); } };
- try{ var u=new SpeechSynthesisUtterance(text); u.lang='he-IL'; if(VOICE)u.voice=VOICE; u.rate=rate||1; u.pitch=pitch||1; u.onend=fin; u.onerror=fin; UT.push(u); if(UT.length>12)UT.shift(); speechSynthesis.speak(u); }catch(e){ fin(); }
+ try{ if(speechSynthesis.paused)speechSynthesis.resume(); var u=new SpeechSynthesisUtterance(text); u.lang='he-IL'; if(VOICE)u.voice=VOICE; u.rate=rate||1; u.pitch=pitch||1; u.onend=fin; u.onerror=fin; UT.push(u); if(UT.length>12)UT.shift(); speechSynthesis.speak(u); }catch(e){ fin(); }
  setTimeout(fin,1600+text.length*90/(rate||1)); }); }
 /* the beat you would feel in the hand: here it is a pulse of the object and a low sound */
 function beat(strong){ var w=$('heroWrap'); w.animate([{transform:'scale(1)'},{transform:'scale('+(strong?1.035:1.018)+')',offset:.18},{transform:'scale(1)'}],{duration:strong?260:420,easing:'ease-out'}); thump(strong?.55:.35); setTimeout(function(){thump(strong?.35:.22,54)},strong?120:190); }
@@ -389,8 +401,10 @@ $('chips').addEventListener('click',async function(e){ var p=e.target.closest('[
  await sleep(1600); if(my!==RUN)return; await clearSay(); await say('אעדכן אותך כשיש משהו.',{v:m?'אעדכן אוֹתְךָ כשיש משהו.':'אעדכן אוֹתָךְ כשיש משהו.'}); await sleep(2200); if(my!==RUN)return; $('again').classList.add('on'); });
 function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); setTimeout(function(){ e.classList.remove('on'); },2200); }
 /* touching the screen */
-$('tap').addEventListener('pointerdown',function(e){ if(phase==='gate'){ unlock(); phase=''; $('start').style.opacity=0; setTimeout(function(){ wander(); },700); return; }
- if(phase==='wander'){ held=true; settle(); return; } held=true; });
+function go(e){ if(phase!=='gate')return; if(e&&e.cancelable)e.preventDefault(); unlock(); phase=''; $('start').style.opacity=0; setTimeout(function(){ wander(); },700); }
+$('tap').addEventListener('touchend',go); $('tap').addEventListener('click',go);
+$('tap').addEventListener('pointerdown',function(e){ if(phase==='wander'){ held=true; settle(); return; } if(phase!=='gate')held=true; });
+document.addEventListener('click',function(){ if(AUD)ac(); },true);
 addEventListener('pointerup',function(){ held=false; }); addEventListener('pointercancel',function(){ held=false; });
 /* from the start */
 function reset(){ RUN++; phase=''; held=false; clearTimeout(hintT); ['say','chips'].forEach(function(i){ $(i).innerHTML=''; }); $('chips').classList.remove('on'); $('hint').style.transition=''; $('hint').style.opacity=0; $('bar').classList.remove('on'); $('isl').classList.remove('on'); $('again').classList.remove('on'); $('alert').classList.remove('on'); ['shIn','shPol'].forEach(closeSheet); $('heroWrap').innerHTML=''; $('heroWrap').style.opacity=0; $('orbRef').innerHTML=''; $('orbRef').style.opacity=0; hero=null; DOT.on=false; hush(); $('dot').getAnimations().forEach(function(a){a.cancel()}); $('dot').style.transition=''; $('dot').style.opacity=0; if(window.sigReset)sigReset(); path=''; if(AUD)wander(); else { phase='gate'; setTimeout(function(){ if(phase==='gate')$('start').style.opacity=1; },400); } }
