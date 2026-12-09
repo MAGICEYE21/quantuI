@@ -314,9 +314,7 @@ window.QORB_STOPS={deep:[[0,'rgb(27,130,226)'],[.5,'rgb(22,106,185)'],[1,'rgb(18
  /* the typing sign is Bond himself: his lines move faster while he writes, then the words come in */
  async function write(r,text,my){
   var bc=r.querySelector('.bc'); state(r,'speak');
-  var pen=el('<div class="pen" aria-hidden="true"><svg viewBox="0 0 50 16"><path pathLength="100" d="M2 10 C6 3 9 13 13 8 S20 3 24 9 S31 13 35 7 S42 2 45 8 L48 7"/></svg></div>'); bc.appendChild(pen); down();
-  await sleep(1500); if(my!==RUN)return;
-  pen.remove();
+  await sleep(1100); if(my!==RUN)return;
   var p=document.createElement('div'); p.className='bt'; bc.appendChild(p);
   var words=text.split(' '); p.innerHTML=words.map(function(w){return '<span class="w">'+w+'</span>'}).join(' '); down();
   var sp=p.querySelectorAll('.w');
