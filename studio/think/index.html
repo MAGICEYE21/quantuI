@@ -49,7 +49,7 @@ button{font:inherit;color:inherit}
 
 
 /* the line that shows what Bond is doing */
-.wk{overflow:hidden;transition:height .42s var(--ease),opacity .3s ease}
+.wk{overflow:hidden;margin:0 -30px;padding:0 30px;transition:height .42s var(--ease),opacity .3s ease}
 .wk.gone{opacity:0}
 .th{display:flex;align-items:center;gap:6px;width:100%;min-height:26px;margin:0;padding:0;border:0;background:none;cursor:pointer;text-align:right}
 .tw{position:relative;flex:1;height:22px;overflow:hidden}
@@ -63,7 +63,7 @@ button{font:inherit;color:inherit}
 /* the steps, when opened */
 .st{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease)}
 .st.open{grid-template-rows:1fr}
-.st>div{overflow:hidden}
+.st>div{overflow:hidden;margin:0 -30px;padding:0 30px}
 .st ol{list-style:none;margin:8px 0 0;padding:0 0 14px}
 .st li{display:flex;align-items:flex-start;gap:12px;padding:6px 0;font-size:14px;line-height:1.45;color:rgba(20,23,28,.6);animation:rise .3s var(--ease) both}
 .st li.now{color:#14171C;font-weight:500}
@@ -77,22 +77,24 @@ button{font:inherit;color:inherit}
 
 /* Bond's own browser, shown small inside the step */
 /* the browser tile: the same tile as the Voice screen, a whole browser window drawn at full size and set into the grey glass at its scale */
-.tile{position:relative;width:172px;height:172px;margin:12px 0 22px;border-radius:30px;background:linear-gradient(170deg,rgba(48,52,62,.62),rgba(28,32,40,.5));-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.24),inset 0 1px 0 rgba(255,255,255,.16),0 22px 44px -26px rgba(10,14,24,.6);transform-origin:50% 0;animation:tileIn .45s cubic-bezier(.3,.75,.2,1) both}
+.st li>div{flex:1;min-width:0}
+.tile{position:relative;width:100%;height:172px;margin:12px 0 22px;border-radius:30px;background:linear-gradient(170deg,rgba(48,52,62,.62),rgba(28,32,40,.5));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.24),inset 0 1px 0 rgba(255,255,255,.16),0 22px 44px -26px rgba(10,14,24,.6);transform-origin:50% 0;animation:tileIn .45s cubic-bezier(.3,.75,.2,1) both}
 @keyframes tileIn{from{opacity:0;transform:scale(.9)}}
-.bw{position:absolute;left:10px;top:10px;width:350px;height:350px;padding:5px 5px 0;border-radius:30px;display:flex;flex-direction:column;transform:scale(.4343);transform-origin:0 0;clip-path:inset(0 round 46px);background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.46));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),inset 0 1px 0 #fff}
+.bw{position:absolute;left:10px;top:10px;width:350px;height:350px;padding:5px 5px 0;border-radius:30px;display:flex;flex-direction:column;transform-origin:0 0;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.46));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),inset 0 1px 0 #fff}
 .bw-site{position:relative;flex:none;height:42px;padding-top:13px;display:flex;align-items:center;justify-content:center;gap:6px;direction:ltr;font:500 12.5px/1 -apple-system,"SF Pro Text",Arial,sans-serif;letter-spacing:.005em;color:rgba(24,21,15,.6)}
 .bw-site svg{width:10px;height:10px;opacity:.75}
 .bw-grab{position:absolute;left:50%;top:7px;width:38px;height:5px;margin-left:-19px;border-radius:99px;background:rgba(24,21,15,.24)}
 .bw-big{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.95),inset 0 1px 0 #fff,0 0 0 .5px rgba(24,21,15,.07),0 4px 10px -6px rgba(24,21,15,.3);color:rgba(24,21,15,.68)}
 .bw-big svg{width:13px;height:13px}
+.bw-scroll{transition:transform .9s cubic-bezier(.3,.7,.2,1)}
 .bw-page{position:relative;flex:1;border-radius:25px;background:#fff;overflow:hidden;box-shadow:0 0 0 .5px rgba(24,21,15,.10);font-family:-apple-system,"SF Pro Text",Arial,sans-serif;color:#10233F}
 /* the cinema's own page, in the same plain site language as the flights page in Voice */
 .cs-sum{display:flex;justify-content:space-between;align-items:baseline;padding:20px 18px 8px;font:600 15px/1 -apple-system,Arial,sans-serif}
 .cs-sum small{font:500 12px/1 -apple-system,Arial,sans-serif;color:#7C8797}
-.cs-scr{position:relative;height:30px;margin:4px 34px 0}
+.cs-scr{position:relative;height:30px;margin:4px auto 0;width:400px}
 .cs-scr svg{display:block;width:100%;height:14px}
 .cs-scr small{display:block;text-align:center;margin-top:1px;font:500 11px/1 -apple-system,Arial,sans-serif;color:#7C8797}
-.cs-grid{display:grid;grid-template-columns:repeat(5,24px) 6px repeat(5,24px);column-gap:6px;row-gap:6px;justify-content:center;padding:6px 14px 0;direction:ltr}
+.cs-grid{display:grid;grid-template-columns:repeat(7,24px) 6px repeat(7,24px);column-gap:6px;row-gap:6px;justify-content:center;padding:6px 14px 0;direction:ltr}
 .cs-grid i{height:19px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(16,35,63,.14);transition:background .45s ease,box-shadow .45s ease}
 .cs-grid i.t{background:#E4E8EE;box-shadow:none}
 .cs-grid i.p{background:#2A7BE4;box-shadow:0 0 0 1px #2A7BE4}
@@ -117,7 +119,7 @@ button{font:inherit;color:inherit}
 
 @media (prefers-reduced-motion:reduce){
  .me,.bd,.st li,.tile{animation:none}
- .tw span,.st,.chev,.av,.bt .w,.cs-grid i,.wk{transition:none}
+ .tw span,.st,.chev,.av,.bt .w,.cs-grid i,.wk,.bw-scroll{transition:none}
  .dot{animation:none}
  .log{scroll-behavior:auto}
 }
@@ -296,14 +298,18 @@ window.QORB_STOPS={deep:[[0,'rgb(27,130,226)'],[.5,'rgb(22,106,185)'],[1,'rgb(18
 
  /* the cinema's seat page, drawn at the size of a real phone page and shown inside the tile at the tile's scale; two seats in the middle of row eight turn blue */
  function seatMap(){
-  var taken={'0-3':1,'0-4':1,'1-6':1,'2-3':1,'2-4':1,'3-8':1,'4-1':1,'5-5':1,'5-6':1,'6-2':1,'6-7':1,'8-9':1,'8-0':1};
+  var taken={'0-4':1,'0-5':1,'0-11':1,'1-8':1,'2-2':1,'2-3':1,'2-10':1,'3-11':1,'4-1':1,'4-12':1,'5-7':1,'5-8':1,'6-3':1,'6-10':1,'7-1':1,'8-0':1,'8-13':1,'8-6':1};
   var h='<div class="cs-sum"><span>בחירת מקומות</span><small>חמישי 21:15, אולם 4</small></div>'
    +'<div class="cs-scr"><svg viewBox="0 0 260 14" preserveAspectRatio="none"><path d="M4 11 Q130 -3 256 11" fill="none" stroke="#C3CBD6" stroke-width="2" stroke-linecap="round"/></svg><small>מסך</small></div><div class="cs-grid" aria-hidden="true">';
-  for(var r=0;r<9;r++)for(var c=0;c<10;c++){ if(c===5)h+='<b></b>'; var k=r+'-'+c, cl=taken[k]?' class="t"':''; if(r===7&&(c===4||c===5))cl=' data-p="1"'; h+='<i'+cl+'></i>'; }
+  for(var r=0;r<9;r++)for(var c=0;c<14;c++){ if(c===7)h+='<b></b>'; var k=r+'-'+c, cl=taken[k]?' class="t"':''; if(r===7&&(c===6||c===7))cl=' data-p="1"'; h+='<i'+cl+'></i>'; }
   return h+'</div>'; }
  var LOCK='<svg viewBox="0 0 10 10" fill="currentColor"><path d="M2.6 4.2V3.1a2.4 2.4 0 0 1 4.8 0v1.1h.4c.4 0 .7.3.7.7v3.4c0 .4-.3.7-.7.7H2.2a.7.7 0 0 1-.7-.7V4.9c0-.4.3-.7.7-.7zm1 0h2.8V3.1a1.4 1.4 0 0 0-2.8 0z"/></svg>';
  var BIG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
- function tile(){ return '<div class="tile" role="img" aria-label="בונד בוחר מקומות באתר של סינמה סיטי"><div class="bw"><div class="bw-site"><i class="bw-grab"></i>'+LOCK+'<span>cinemacity.example</span><i class="bw-big">'+BIG+'</i></div><div class="bw-page">'+seatMap()+'</div></div></div>'; }
+ /* the same window at the same scale as the tile in Voice, only wider, as the Messages column allows */
+ function fitTile(t){ var w=t.querySelector('.bw'), k=.4343; w.style.transform='scale('+k+')'; w.style.width=((t.offsetWidth-20)/k).toFixed(1)+'px'; w.style.height=((t.offsetHeight-20)/k).toFixed(1)+'px'; w.style.clipPath='inset(0 round 46px)'; }
+ /* like the page in Voice, it scrolls to where Bond is working: the row with the two seats */
+ function toSeats(t){ var pg=t.querySelector('.bw-page'), sc=t.querySelector('.bw-scroll'), d=sc.scrollHeight+14-pg.clientHeight; if(d>0)sc.style.transform='translateY(-'+d+'px)'; }
+ function tile(){ return '<div class="tile" role="img" aria-label="בונד בוחר מקומות באתר של סינמה סיטי"><div class="bw"><div class="bw-site"><i class="bw-grab"></i>'+LOCK+'<span>cinemacity.example</span><i class="bw-big">'+BIG+'</i></div><div class="bw-page"><div class="bw-scroll">'+seatMap()+'</div></div></div></div>'; }
 
  async function think(my){
   var r=bondRow(); var bc=r.querySelector('.bc');
@@ -315,7 +321,7 @@ window.QORB_STOPS={deep:[[0,'rgb(27,130,226)'],[.5,'rgb(22,106,185)'],[1,'rgb(18
   for(var i=0;i<STEPS.length;i++){ if(my!==RUN)return; var S=STEPS[i];
    line(S.now);
    var li=el('<li class="now"><span class="ic"><span class="dot"></span></span><div><div class="lt">'+S.now+'</div></div></li>'); ol.appendChild(li);
-   if(S.seats){ li.querySelector('div').insertAdjacentHTML('beforeend',tile()); }
+   if(S.seats){ li.querySelector('div').insertAdjacentHTML('beforeend',tile()); var TL=li.querySelector('.tile'); fitTile(TL); setTimeout(function(){ toSeats(TL); },900); }
    down();
    await sleep(S.t||1500); if(my!==RUN)return;
    if(S.seats){ [].forEach.call(ol.querySelectorAll('.cs-grid i[data-p]'),function(x,j){ setTimeout(function(){ x.classList.add('p'); },j*260); }); await sleep(700); if(my!==RUN)return; }
