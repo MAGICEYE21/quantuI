@@ -38,10 +38,10 @@ button{font:inherit;color:inherit}
  animation:rise .34s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .bd{display:flex;align-items:flex-start;gap:10px;animation:rise .34s var(--ease) both}
-.av{flex:none;width:30px;height:30px;margin-top:-1px;transition:transform .5s var(--ease)}
+.av{flex:none;width:34px;height:34px;margin-top:-4px;transition:transform .5s var(--ease)}
 .av .fq{transform:scale(.5);transform-origin:100% 0}
 .who .av{width:24px;height:24px}
-.av.wr{transform:scale(1.1)}
+
 .bc{flex:1;min-width:0;padding-top:2px}
 .bt{font-size:15.5px;line-height:1.52;font-weight:500;color:var(--ink);text-wrap:pretty}
 .bt .w{opacity:0;transition:opacity .38s ease}
@@ -49,6 +49,8 @@ button{font:inherit;color:inherit}
 
 
 /* the line that shows what Bond is doing */
+.wk{overflow:hidden;transition:height .42s var(--ease),opacity .3s ease}
+.wk.gone{opacity:0}
 .th{display:flex;align-items:center;gap:6px;width:100%;min-height:26px;margin:0;padding:0;border:0;background:none;cursor:pointer;text-align:right}
 .tw{position:relative;flex:1;height:22px;overflow:hidden}
 .tw span{position:absolute;inset:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px;line-height:22px;font-weight:500;color:var(--mut);transition:transform .42s var(--ease),opacity .42s var(--ease)}
@@ -62,7 +64,7 @@ button{font:inherit;color:inherit}
 .st{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease)}
 .st.open{grid-template-rows:1fr}
 .st>div{overflow:hidden}
-.st ol{list-style:none;margin:8px 0 4px;padding:0}
+.st ol{list-style:none;margin:8px 0 0;padding:0 0 14px}
 .st li{display:flex;align-items:flex-start;gap:12px;padding:6px 0;font-size:14px;line-height:1.45;color:rgba(20,23,28,.6);animation:rise .3s var(--ease) both}
 .st li.now{color:#14171C;font-weight:500}
 .ic{flex:none;width:16px;height:16px;margin-top:2px;display:flex;align-items:center;justify-content:center}
@@ -74,8 +76,9 @@ button{font:inherit;color:inherit}
 .tm svg{width:14px;height:14px}
 
 /* Bond's own browser, shown small inside the step */
-.win{margin:8px 0 2px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),0 0 0 .5px rgba(24,21,15,.08),0 8px 20px -12px rgba(24,21,15,.25);animation:rise .4s var(--ease) both}
-.wbar{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;font-size:12px;font-weight:500;color:var(--mut);border-bottom:.5px solid rgba(24,21,15,.08)}
+.win{margin:10px 0 2px;padding:5px;border-radius:24px;background:linear-gradient(170deg,rgba(48,52,62,.62),rgba(28,32,40,.5));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.24),inset 0 1px 0 rgba(255,255,255,.16),0 12px 22px -16px rgba(10,14,24,.5);animation:rise .4s var(--ease) both}
+.wpg{border-radius:19px;background:#fff;overflow:hidden;box-shadow:0 0 0 .5px rgba(24,21,15,.10)}
+.wbar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;font-size:12px;font-weight:500;color:var(--mut);border-bottom:.5px solid rgba(24,21,15,.08)}
 .wbar svg{width:11px;height:11px;fill:none;stroke:rgba(24,21,15,.45);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .seats{display:block;width:100%;height:auto;padding:8px 14px 10px}
 .seats rect{fill:rgba(24,21,15,.11);transition:fill .5s ease}
@@ -101,7 +104,7 @@ button{font:inherit;color:inherit}
 
 @media (prefers-reduced-motion:reduce){
  .me,.bd,.st li,.win{animation:none}
- .tw span,.st,.chev,.av,.bt .w,.seats rect{transition:none}
+ .tw span,.st,.chev,.av,.bt .w,.seats rect,.wk{transition:none}
  .dot{animation:none}
  .log{scroll-behavior:auto}
 }
@@ -276,8 +279,8 @@ window.QORB_STOPS={deep:[[0,'rgb(27,130,226)'],[.5,'rgb(22,106,185)'],[1,'rgb(18
  ];
 
  function userSays(t){ LOG.appendChild(el('<div class="me">'+t+'</div>')); down(); }
- function bondRow(){ var r=el('<div class="bd"><span class="av" aria-hidden="true"></span><div class="bc"></div></div>'); r.querySelector('.av').innerHTML=QB.orb(60,''); LOG.appendChild(r); down(); return r; }
- function state(r,s,amp){ var f=r.querySelector('.fq'); f.classList.remove('think','speak'); if(s)f.classList.add(s); f.style.setProperty('--amp',amp||0); r.querySelector('.av').classList.toggle('wr',s==='speak'); }
+ function bondRow(){ var r=el('<div class="bd"><span class="av" aria-hidden="true"></span><div class="bc"></div></div>'); r.querySelector('.av').innerHTML=QB.orb(68,''); LOG.appendChild(r); down(); return r; }
+ function state(r,s,amp){ var f=r.querySelector('.fq'); f.classList.remove('think','speak'); if(s)f.classList.add(s); f.style.setProperty('--amp',amp||0); }
 
  /* the seat map of the cinema, drawn small: nine rows, an aisle in the middle, two seats turn blue */
  function seatMap(){ var h='<svg class="seats" viewBox="0 0 220 136" aria-label="מפת המקומות באולם"><path d="M38 12 Q110 2 182 12" fill="none" stroke="rgba(24,21,15,.28)" stroke-width="2" stroke-linecap="round"/>';
@@ -287,28 +290,29 @@ window.QORB_STOPS={deep:[[0,'rgb(27,130,226)'],[.5,'rgb(22,106,185)'],[1,'rgb(18
 
  async function think(my){
   var r=bondRow(); var bc=r.querySelector('.bc');
-  bc.innerHTML='<button class="th" aria-expanded="false" aria-controls="steps"><span class="tm"><span class="dot"></span></span><span class="tw"></span><svg class="chev" viewBox="0 0 14 14"><path d="M9 3L5 7l4 4"/></svg></button><div class="st" id="steps"><div><ol></ol></div></div>';
+  bc.innerHTML='<div class="wk"><button class="th" aria-expanded="false" aria-controls="steps"><span class="tm"><span class="dot"></span></span><span class="tw"></span><svg class="chev" viewBox="0 0 14 14"><path d="M9 3L5 7l4 4"/></svg></button><div class="st" id="steps"><div><ol></ol></div></div></div>';
   var btn=bc.querySelector('.th'), tw=bc.querySelector('.tw'), st=bc.querySelector('.st'), ol=bc.querySelector('ol');
   btn.onclick=function(){ var o=btn.getAttribute('aria-expanded')!=='true'; btn.setAttribute('aria-expanded',o); st.classList.toggle('open',o); setTimeout(down,60); };
   function line(t){ var old=tw.querySelector('span:not(.out)'); var s=document.createElement('span'); s.className='in'; s.textContent=t; tw.appendChild(s); s.offsetWidth; s.classList.remove('in'); if(old){ old.classList.add('out'); setTimeout(function(){ old.remove(); },460); } btn.setAttribute('aria-label',t+'. לראות את כל הצעדים'); }
-  state(r,'think',.22); say('בונד עובד על זה');
+  state(r,'speak'); say('בונד עובד על זה');
   for(var i=0;i<STEPS.length;i++){ if(my!==RUN)return; var S=STEPS[i];
    line(S.now);
    var li=el('<li class="now"><span class="ic"><span class="dot"></span></span><div><div class="lt">'+S.now+'</div></div></li>'); ol.appendChild(li);
-   if(S.seats){ li.querySelector('div').insertAdjacentHTML('beforeend','<div class="win"><div class="wbar"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>סינמה סיטי, גלילות</div>'+seatMap()+'</div>'); }
+   if(S.seats){ li.querySelector('div').insertAdjacentHTML('beforeend','<div class="win"><div class="wpg"><div class="wbar"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>סינמה סיטי, גלילות</div>'+seatMap()+'</div></div>'); }
    down();
    await sleep(S.t||1500); if(my!==RUN)return;
    if(S.seats){ [].forEach.call(ol.querySelectorAll('rect[data-p]'),function(x,j){ setTimeout(function(){ x.classList.add('p'); },j*260); }); await sleep(700); if(my!==RUN)return; }
    li.classList.remove('now'); li.querySelector('.ic').innerHTML=CHECK; li.querySelector('.lt').textContent=S.done;
   }
-  line('עשיתי את זה בשש פעולות'); btn.querySelector('.tm').innerHTML=CHECK; btn.classList.add('done'); btn.setAttribute('aria-label','עשיתי את זה בשש פעולות. לראות את הצעדים');
+  var wk=bc.querySelector('.wk'); wk.style.height=wk.offsetHeight+'px'; wk.offsetWidth; wk.classList.add('gone'); wk.style.height='0px';
+  await sleep(420); wk.remove();
   return r;
  }
 
  /* the typing sign is Bond himself: his lines move faster while he writes, then the words come in */
  async function write(r,text,my){
   var bc=r.querySelector('.bc'); state(r,'speak');
-  await sleep(1100); if(my!==RUN)return;
+  await sleep(900); if(my!==RUN)return;
   var p=document.createElement('div'); p.className='bt'; bc.appendChild(p);
   var words=text.split(' '); p.innerHTML=words.map(function(w){return '<span class="w">'+w+'</span>'}).join(' '); down();
   var sp=p.querySelectorAll('.w');
