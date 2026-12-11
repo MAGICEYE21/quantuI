@@ -218,7 +218,7 @@ function layout(){
  DOC.style.setProperty('--is',(1/L.s).toFixed(4));
  app.style.height=L.H+'px';
  L.dpr=Math.min(3,window.devicePixelRatio||1);
- L.hy=L.H*.4618; L.pl=L.H*.5656; L.my=2*L.pl-L.hy; L.cy=L.H*.665; L.ty=L.H*.672;
+ const band=L.H*.58; L.pl=band-13.75; L.hy=L.pl-99.25; L.my=L.pl+99.25; L.cy=L.hy+194.2; L.ty=Math.min(L.hy+200.5,L.H-252);
  $('hero').style.top=(L.hy-HS/2)+'px'; $('mir').style.top=(L.my-HS/2)+'px'; $('mir2').style.top=(L.my-HS/2)+'px';
  cap.style.top=L.cy+'px'; hint.style.top=L.cy+'px'; utx.style.top=(L.cy-16)+'px'; choice.style.top=(L.cy+12)+'px'; pickEl.style.top=(L.cy+52)+'px';
  veil.style.paddingTop=(L.H*.247)+'px';
