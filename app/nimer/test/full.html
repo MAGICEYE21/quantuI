@@ -959,7 +959,7 @@ var OT={};
  own('wv').url='open-meteo.com';
  own('wv').go='https://nazarewaves.com/en/webcams';
  OWN.push({k:'pulse-sun',say:'Daylight in Tel Aviv',title:'Daylight in Tel Aviv',tpl:'pulse',st:[{}]},
-          {k:'pulse-call',say:'When can we call New York?',title:'When can we call New York?',tpl:'pulse',st:[{}]}); OWN.unshift({k:'iss',say:'Show me Earth from the space station, live',title:'Earth, live',ic:'web',tpl:'live',url:'nasa.gov',go:'https://eol.jsc.nasa.gov/ESRS/HDEV/',yt:'ROboUHfPUrU',st:[{}]}); OWN.sort(function(a,b){var o={iss:0,sky:1,wv:2,nw:3};return (o[a.k]==null?9:o[a.k])-(o[b.k]==null?9:o[b.k])}); EX=[own('iss').say,own('sky').say,own('wv').say];
+          {k:'pulse-call',say:'When can we call New York?',title:'When can we call New York?',tpl:'pulse',st:[{}]}); OWN.unshift({k:'iss',say:'Show me Earth from the space station, live',title:'Earth, live',ic:'web',tpl:'live',url:'nasa.gov',go:'https://eol.jsc.nasa.gov/ESRS/HDEV/',yt:'ROboUHfPUrU',src:'https://www.youtube.com/embed/live_stream?channel=UCLA_DiR1FfKNvjuUpBHmylQ&autoplay=1&mute=1&playsinline=1&controls=0&rel=0',st:[{}]}); OWN.sort(function(a,b){var o={iss:0,sky:1,wv:2,nw:3};return (o[a.k]==null?9:o[a.k])-(o[b.k]==null?9:o[b.k])}); EX=[own('iss').say,own('sky').say,own('wv').say];
 
 /* Roi, Dec 8, 04:01: what a card shows online opens in the app's own browser. On the phone, a page opened from the app on the home screen comes up in the browser inside the app */
 function goWeb(u){ if(!/^https?:\/\//.test(u))return; try{ var w=window.open(u,'_blank','noopener'); if(w)w.opener=null; }catch(e){} }
@@ -1044,7 +1044,7 @@ function wxGo(o,got,fail){ var he=/[֐-׿]/.test(o.place||o.say||'');
       got({st:'ok',wx:{c:p.name,t:Math.round(f.current.temperature_2m),w:WXC[f.current.weather_code]||'',hi:Math.round(f.daily.temperature_2m_max[0]),lo:Math.round(f.daily.temperature_2m_min[0]),hr:hr}}); }); }).catch(fail); }
 function pageH(r){ var P=r.pg||{}, h='<p class="bt">'+esc(P.t)+'</p><div class="bp"><i>'+esc(tr(P.lol))+'</i><b>'+esc(P.lo)+'</b></div><ul class="bs2">'; P.rows.forEach(function(x){ h+='<li><span>'+esc(tr(x[0]))+'</span><b>'+esc(x[1])+'</b></li>'; }); return h+'</ul>'; }
 /* the page itself, inside the window: only what was asked for */
-function live9(o){ return '<div class="lv9" data-lv9="'+o.yt+'"><iframe src="https://www.youtube.com/embed/'+o.yt+'?autoplay=1&mute=1&playsinline=1&controls=0&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="eager" title=""></iframe><i class="lv9b">'+(LANG==='he'?'חי':'Live')+'</i></div>'; }
+function live9(o){ return '<div class="lv9" data-lv9="'+o.yt+'"><iframe src="'+(o.src||('https://www.youtube.com/embed/'+o.yt+'?autoplay=1&mute=1&playsinline=1&controls=0&rel=0'))+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="eager" title=""></iframe><i class="lv9b">'+(LANG==='he'?'חי':'Live')+'</i></div>'; }
 (function(){ var z=document.createElement('style'); z.textContent='.lv9{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 90% at 50% 100%,#0b2a52,#04070f 70%);border-radius:14px;overflow:hidden}.lv9 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.lv9b{position:absolute;z-index:2;top:10px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:10px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:500;line-height:1;font-style:normal;pointer-events:none}.lv9b::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff4d4d}'; document.head.appendChild(z); })();
 function winIn(o,r){ if(o.tpl==='live')return live9(o); if(o.tpl==='wv'&&OCW)r=OCW;
   if(o.k==='nw')return news8(o);
@@ -2209,7 +2209,7 @@ async function marineRead(){
  if(fetching||Date.now()<nextMarine||!navigator.onLine)return;
  fetching=true;const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),8500);
  try{
-  const res=await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=39.61&longitude=-9.09&current=wave_height,swell_wave_height,swell_wave_period&hourly=wave_height&timezone=auto&forecast_days=3',{signal:ac.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  const res=await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=39.61&longitude=-9.09&current=wave_height,swell_wave_height,swell_wave_period&hourly=wave_height&timezone=Asia%2FJerusalem&forecast_days=3',{signal:ac.signal,credentials:'omit',referrerPolicy:'no-referrer'});
   if(!res.ok)throw Error();
   const {current,hourly}=await res.json(),now=Date.now();
   const local=dateIsrael.format(now)+'T'+tlvClock.format(now);
@@ -17556,6 +17556,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* day, until the night is designed */
   var day=function(){ try{ if(window.parent&&window.parent.bondTheme)window.parent.bondTheme('day'); }catch(e){} }; day(); setTimeout(day,1200); setTimeout(day,3000);
   tasksBtn(); setInterval(tasksBtn,1500);
+  /* a way to open the add-cards page by address, for checking the live examples from a real web address */
+  try{ if(/[?&]diag=add/.test(String(window.parent.location.search||''))){ setTimeout(function(){ var t=$('.cnav .qseg.cpro-b')||D.querySelectorAll('.cnav .qseg')[2]; if(t)t.click(); setTimeout(function(){ try{ var f=$('#b2').shadowRoot.querySelector('iframe'); var b=f&&f.contentDocument.querySelector('button.addbtn'); if(b)b.click(); }catch(e){} },2600); },1500); } }catch(e){}
  }
 
  function voiceTab(){ var b=$('.cnav .qseg[data-m="voice"]'); if(b&&!b.classList.contains('on'))b.click(); }
