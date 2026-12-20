@@ -73,15 +73,8 @@ sub(r'(tell you right after\. Payments too, up to the limit you set\.": ")[^"]*"
 # ---- the own-build card's examples (Roi, 20 Dec): a live source from the internet comes before anything drawn by us.
 #      Earth live from the space station (NASA's own player, as NASA embeds it on its HDEV page), the Alaska sky camera, the waves at Nazaré.
 #      The New York clock and the daylight card leave.
-rep("latitude=32.09&longitude=34.76","latitude=39.61&longitude=-9.09",1)
 # the app checks the reading against the clock in Israel, so the reading is asked for in that clock
-rep("&hourly=wave_height&timezone=auto&forecast_days=3","&hourly=wave_height&timezone=Asia%2FJerusalem&forecast_days=3",1)
-rep("own('wv').say='Show me the wave forecast in Tel Aviv';","own('wv').say='Show me the waves at Nazaré'; own('wv').title='Waves, Nazaré';",1)
-rep("own('wv').go='https://open-meteo.com/en/docs/marine-weather-api';","own('wv').go='https://nazarewaves.com/en/webcams';",1)
-rep("EX=[own('sky').say,own('wv').say,own('nw').say];","",1)
-sub(r"(?s)OWN\.push\(\s*\{\s*k:'pulse-sun'.*?\}\s*\)\s*;", "\\g<0> OWN.unshift({k:'iss',say:'Show me Earth from the space station, live',title:'Earth, live',ic:'web',tpl:'live',url:'nasa.gov',go:'https://eol.jsc.nasa.gov/ESRS/HDEV/',yt:'ROboUHfPUrU',src:'https://www.youtube.com/embed/live_stream?channel=UCLA_DiR1FfKNvjuUpBHmylQ&autoplay=1&mute=1&playsinline=1&controls=0&rel=0',st:[{}]}); OWN.sort(function(a,b){var o={iss:0,sky:1,wv:2,nw:3};return (o[a.k]==null?9:o[a.k])-(o[b.k]==null?9:o[b.k])}); EX=[own('iss').say,own('sky').say,own('wv').say];",1)
-rep('"Waves, Tel Aviv": "גלים, תל אביב"','"Waves, Tel Aviv": "גלים, תל אביב", "Show me the waves at Nazaré": "תראה לי את הגלים בנזרה", "Waves, Nazaré": "גלים, נזרה", "Show me Earth from the space station, live": "תראה לי את כדור הארץ מתחנת החלל, בשידור חי", "Earth, live": "כדור הארץ, חי"',1)
-rep("var OC=['sky','wv','nw','pulse-sun','pulse-call']","var OC=['iss','sky','wv']",1)
+rep("var OC=['sky','wv','nw','pulse-sun','pulse-call']","var OC=['nw','wv']",1)
 rep("function winIn(o,r){","""function live9(o){ return '<div class="lv9" data-lv9="'+o.yt+'"><iframe src="'+(o.src||('https://www.youtube.com/embed/'+o.yt+'?autoplay=1&mute=1&playsinline=1&controls=0&rel=0'))+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="eager" title=""></iframe><i class="lv9b">'+(LANG==='he'?'חי':'Live')+'</i></div>'; }
 (function(){ var z=document.createElement('style'); z.textContent='.lv9{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 90% at 50% 100%,#0b2a52,#04070f 70%);border-radius:14px;overflow:hidden}.lv9 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.lv9b{position:absolute;z-index:2;top:10px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:10px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:500;line-height:1;font-style:normal;pointer-events:none}.lv9b::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff4d4d}'; document.head.appendChild(z); })();
 function winIn(o,r){ if(o.tpl==='live')return live9(o);""",1)
@@ -98,6 +91,24 @@ sub(r"function ask\(opts\)\{\s*if\(blocked\(\)\|\|document\.hidden\)return false
     if(opts.kind==='vault'){ setTimeout(()=>{ let t=null; try{ t=document.querySelector('#b2').shadowRoot.querySelector('#w > .L.on .pb'); }catch(e9){} run9(t); },380); }
     else { let t=document.activeElement; while(t&&t.shadowRoot&&t.shadowRoot.activeElement)t=t.shadowRoot.activeElement; run9(t&&t!==document.body&&t.getBoundingClientRect().width>60?t:null); }
     return true; }""",1)
+
+
+# ---- third example: today's real front page, shown only after its picture has loaded (Roi, 20 Dec: a real working source that shows the news as a newspaper)
+rep('"Sport news on Ynet": "חדשות הספורט בוויינט"','"Sport news on Ynet": "חדשות הספורט בוויינט", "The New York Times front page, every morning": "העמוד הראשון של הניו יורק טיימס, כל בוקר", "The New York Times, front page": "הניו יורק טיימס, העמוד הראשון"',1)
+rep("function winIn(o,r){ if(o.tpl==='live')return live9(o);","""function paper9(o){ return o.img?'<div class="pp9"><img alt="" referrerpolicy="no-referrer" src="'+o.img+'"></div>':''; }
+(function(){ var z=document.createElement('style'); z.textContent='.pp9{border-radius:10px;overflow:hidden;background:#f3f0e8;box-shadow:0 0 0 1px rgba(20,30,50,.10),0 6px 18px rgba(20,30,50,.10)}.pp9 img{display:block;width:100%;height:auto}'; document.head.appendChild(z); })();
+OWN.push({k:'np',say:'The New York Times front page, every morning',title:'The New York Times, front page',ic:'news',tpl:'paper',url:'freedomforum.org',pid:'NY_NYT',go:'https://frontpages.freedomforum.org/',st:[{}]});
+(function(){ try{ var o=own('np'), day=function(ms){ return +new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',day:'numeric'}).format(new Date(Date.now()-ms)); }, list=[day(7*36e5),day(31*36e5)];
+  var at=function(i){ if(i>=list.length)return; var im=new Image(); im.referrerPolicy='no-referrer';
+    im.onload=function(){ if(im.naturalWidth<300)return at(i+1); o.img=im.src; if(OC.indexOf('np')<0){ OC.push('np'); try{ if(S.scr==='add'&&!S.cmp&&!S.say)render(true); }catch(e){} } };
+    im.onerror=function(){ at(i+1); }; im.src='https://cdn.freedomforum.org/dfp/jpg'+list[i]+'/lg/'+o.pid+'.jpg'; };
+  setTimeout(function(){ at(0); },600); }catch(e){} })();
+function winIn(o,r){ if(o.tpl==='live')return live9(o); if(o.tpl==='paper')return paper9(o);""",1)
+
+# ---- headlines never show an error: the last good ones stay, with their time; a first load that fails keeps trying quietly
+rep("v.at=Date.now()}LIVE[o.k]=v;if(o.k==='nw')renderNews5(); };","v.at=Date.now();try{localStorage.setItem('qx_nw',JSON.stringify({items:v.items,at:v.at}))}catch(e9){}}LIVE[o.k]=v;if(o.k==='nw')renderNews5(); };",1)
+rep("function liveGo(o){ if(!o||!o.feed||","try{ var z9=JSON.parse(localStorage.getItem('qx_nw')||'null'); if(z9&&z9.items&&z9.items.length&&!LIVE.nw)LIVE.nw={st:'ok',items:z9.items,at:z9.at,stale:true}; }catch(e9){}\nfunction liveGo(o){ if(!o||!o.feed||",1)
+rep("tr((!error||progress)?'Getting headlines…':'Headlines unavailable')+(error&&!progress?retry:'')","tr('Getting headlines…')",1)
 # ---- first layer of copy (Hebrew and English)
 LINES=[("Your week in Bond’s calendar.","השבוע שלך ביומן של בונד.","Holds your week. Books, moves, and keeps time free.","מחזיק לך את השבוע. קובע, מזיז ושומר לך זמן פנוי."),
  ("Syncs your watch. Plans your week.","מתחבר לשעון שלך. מתכנן לך את השבוע.","Reads your body from your watch. Builds the week around it.","קורא את הגוף שלך מהשעון. בונה את השבוע סביבו."),
