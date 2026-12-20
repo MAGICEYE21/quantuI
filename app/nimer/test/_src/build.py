@@ -279,6 +279,11 @@ if MODE=='empty':
     rep("function render(keep){ var y=window.scrollY, h='';", e9+"\nfunction render(keep){ var y=window.scrollY, h='';",1)
     rep("""h+='<div class="fr card" data-card="'+k+'" tabindex="0" role="button" aria-label="'+esc(d.n)+'">'+cardH(d)+'</div>'; });""",
         """var e9=window.QE9&&QE9.off(k); h+='<div class="fr card'+(e9?' e9':'')+'" data-card="'+k+'" tabindex="0" role="button" aria-label="'+esc(d.n)+'">'+(e9?QE9.card(d):cardH(d))+'</div>'; });""",1)
+    # an empty account, inside a card: the same card as on the page, no sample brief, an empty calendar, and a source offered only where it is the card's own
+    rep("""'<div class="fr">'+bar(d)+monthH()+timeSaved4()+briefH(d)+'</div><div class="fr"><div class="plate dy" id="dy">'+dayH()+'</div></div>':'<div class="fr">'+card(d,true)+briefH(d)+'</div>';""",
+        """'<div class="fr">'+(window.QE9&&QE9.off('cal')?QE9.bar(d):bar(d))+monthH()+timeSaved4()+'</div><div class="fr"><div class="plate dy" id="dy">'+dayH()+'</div></div>':'<div class="fr'+(window.QE9&&QE9.off(d.k)?' card e9in':'')+'">'+(window.QE9&&QE9.off(d.k)?QE9.card(d,1):card(d,true)+briefH(d))+'</div>';""",1)
+    rep("const calendarTemplate=Object.fromEntries(","Object.keys(CAL).forEach(function(k){ delete CAL[k]; });\nconst calendarTemplate=Object.fromEntries(",1)
+    rep("function sourceLink(k){\n const label=","function sourceLink(k){\n if(k==='wal'||k==='trv'||k==='hom')return '';\n const label=",1)
     rep("const goals=[","const goals=window.QE9G=[",1)
     sub(r"window\.render=function\(keep\)\{\s*if\(S\.scr==='lens'\)return;","window.render=function(keep){ if(window.QE9G&&!window.QE9Gd){window.QE9Gd=1;window.QE9G.length=0} if(S.scr==='lens')return;",1)
 # ---- Roi, 20 Dec 23:26: a number where everything is connected; the ceiling line without commas and a full stop; one silver button inside the cards too
