@@ -281,6 +281,14 @@ if MODE=='empty':
         """var e9=window.QE9&&QE9.off(k); h+='<div class="fr card'+(e9?' e9':'')+'" data-card="'+k+'" tabindex="0" role="button" aria-label="'+esc(d.n)+'">'+(e9?QE9.card(d):cardH(d))+'</div>'; });""",1)
     rep("const goals=[","const goals=window.QE9G=[",1)
     sub(r"window\.render=function\(keep\)\{\s*if\(S\.scr==='lens'\)return;","window.render=function(keep){ if(window.QE9G&&!window.QE9Gd){window.QE9Gd=1;window.QE9G.length=0} if(S.scr==='lens')return;",1)
+# ---- Roi, 20 Dec 23:26: a number where everything is connected; the ceiling line without commas and a full stop; one silver button inside the cards too
+if MODE!='empty':
+    rep("const duration=LANG==='he'?'טרם נמדד':'Not measured yet';","const duration=LANG==='he'?'3 שעות ו־40 דקות':'3 h 40 min';",1)
+rep("T('Up to these limits, at “Act alone”, Bond pays and tells you right after.','עד התקרה, ברמת ״תפעל לבד״, בונד משלם ומעדכן מיד אחרי.')","T('Up to these limits Bond pays on his own and tells you right after','עד התקרה בונד משלם לבד ומעדכן מיד אחרי')",1)
+rep('"Today, 14:00–15:00": "היום, בין 14:00 ל15:00"','"Today, 14:00–15:00": "היום, 14:00 עד 15:00"',1)
+rep('"Today, 14:00–15:00": "היום, 14:00–15:00"','"Today, 14:00–15:00": "היום, 14:00 עד 15:00"',1)
+SIL9=open('silver.txt').read()
+rep(".ci[data-c=\"pens\"],.ci[data-toggle4=\"pens\"]{opacity:.42;pointer-events:none}'",".ci[data-c=\"pens\"],.ci[data-toggle4=\"pens\"]{opacity:.42;pointer-events:none}html body .scr .pill,html body .scr .bline button,html body .bline button{"+SIL9+"}'",1)
 # ---- the layer: states that cannot be reached by touch, the tasks button, the round Bond on the call screen
 css=open('layer.css',encoding='utf8').read(); js=open('layer.js',encoding='utf8').read()
 ins='<style id="qx-css">'+css+'</style><bond-script>window.QXM="'+MODE+'";</bond-script><bond-script id="qx-js">'+js+'</bond-script>'
