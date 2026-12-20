@@ -129,6 +129,21 @@ rep(r"""+pulseGraphic(k,src)+
  ('<ul class="bs2">'+src.rows.map""", r"""+pulseGraphic(k,src)+(wave&&src.watch?'<p class="wl9" dir="auto"><i></i><span>'+esc(src.watch)+'</span></p>':'')+
  (wave&&preview?'':'<ul class="bs2">'+src.rows.map""",1)
 
+
+# ---- Roi, 20 Dec 16:46: no graphs of ours. The card is a window of Bond's own browser on the source itself. Surfline's forecast for Hilton Beach, and a science site. Our wave graph leaves the examples
+SURF=open('/home/claude/work/qx/surfline_b64.txt').read().strip()
+rep("var OC=['nw','wv']","var OC=['nw','sf','sci']",1)
+rep("own('sky').raw=1; EX=[own('wv').say,own('nw').say];","own('sky').raw=1; own('wv').raw=1; EX=[own('nw').say];",1)
+rep("/wave|surf|גלים|תחזית הים/i.test(v)?'wv':","/wave|surf|גלים|תחזית הים/i.test(v)?'sf':/science|מדע/i.test(v)?'sci':",1)
+rep("['wv',/^(?:","['wv',/^(?!)(?:",1)
+rep("own('wv').src9=['Open-Meteo · sea forecast','Open-Meteo · תחזית ים'];own('nw').src9=['ynet Sport','ynet ספורט'];", "own('nw').src9=['ynet Sport','ynet ספורט'];\n OWN.push({k:'sf',say:'Show me the Surfline forecast for Hilton Beach',title:'Surfline, Hilton Beach',ic:'sea',tpl:'shot',url:'surfline.com',src9:['Surfline · Hilton Beach','Surfline · חוף הילטון'],go:'https://www.surfline.com/surf-report/hilton-beach/584204204e65fad6a770913b',at9:'20.12 · 16:53',img:'data:image/jpeg;base64,"+SURF+"',st:[{}]},{k:'sci',say:'What is new in science today',title:'Science news',ic:'news',tpl:'site',url:'scitechdaily.com',src9:['SciTechDaily','SciTechDaily'],go:'https://scitechdaily.com/',page:'https://scitechdaily.com/',st:[{}]});\n HE['Show me the Surfline forecast for Hilton Beach']='תראה לי את התחזית של סרפליין לחוף הילטון';HE['Surfline, Hilton Beach']='סרפליין, חוף הילטון';HE['What is new in science today']='מה חדש במדע היום';HE['Science news']='חדשות המדע';\n EX=[own('nw').say,own('sf').say,own('sci').say];",1)
+rep("function winIn(o,r){ if(o.tpl==='live')return live9(o);", r"""function shot9(o){ return '<div class="news8 n9"><span>'+esc(LANG==='he'?'נבדק':'Checked')+' <bdi>'+esc(o.at9)+'</bdi></span></div><div class="wb9 sh9"><img alt="" src="'+o.img+'"></div>'; }
+function site9(o){ return '<div class="wb9 st9"><iframe src="'+esc(o.page)+'" title="" scrolling="no" tabindex="-1" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe></div>'; }
+function fit9(){ try{ app.querySelectorAll('.wb9.st9').forEach(function(e){ var w=e.clientWidth; if(w)e.style.setProperty('--s',(w/390).toFixed(4)); }); }catch(e){} }
+(function(){ var z=document.createElement('style'); z.textContent='.bi2:has(.wb9){padding:0}.bi2:has(.wb9) .news8{padding:0 14px;margin:6px 0 6px}.wb9{position:relative;overflow:hidden;direction:ltr;background:#f2f4f7}.wb9.sh9 img{display:block;width:100%;height:auto}.wb9.st9{height:620px}.wb9.st9 iframe{position:absolute;inset:calc(var(--s,.68) * -66px) auto auto 0;width:390px;height:1100px;border:0;transform-origin:0 0;transform:scale(var(--s,.68));pointer-events:none;background:#fff}'; document.head.appendChild(z);
+  try{ new MutationObserver(function(){ clearTimeout(fit9.t); fit9.t=setTimeout(fit9,40); }).observe(app,{childList:true,subtree:true}); window.addEventListener('resize',fit9); }catch(e){} })();
+function winIn(o,r){ if(o.tpl==='shot')return shot9(o); if(o.tpl==='site')return site9(o); if(o.tpl==='live')return live9(o);""",1)
+
 # ---- first layer of copy (Hebrew and English)
 LINES=[("Your week in Bond’s calendar.","השבוע שלך ביומן של בונד.","Holds your week. Books, moves, and keeps time free.","מחזיק לך את השבוע. קובע, מזיז ושומר לך זמן פנוי."),
  ("Syncs your watch. Plans your week.","מתחבר לשעון שלך. מתכנן לך את השבוע.","Reads your body from your watch. Builds the week around it.","קורא את הגוף שלך מהשעון. בונה את השבוע סביבו."),
