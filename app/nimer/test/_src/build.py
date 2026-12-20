@@ -284,8 +284,8 @@ if MODE=='empty':
         """'<div class="fr">'+(window.QE9&&QE9.off('cal')?QE9.bar(d):bar(d))+monthH()+timeSaved4()+'</div><div class="fr"><div class="plate dy" id="dy">'+dayH()+'</div></div>':'<div class="fr'+(window.QE9&&QE9.off(d.k)?' card e9in':'')+'">'+(window.QE9&&QE9.off(d.k)?QE9.card(d,1):card(d,true)+briefH(d))+'</div>';""",1)
     rep("const calendarTemplate=Object.fromEntries(","Object.keys(CAL).forEach(function(k){ delete CAL[k]; });\nconst calendarTemplate=Object.fromEntries(",1)
     rep("function sourceLink(k){\n const label=","function sourceLink(k){\n if(k==='wal'||k==='trv'||k==='hom')return '';\n const label=",1)
-    # an empty card has nothing to spread open: one tap goes in
-    rep("if((el=t.closest('[data-card]'))){ if(el.classList.contains('ex')){","if((el=t.closest('[data-card]'))){ if(el.classList.contains('ex')||el.classList.contains('e9')){",1)
+    # one rule (Roi, 21 Dec 00:36): a card with no data and no active circle has nothing to spread open, so one tap goes in. From the first active circle or the first data: one tap opens it, the second goes in
+    rep("if((el=t.closest('[data-card]'))){ if(el.classList.contains('ex')){","if((el=t.closest('[data-card]'))){ if(el.classList.contains('ex')||(el.classList.contains('e9')&&!((S.sel[el.getAttribute('data-card')]||[]).length))){",1)
     rep("const goals=[","const goals=window.QE9G=[",1)
     sub(r"window\.render=function\(keep\)\{\s*if\(S\.scr==='lens'\)return;","window.render=function(keep){ if(window.QE9G&&!window.QE9Gd){window.QE9Gd=1;window.QE9G.length=0} if(S.scr==='lens')return;",1)
 # ---- Roi, 20 Dec 23:26: a number where everything is connected; the ceiling line without commas and a full stop; one silver button inside the cards too

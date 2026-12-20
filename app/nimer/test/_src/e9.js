@@ -26,6 +26,7 @@ window.QE9=(function(){
       else if(d.k==='ppl')w='<div class="e9w e9ppl"><i></i><i></i><i></i></div>';
       else if(d.k==='inv')w='<div class="st"><div class="tl"><p><b>'+['Markets today','השוק היום'][i]+'</b><i></i></p><div class="g2"><div class="dn">S&amp;P 500<b>−1.5%</b></div><div class="up">'+['Tel Aviv 125','תל אביב 125'][i]+'<b>+0.2%</b></div></div></div></div>';
       else w=winH(d);
-      return barH(e)+w+(TX[d.k]&&!bare?'<div class="bline e9b"><button type="button" data-bl="need:'+d.k+'">'+esc(GO[d.k][i])+'</button><span class="e9t">'+esc(TX[d.k][i])+'</span></div>':''); }
+      var sel=S.sel[d.k]||[], more=''; if(!bare&&sel.length){ var rows=''; d.c.forEach(function(c){ if(sel.indexOf(c.k)>=0)rows+='<div class="r"><span>'+esc(c.n)+'</span><i>—</i></div>'; }); more='<div class="xp"><div class="xpi m"><div class="mr">'+rows+'</div></div></div>'; }
+      return barH(e)+w+more+(TX[d.k]&&!bare?'<div class="bline e9b"><button type="button" data-bl="need:'+d.k+'">'+esc(GO[d.k][i])+'</button><span class="e9t">'+esc(TX[d.k][i])+'</span></div>':''); }
   };
 })();
