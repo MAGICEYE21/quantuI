@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>live test</title></head>
+<body style="margin:8px;background:#111;color:#fff;font:13px system-ui">
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div><b>1 space, direct</b><br><iframe width="320" height="180" src="https://www.youtube.com/embed/ROboUHfPUrU?autoplay=1&mute=1&playsinline=1&controls=0&rel=0" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" frameborder="0"></iframe></div>
+<div><b>2 space, inside two nested frames like the app</b><br><iframe width="320" height="180" frameborder="0" srcdoc="<body style='margin:0'><iframe width='320' height='180' frameborder='0' srcdoc=&quot;<body style='margin:0'><iframe width='320' height='180' frameborder='0' src='https://www.youtube.com/embed/ROboUHfPUrU?autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=0&amp;rel=0' allow='autoplay; encrypted-media' referrerpolicy='strict-origin-when-cross-origin'></iframe>&quot; allow='autoplay; encrypted-media'></iframe>" allow="autoplay; encrypted-media"></iframe></div>
+<div><b>3 aurora map (NOAA)</b><br><img width="180" src="https://services.swpc.noaa.gov/images/animations/ovation/north/latest.jpg" onerror="this.alt='FAIL image'"></div>
+</div>
+<pre id="wv">4 waves: ...</pre><pre id="ak">5 alaska: ...</pre>
+<script>
+fetch('https://marine-api.open-meteo.com/v1/marine?latitude=39.61&longitude=-9.09&current=wave_height,swell_wave_height,swell_wave_period&timezone=auto').then(function(r){return r.json()}).then(function(j){document.getElementById('wv').textContent='4 waves OK '+JSON.stringify(j.current)}).catch(function(e){document.getElementById('wv').textContent='4 waves FAIL '+e});
+fetch('https://allsky.gi.alaska.edu/').then(function(r){document.getElementById('ak').textContent='5 alaska fetch status '+r.status}).catch(function(e){document.getElementById('ak').textContent='5 alaska FAIL '+e});
+</script></body></html>
