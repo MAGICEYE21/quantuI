@@ -286,6 +286,9 @@ if MODE=='empty':
     rep("function sourceLink(k){\n const label=","function sourceLink(k){\n if(k==='wal'||k==='trv'||k==='hom')return '';\n const label=",1)
     # one rule (Roi, 21 Dec 00:36): a card with no data and no active circle has nothing to spread open, so one tap goes in. From the first active circle or the first data: one tap opens it, the second goes in
     rep("if((el=t.closest('[data-card]'))){ if(el.classList.contains('ex')){","if((el=t.closest('[data-card]'))){ if(el.classList.contains('ex')||(el.classList.contains('e9')&&!((S.sel[el.getAttribute('data-card')]||[]).length))){",1)
+    # an empty account: a chosen circle shows its place on the board without sample content, and no sample line from Bond under the board
+    rep("function part(d,c){ var hd=","function part(d,c){ if(window.QE9&&QE9.off(d.k))return QE9.part(d,c); var hd=",1)
+    rep("if(s.length>1)h+='<div class=\"part\"><div class=\"bond\">","if(s.length>1&&!(window.QE9&&QE9.off(d.k)))h+='<div class=\"part\"><div class=\"bond\">",1)
     rep("const goals=[","const goals=window.QE9G=[",1)
     sub(r"window\.render=function\(keep\)\{\s*if\(S\.scr==='lens'\)return;","window.render=function(keep){ if(window.QE9G&&!window.QE9Gd){window.QE9Gd=1;window.QE9G.length=0} if(S.scr==='lens')return;",1)
 # ---- Roi, 20 Dec 23:26: a number where everything is connected; the ceiling line without commas and a full stop; one silver button inside the cards too

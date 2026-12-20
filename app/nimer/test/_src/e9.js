@@ -13,6 +13,15 @@ window.QE9=(function(){
   return {
     off:function(k){ if(S.e9on&&S.e9on[k])return false; var n=NEED[k]||[], b=null; try{ b=parent.QLensPhone; }catch(e){} if(!b)return true;
       for(var i=0;i<n.length;i++){ try{ if(b.can(n[i]))return false; }catch(e){} } return true; },
+    /* an empty account, a chosen circle (Roi, 21 Dec 00:53): its place on the board with its own head and its own shape, the week's days for one that has them, and nothing filled in. Where a full one says "move", an empty one says "set" */
+    part:function(d,c){ var i=0; try{ i=(LANG==='he')?1:0; }catch(x){ i=1; }
+      var hd='<div class="hd"><span class="ring so" style="--c:'+c.c+'">'+svg(c.ic)+'</span><div class="nm"><small>'+esc(c.n)+'</small>', h, sub=1;
+      if(c.t==='next'||c.t==='plan'){ h=hd+'<b>'+['Nothing set yet','עוד לא נקבע'][i]+'</b></div><span class="pill">'+['Set','לקבוע'][i]+'</span></div>'; sub=0; }
+      else if(c.t==='trend'||c.t==='goal'||c.t==='count')h=hd+'<div class="big"><b>—</b></div></div></div>'+(c.t==='goal'?'<div class="bar" style="--c:'+c.c+'"><i style="width:0%"></i></div>':'');
+      else h=hd+'<b>—</b></div></div>';
+      if(c.week){ var L; try{ L=DL; }catch(x){ L=['S','M','T','W','T','F','S']; } h+='<div class="wk" style="--c:'+c.c+'">'; for(var n=0;n<7;n++)h+='<span>'+L[n]+'<u></u></span>'; h+='</div>'; }
+      if(sub)h+='<p class="sub">'+esc(['Nothing here yet','עוד אין כאן כלום'][i])+'</p>';
+      return '<div class="part" data-part="'+c.k+'">'+h+'</div>'; },
     bar:function(d){ var i=0; try{ i=(LANG==='he')?1:0; }catch(e){ i=1; } var e=Object.create(d); e.v='—'; e.vs=''; e.sub=['Nothing set yet','עוד לא נקבע כלום'][i]; return bar(e); },
     card:function(d,bare){ var i=0; try{ i=(LANG==='he')?1:0; }catch(e){ i=1; }
       /* an empty account: the card keeps its whole shape. What it shows is what is true for anyone: the market, the week, full rings. No number of the person's own */
