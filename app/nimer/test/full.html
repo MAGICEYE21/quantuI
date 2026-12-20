@@ -17556,6 +17556,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* day, until the night is designed */
   var day=function(){ try{ if(window.parent&&window.parent.bondTheme)window.parent.bondTheme('day'); }catch(e){} }; day(); setTimeout(day,1200); setTimeout(day,3000);
   tasksBtn(); setInterval(tasksBtn,1500);
+  /* a way to open the add-cards page by address, for checking the live examples from a real web address */
+  try{ if(/[?&]diag=add/.test(String(window.parent.location.search||''))){ setTimeout(function(){ var t=$('.cnav .qseg.cpro-b')||D.querySelectorAll('.cnav .qseg')[2]; if(t)t.click(); setTimeout(function(){ try{ var f=$('#b2').shadowRoot.querySelector('iframe'); var b=f&&f.contentDocument.querySelector('button.addbtn'); if(b)b.click(); }catch(e){} },2600); },1500); } }catch(e){}
  }
 
  function voiceTab(){ var b=$('.cnav .qseg[data-m="voice"]'); if(b&&!b.classList.contains('on'))b.click(); }
