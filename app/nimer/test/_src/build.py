@@ -298,7 +298,7 @@ rep("T('Up to these limits, at “Act alone”, Bond pays and tells you right af
 rep('"Today, 14:00–15:00": "היום, בין 14:00 ל15:00"','"Today, 14:00–15:00": "היום, 14:00 עד 15:00"',1)
 rep('"Today, 14:00–15:00": "היום, 14:00–15:00"','"Today, 14:00–15:00": "היום, 14:00 עד 15:00"',1)
 SIL9=open('silver.txt').read()
-rep(".ci[data-c=\"pens\"],.ci[data-toggle4=\"pens\"]{opacity:.42;pointer-events:none}'",".ci[data-c=\"pens\"],.ci[data-toggle4=\"pens\"]{opacity:.42;pointer-events:none}html body .scr .pill,html body .scr .bline button,html body .bline button{"+SIL9+"}html body .scr .pill{background:linear-gradient(156deg,#F8F9F9,#D9DCE0 56%,#E6E9EF)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'",1)
+rep(".ci[data-c=\"pens\"],.ci[data-toggle4=\"pens\"]{opacity:.42;pointer-events:none}'",".ci[data-c=\"pens\"],.ci[data-toggle4=\"pens\"]{opacity:.42;pointer-events:none}html body .scr .pill,html body .scr .bline button,html body .bline button{"+SIL9+"}'",1)
 # ---- the layer: states that cannot be reached by touch, the tasks button, the round Bond on the call screen
 css=open('layer.css',encoding='utf8').read(); js=open('layer.js',encoding='utf8').read()
 ins='<style id="qx-css">'+css+'</style><bond-script>window.QXM="'+MODE+'";</bond-script><bond-script id="qx-js">'+js+'</bond-script>'
