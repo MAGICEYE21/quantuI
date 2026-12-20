@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="he">
-<head><script>(function(){var B="1221004409";if(location.protocol.indexOf("http")!==0)return;try{fetch("version-empty.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;var m=/[?&]b=([^&]+)/.exec(location.search);if(m&&m[1]===v)return;location.replace(location.pathname+"?b="+encodeURIComponent(v));}).catch(function(){});}catch(e){}})();</script>
+<head><script>(function(){var B="1221005325";if(location.protocol.indexOf("http")!==0)return;try{fetch("version-empty.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;var m=/[?&]b=([^&]+)/.exec(location.search);if(m&&m[1]===v)return;location.replace(location.pathname+"?b="+encodeURIComponent(v));}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="application-name" content="Bond">
@@ -845,7 +845,7 @@ function circles(d,pick){ var s=S.sel[d.k]||[], h='';
 function spark(dir){ var up=[40,38,39,34,35,30,31,26,27,22,20,16], dn=[14,17,15,22,20,27,25,31,30,36,35,40], y=dir==='up'?up:dn, p='';
   for(var i=0;i<y.length;i++)p+=(i?' ':'')+Math.round(4+i*(308/11))+' '+y[i];
   return '<svg class="ch" viewBox="0 0 320 64" preserveAspectRatio="none"><path d="M0 '+(dir==='up'?8:52)+'H320" stroke="rgba(20,28,40,.22)" stroke-width="1" stroke-dasharray="3 5" fill="none"/><path d="M'+p+'" fill="none" stroke="#14171C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="312" cy="'+y[11]+'" r="4.2" fill="#F4F5F7" stroke="#14171C" stroke-width="1.8"/></svg>'; }
-function part(d,c){ var hd='<div class="hd"><span class="ring so" style="--c:'+c.c+'">'+svg(c.ic)+'</span><div class="nm"><small>'+esc(c.n)+'</small>', h='';
+function part(d,c){ if(window.QE9&&QE9.off(d.k))return QE9.part(d,c); var hd='<div class="hd"><span class="ring so" style="--c:'+c.c+'">'+svg(c.ic)+'</span><div class="nm"><small>'+esc(c.n)+'</small>', h='';
   if(c.t==='next'){ h=hd+'<b>'+esc(c.title)+'<em>'+esc(c.when)+'</em></b></div>'+(c.act?'<span class="pill">'+esc(c.act)+'</span>':'')+'</div>';
     if(c.week){ var L=DL; h+='<div class="wk" style="--c:'+c.c+'">'; for(var i=0;i<7;i++)h+='<span'+(c.week[i]===1?' class="did"':c.week[i]===2?' class="nx"':'')+'>'+L[i]+'<u></u></span>'; h+='</div>'; }
     if(c.sub)h+='<p class="sub">'+esc(c.sub)+'</p>'; }
@@ -864,7 +864,7 @@ function part(d,c){ var hd='<div class="hd"><span class="ring so" style="--c:'+c
 function briefH(d){ return d.brief?'<div class="mr brf"><small>'+esc(d.brief[0])+'</small><div class="bond"><u></u><span>'+esc(d.brief[1])+'</span></div></div>':''; }
 function board(d){ var s=S.sel[d.k]||[]; if(!s.length)return '<div class="board"><div class="empty">Pick a circle above. Each one gets its own place on this board, and Bond keeps it current.</div></div>';
   var h=''; s.forEach(function(k){ d.c.forEach(function(c){ if(c.k===k)h+=part(d,c); }); });
-  if(s.length>1)h+='<div class="part"><div class="bond"><u></u><span>'+esc(d.say)+'</span></div></div>';
+  if(s.length>1&&!(window.QE9&&QE9.off(d.k)))h+='<div class="part"><div class="bond"><u></u><span>'+esc(d.say)+'</span></div></div>';
   return '<div class="board">'+h+'</div>'; }
 /* the head line of every area stays on one line on any phone: all of them take the same size, the largest at which every one fits */
 function fitH(){ var L=app.querySelectorAll('.hdr b'), i, sz; for(sz=14.5; sz>=12.5; sz-=0.25){ var ok=true; for(i=0;i<L.length;i++){ L[i].style.fontSize=sz+'px'; if(L[i].scrollWidth>L[i].clientWidth+0.5)ok=false; } if(ok)break; } }
@@ -885,6 +885,15 @@ window.QE9=(function(){
   return {
     off:function(k){ if(S.e9on&&S.e9on[k])return false; var n=NEED[k]||[], b=null; try{ b=parent.QLensPhone; }catch(e){} if(!b)return true;
       for(var i=0;i<n.length;i++){ try{ if(b.can(n[i]))return false; }catch(e){} } return true; },
+    /* an empty account, a chosen circle (Roi, 21 Dec 00:53): its place on the board with its own head and its own shape, the week's days for one that has them, and nothing filled in. Where a full one says "move", an empty one says "set" */
+    part:function(d,c){ var i=0; try{ i=(LANG==='he')?1:0; }catch(x){ i=1; }
+      var hd='<div class="hd"><span class="ring so" style="--c:'+c.c+'">'+svg(c.ic)+'</span><div class="nm"><small>'+esc(c.n)+'</small>', h, sub=1;
+      if(c.t==='next'||c.t==='plan'){ h=hd+'<b>'+['Nothing set yet','עוד לא נקבע'][i]+'</b></div><span class="pill">'+['Set','לקבוע'][i]+'</span></div>'; sub=0; }
+      else if(c.t==='trend'||c.t==='goal'||c.t==='count')h=hd+'<div class="big"><b>—</b></div></div></div>'+(c.t==='goal'?'<div class="bar" style="--c:'+c.c+'"><i style="width:0%"></i></div>':'');
+      else h=hd+'<b>—</b></div></div>';
+      if(c.week){ var L; try{ L=DL; }catch(x){ L=['S','M','T','W','T','F','S']; } h+='<div class="wk" style="--c:'+c.c+'">'; for(var n=0;n<7;n++)h+='<span>'+L[n]+'<u></u></span>'; h+='</div>'; }
+      if(sub)h+='<p class="sub">'+esc(['Nothing here yet','עוד אין כאן כלום'][i])+'</p>';
+      return '<div class="part" data-part="'+c.k+'">'+h+'</div>'; },
     bar:function(d){ var i=0; try{ i=(LANG==='he')?1:0; }catch(e){ i=1; } var e=Object.create(d); e.v='—'; e.vs=''; e.sub=['Nothing set yet','עוד לא נקבע כלום'][i]; return bar(e); },
     card:function(d,bare){ var i=0; try{ i=(LANG==='he')?1:0; }catch(e){ i=1; }
       /* an empty account: the card keeps its whole shape. What it shows is what is true for anyone: the market, the week, full rings. No number of the person's own */
