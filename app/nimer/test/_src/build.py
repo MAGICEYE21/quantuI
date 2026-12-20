@@ -252,6 +252,10 @@ rep('"Electricity, October": "חשמל, אוקטובר"','"Electricity, October"
 rep("""return '<b dir="auto" style="font-weight:600">'+E(value)+'</b>';""","""return '<b dir="auto" style="font-weight:600;user-select:none;-webkit-user-select:none;cursor:default">'+E(value)+'</b>';""",1)
 sub(r"h\+=foot\(T\('Use sample details\. Edits last until the page reloads\.','[^']*'\)\)\+\s*group\(","h+=group(",1)
 
+# ---- Roi, 20 Dec 22:34: the plans carry no description for now; nothing of the name editing is left in the code
+sub(r"var details=q\[0\]==='bond'\?T\('For personal use','[^']*'\):q\[0\]==='adv'\?T\('Includes business connections','[^']*'\):T\('Business connections and 10× the base usage','[^']*'\);","var details='';",1)
+sub(r"""(return '<b dir="auto" style="font-weight:600;user-select:none;-webkit-user-select:none;cursor:default">'\+E\(value\)\+'</b>';)\s*return '<label class="bdp-id-owner">.*?</svg></label>'""", r"\1",1)
+
 # ---- first layer of copy (Hebrew and English)
 LINES=[("Your week in Bond’s calendar.","השבוע שלך ביומן של בונד.","Holds your week. Books, moves, and keeps time free.","מחזיק לך את השבוע. קובע, מזיז ושומר לך זמן פנוי."),
  ("Syncs your watch. Plans your week.","מתחבר לשעון שלך. מתכנן לך את השבוע.","Reads your body from your watch. Builds the week around it.","קורא את הגוף שלך מהשעון. בונה את השבוע סביבו."),
@@ -282,6 +286,12 @@ css=open('layer.css',encoding='utf8').read(); js=open('layer.js',encoding='utf8'
 ins='<style id="qx-css">'+css+'</style><bond-script>window.QXM="'+MODE+'";</bond-script><bond-script id="qx-js">'+js+'</bond-script>'
 i=s.rfind('</bond-script>')+len('</bond-script>'); s=s[:i]+ins+s[i:]
 s=re.sub(r"<title>[^<]*</title>","<title>Bond 8.3 · "+("ריק" if MODE=='empty' else "מלא")+"</title>",s,count=1)
+import time
+BID=time.strftime('%m%d%H%M%S')
+VER='<script>(function(){var B="'+BID+'";if(location.protocol.indexOf("http")!==0)return;try{fetch("version-'+MODE+'.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;var m=/[?&]b=([^&]+)/.exec(location.search);if(m&&m[1]===v)return;location.replace(location.pathname+"?b="+encodeURIComponent(v));}).catch(function(){});}catch(e){}})();</script>'
+hi=s.find('<head>'); assert hi>=0
+s=s[:hi+6]+VER+s[hi+6:]
+open('/home/claude/work/run/version-'+MODE+'.txt','w').write(BID)
 out='/home/claude/work/run/bond82_'+MODE+'.html'
 open(out,'w',encoding='utf8').write(s)
 print(MODE,'written',len(s),'| mismatches:',len(bad))
