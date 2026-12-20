@@ -190,10 +190,7 @@ rep(" זה חלק מהמנוי המתקדם.","")
 rep("'See Advanced'","'Connect it'")
 rep('"See Advanced": "לראות את המתקדם"','"See Advanced": "לראות את המתקדם", "Connect it": "לחבר"')
 # the keyboard: the app keeps to the visible part of the screen instead of sliding away under it
-rep("app.srcdoc = takeView('bond-phone');", """app.srcdoc = takeView('bond-phone');
-(function(){ var vv=window.visualViewport; if(!vv)return; var on=false;
-  function fit(){ var gap=window.innerHeight-vv.height; if(gap>140){ on=true; app.style.setProperty('top',(vv.pageTop||0)+'px','important'); app.style.setProperty('bottom','auto','important'); app.style.setProperty('height',vv.height+'px','important'); } else if(on){ on=false; app.style.removeProperty('top'); app.style.removeProperty('bottom'); app.style.removeProperty('height'); window.scrollTo(0,0); } }
-  vv.addEventListener('resize',fit); vv.addEventListener('scroll',fit); window.addEventListener('scroll',fit,{passive:true}); })();""",1)
+rep('<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">','<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">',1)
 # arranging: in the long-press mode a card dragged up or down moves to that place
 rep("var LPT=0, LP=null;", """function reord9(c,ty){ try{ var ko=c.getAttribute('data-own'), k=c.getAttribute('data-card'), arr=ko?S.own:S.added, key=ko||k, attr=ko?'data-own':'data-card';
   var els=[].slice.call(app.querySelectorAll('['+attr+']')).filter(function(e){ return arr.indexOf(e.getAttribute(attr))>=0; }), r=c.getBoundingClientRect(), mid=r.top+r.height/2+ty, to=0;
@@ -207,6 +204,12 @@ rep("if(!LP.drag){ if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(dy))return; LP.drag=
 rep("var c=LP.c, dx=LP.dx, drag=LP.drag; LP=null; if(!drag)return;","var c=LP.c, dx=LP.dx, drag=LP.drag, v9=LP.v, ty9=LP.dy||0; LP=null; if(v9){ LPT=Date.now(); c.classList.remove('drg'); c.style.transform=''; c.style.zIndex=''; reord9(c,ty9); return; } if(!drag)return;",1)
 rep("tr(on?'Slide a card to the side to take it off.':leadT())","tr(on?'Drag a card to move it. Slide it to the side to take it off.':leadT())",1)
 sub(r'"Slide a card to the side to take it off\.": "([^"]*)"', r'"Slide a card to the side to take it off.": "\1", "Drag a card to move it. Slide it to the side to take it off.": "גוררים כרטיס כדי להזיז אותו. מחליקים הצידה כדי להסיר."',1)
+
+
+# ---- Roi, 20 Dec 20:09: the independence meter in the message bar is short and exact
+rep("function mdLabel(){return MODES[choice8()][2]+(pendingLevel8?levelText8(' · once',' · הפעם'):'')}","function mdLabel(){return MODES[choice8()][2]}",1)
+rep("'<div class=\"onceNote8\">'+levelText8('For this request only','לבקשה הזאת בלבד')+' · '+levelText8('Default','ברירת המחדל')+' '+MODES[mode()][2]+'</div>'","'<div class=\"onceNote8\">'+levelText8('This task only. The default is in Settings.','רק למשימה הזאת. הקבוע בהגדרות.')+'</div>'",1)
+rep("'</b><span>'+MODES[k][1]+'</span><i></i></button>'; }).join('');", "'</b><span>'+levelText8({adv:'The last press is yours.',ask:'Then does it.',act:'Tells you right after.'}[k],{adv:'הלחיצה האחרונה שלך.',ask:'ואז מבצע.',act:'ומעדכן מיד אחרי.'}[k])+'</span><i></i></button>'; }).join('');",1)
 
 # ---- first layer of copy (Hebrew and English)
 LINES=[("Your week in Bond’s calendar.","השבוע שלך ביומן של בונד.","Holds your week. Books, moves, and keeps time free.","מחזיק לך את השבוע. קובע, מזיז ושומר לך זמן פנוי."),
