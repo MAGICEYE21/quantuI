@@ -216,6 +216,9 @@ rep("'</b><span>'+MODES[k][1]+'</span><i></i></button>'; }).join('');", "'</b><s
 rep('"Standup, 20 min": "סטנדאפ, 20 דק׳"','"Standup, 20 min": "פגישת צוות, 20 דקות"')
 rep('"Standup": "סטנדאפ"','"Standup": "פגישת צוות"')
 rep('"in 20 min": "בעוד 20 דק׳"','"in 20 min": "בעוד 20 דקות"')
+rep("הסטנדאפ ב09:00","פגישת הצוות ב09:00")
+rep("הבא: סטנדאפ, 09:00","הבא: פגישת צוות, 09:00")
+rep("לסטנדאפ צריך לצאת עד 08:35","לפגישת הצוות צריך לצאת עד 08:35")
 
 # ---- first layer of copy (Hebrew and English)
 LINES=[("Your week in Bond’s calendar.","השבוע שלך ביומן של בונד.","Holds your week. Books, moves, and keeps time free.","מחזיק לך את השבוע. קובע, מזיז ושומר לך זמן פנוי."),
