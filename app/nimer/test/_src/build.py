@@ -84,12 +84,15 @@ rep('name="referrer" content="no-referrer"','name="referrer" content="strict-ori
 # ---- Face ID everywhere as in the flight approval (Roi, 20 Dec): in place, where the person pressed. A small glyph pulses twice, no dialog.
 sub(r"function ask\(opts\)\{\s*if\(blocked\(\)\|\|document\.hidden\)return false;", """function ask(opts){ if(blocked()||document.hidden)return false;
   if(opts&&opts.kind!=='app'){ active=opts; const n9=++ticket;
-    const run9=(t9)=>{ let old9=null; if(t9){ old9=t9.innerHTML;
-      t9.innerHTML='<span style="display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:500;color:inherit"><i style="display:block;flex:none;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px currentColor;box-sizing:border-box"><u style="display:block;width:8px;height:4px;margin:10px auto 0;border:2px solid currentColor;border-top:0;border-radius:0 0 6px 6px;box-sizing:content-box;text-decoration:none"></u></i><span>Face ID</span></span>';
-      try{ t9.querySelector('i').animate([{transform:'scale(1)'},{transform:'scale(.84)'}],{duration:550,iterations:2,direction:'alternate',easing:'ease-in-out'}); }catch(e9){} }
-      setTimeout(()=>{ if(t9&&t9.isConnected&&old9!=null)t9.innerHTML=old9; if(n9!==ticket||active!==opts)return; active=null; ticket++; if(opts.accept)opts.accept(); },1180); };
+    const run9=(t9)=>{ let r9=null; try{ if(t9&&t9.isConnected){ r9=t9.getBoundingClientRect(); if(r9.width<8||r9.height<8)r9=null; } }catch(e9){}
+      const f9=document.createElement('div'), cx9=r9?r9.left+r9.width/2:innerWidth/2, cy9=r9?r9.top+r9.height/2:innerHeight*0.6;
+      f9.style.cssText='position:fixed;z-index:2147483000;left:'+cx9+'px;top:'+cy9+'px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:10px;font:500 15px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;color:#18150F;pointer-events:none;white-space:nowrap;direction:ltr';
+      f9.innerHTML='<i style="display:block;flex:none;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px #18150F;box-sizing:border-box"><u style="display:block;width:8px;height:4px;margin:10px auto 0;border:2px solid #18150F;border-top:0;border-radius:0 0 6px 6px;box-sizing:content-box;text-decoration:none"></u></i><span>Face ID</span>';
+      document.body.appendChild(f9); let v9=null; if(t9&&r9){ v9=t9.style.visibility; t9.style.visibility='hidden'; }
+      try{ f9.querySelector('i').animate([{transform:'scale(1)'},{transform:'scale(.84)'}],{duration:550,iterations:2,direction:'alternate',easing:'ease-in-out'}); }catch(e9){}
+      setTimeout(()=>{ f9.remove(); if(t9&&v9!=null&&t9.isConnected)t9.style.visibility=v9; if(n9!==ticket||active!==opts)return; active=null; ticket++; if(opts.accept)opts.accept(); },1180); };
     if(opts.kind==='vault'){ setTimeout(()=>{ let t=null; try{ t=document.querySelector('#b2').shadowRoot.querySelector('#w > .L.on .pb'); }catch(e9){} run9(t); },380); }
-    else { let t=document.activeElement; while(t&&t.shadowRoot&&t.shadowRoot.activeElement)t=t.shadowRoot.activeElement; run9(t&&t!==document.body&&t.getBoundingClientRect().width>60?t:null); }
+    else { let t=null; const q9=window.QTAP9; if(q9&&Date.now()-q9.t<4000&&q9.el&&q9.el.isConnected)t=q9.el; if(!t){ t=document.activeElement; while(t&&t.shadowRoot&&t.shadowRoot.activeElement)t=t.shadowRoot.activeElement; if(t===document.body)t=null; } run9(t&&t.getBoundingClientRect().width>40?t:null); }
     return true; }""",1)
 
 
@@ -163,9 +166,47 @@ rep("hr?hr.getAttribute('data-href'):(oo.go||('https://www.'+oo.url)); goWeb(u);
 
 
 # ---- Roi, 20 Dec 17:28: the identifier stays and is marked soon; after "not now" no further offer card comes up (in the demo: until the page is reloaded)
-rep("'</span><em><i></i>'+(on?T('Visible','גלוי'):T('Private','פרטי'))+'</em></div>'","'</span><em><i></i>'+T('Soon','בקרוב')+'</em></div>'",1)
 rep("else { y.dg.no[o[0]]=1; y.dg.nn=y.dg.nn||{};","else { window.QDGQ=1; y.dg.no[o[0]]=1; y.dg.nn=y.dg.nn||{};",1)
 rep("function dgCard(){ if(!QFL.dg)return '';","function dgCard(){ if(!QFL.dg||window.QDGQ)return '';",1)
+
+
+# ---- Roi, 20 Dec 17:50
+# profile: the switch is marked soon (the card stays as it was); the name is fixed
+rep(r"""nxSw(on),'role="switch" tabindex="0" class="tg" data-bdp="idtoggle" aria-checked="'+on+'"'))""", r"""'<em style="font-style:normal;font-size:13px;font-weight:600;color:rgba(20,23,28,.55);padding:6px 12px;border-radius:999px;background:rgba(20,28,40,.07);white-space:nowrap">'+T('Soon','בקרוב')+'</em>','class="tg" aria-disabled="true"'))""",1)
+sub(r"function ownerField\(\)\{\s*var value=sset\(\)\.name\|\|sset\(\)\.call\|\|'';\s*return '<label class=\"bdp-id-owner\">", """function ownerField(){ var value=sset().name||sset().call||''; return '<b dir="auto" style="font-weight:600">'+E(value)+'</b>'; return '<label class="bdp-id-owner">""",1)
+# the card form asks for the name on the card; sample cards carry the holder's name
+rep("T('Card name','שם הכרטיס')","T('Name on card','שם בעל הכרטיס')",1)
+rep("T('For example, Travel','למשל, נסיעות')","T('As printed on the card','כמו שמודפס על הכרטיס')",1)
+rep("['v1','Visa','Everyday card',0,'4417'],['v2','Mastercard','Travel',8,'0932']","['v1','Visa','DANI COHEN',0,'4417'],['v2','Mastercard','DANI COHEN',8,'0932']",1)
+rep(r"<u>Everyday card<\/u>", r"<u>DANI COHEN<\/u>")
+rep(r"<b>Mastercard<\/b><u>Travel<\/u>", r"<b>Mastercard<\/b><u>DANI COHEN<\/u>")
+rep('"Everyday card, from your Vault": "כרטיס יומיומי, מהכספת שלך"','"Everyday card, from your Vault": "מהכספת שלך"')
+# WhatsApp and Instagram are open to everyone for now
+rep("if(t9!='adv'&&t9!='pro'){bdPlanInfo(o[0]);return;}","",1)
+rep("if((id==='z1'||id==='z2')&&!['adv','pro'].includes(pln().tier)){bdPlanInfo(id);return;}","",1)
+rep("return (r[0]=='z1'||r[0]=='z2')&&t9!='adv'&&t9!='pro'; };","return false; };",1)
+rep(" It comes with the Advanced plan.","")
+rep(" זה חלק מהמנוי המתקדם.","")
+rep("'See Advanced'","'Connect it'")
+rep('"See Advanced": "לראות את המתקדם"','"See Advanced": "לראות את המתקדם", "Connect it": "לחבר"')
+# the keyboard: the app keeps to the visible part of the screen instead of sliding away under it
+rep("app.srcdoc = takeView('bond-phone');", """app.srcdoc = takeView('bond-phone');
+(function(){ var vv=window.visualViewport; if(!vv)return; var on=false;
+  function fit(){ var gap=window.innerHeight-vv.height; if(gap>140){ on=true; app.style.setProperty('top',(vv.pageTop||0)+'px','important'); app.style.setProperty('bottom','auto','important'); app.style.setProperty('height',vv.height+'px','important'); } else if(on){ on=false; app.style.removeProperty('top'); app.style.removeProperty('bottom'); app.style.removeProperty('height'); window.scrollTo(0,0); } }
+  vv.addEventListener('resize',fit); vv.addEventListener('scroll',fit); window.addEventListener('scroll',fit,{passive:true}); })();""",1)
+# arranging: in the long-press mode a card dragged up or down moves to that place
+rep("var LPT=0, LP=null;", """function reord9(c,ty){ try{ var ko=c.getAttribute('data-own'), k=c.getAttribute('data-card'), arr=ko?S.own:S.added, key=ko||k, attr=ko?'data-own':'data-card';
+  var els=[].slice.call(app.querySelectorAll('['+attr+']')).filter(function(e){ return arr.indexOf(e.getAttribute(attr))>=0; }), r=c.getBoundingClientRect(), mid=r.top+r.height/2+ty, to=0;
+  els.forEach(function(e){ if(e===c)return; var q=e.getBoundingClientRect(); if(mid>q.top+q.height/2)to++; });
+  var from=arr.indexOf(key); if(from<0||from===to)return; arr.splice(from,1); arr.splice(Math.min(to,arr.length),0,key); window.QORD9=1; render(true); }catch(x){} }
+(function(){ var z=document.createElement('style'); z.textContent='.scr.ed [data-card],.scr.ed [data-own]{touch-action:none}'; document.head.appendChild(z); })();
+var LPT=0, LP=null;""",1)
+rep("if(!LP.drag){ if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(dy))return; LP.drag=true;", """if(!LP.drag&&!LP.v&&Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){ LP.v=true; LP.sy=window.scrollY; LP.c.classList.add('drg'); LP.c.style.position='relative'; LP.c.style.zIndex='6'; try{ LP.c.setPointerCapture(LP.id); }catch(x){} }
+  if(LP.v){ if(e.clientY<130)window.scrollBy(0,-10); else if(e.clientY>innerHeight-170)window.scrollBy(0,10); LP.dy=(e.clientY-LP.y)+(window.scrollY-LP.sy); LP.c.style.transform='translateY('+LP.dy.toFixed(1)+'px) scale(1.02)'; try{ e.preventDefault(); }catch(x){} return; }
+  if(!LP.drag){ if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(dy))return; LP.drag=true;""",1)
+rep("var c=LP.c, dx=LP.dx, drag=LP.drag; LP=null; if(!drag)return;","var c=LP.c, dx=LP.dx, drag=LP.drag, v9=LP.v, ty9=LP.dy||0; LP=null; if(v9){ LPT=Date.now(); c.classList.remove('drg'); c.style.transform=''; c.style.zIndex=''; reord9(c,ty9); return; } if(!drag)return;",1)
+rep("tr(on?'Slide a card to the side to take it off.':leadT())","tr(on?'Drag a card to move it. Slide it to the side to take it off.':leadT())",1)
+sub(r'"Slide a card to the side to take it off\.": "([^"]*)"', r'"Slide a card to the side to take it off.": "\1", "Drag a card to move it. Slide it to the side to take it off.": "גוררים כרטיס כדי להזיז אותו. מחליקים הצידה כדי להסיר."',1)
 
 # ---- first layer of copy (Hebrew and English)
 LINES=[("Your week in Bond’s calendar.","השבוע שלך ביומן של בונד.","Holds your week. Books, moves, and keeps time free.","מחזיק לך את השבוע. קובע, מזיז ושומר לך זמן פנוי."),
