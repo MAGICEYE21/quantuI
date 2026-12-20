@@ -132,11 +132,12 @@ rep(r"""+pulseGraphic(k,src)+
 
 # ---- Roi, 20 Dec 16:46: no graphs of ours. The card is a window of Bond's own browser on the source itself. Surfline's forecast for Hilton Beach, and a science site. Our wave graph leaves the examples
 SURF=open('/home/claude/work/qx/surfline_b64.txt').read().strip()
+OLDST=__import__('json').dumps(__import__('json').load(open('/home/claude/work/qx/wv_old.json',encoding='utf8'))['st'],ensure_ascii=False)
 rep("var OC=['nw','wv']","var OC=['nw','sf','sci']",1)
 rep("own('sky').raw=1; EX=[own('wv').say,own('nw').say];","own('sky').raw=1; own('wv').raw=1; EX=[own('nw').say];",1)
 rep("/wave|surf|גלים|תחזית הים/i.test(v)?'wv':","/wave|surf|גלים|תחזית הים/i.test(v)?'sf':/science|מדע/i.test(v)?'sci':",1)
 rep("['wv',/^(?:","['wv',/^(?!)(?:",1)
-rep("own('wv').src9=['Open-Meteo · sea forecast','Open-Meteo · תחזית ים'];own('nw').src9=['ynet Sport','ynet ספורט'];", "own('nw').src9=['ynet Sport','ynet ספורט'];own('nw').name9='ynet';own('nw').go='https://www.ynet.co.il/sport';\n OWN.push({k:'sf',say:'Show me the Surfline forecast for Hilton Beach',title:'Surfline, Hilton Beach',ic:'sea',tpl:'shot',url:'surfline.com',name9:'Surfline',src9:['Surfline','Surfline'],go:'https://www.surfline.com/surf-report/hilton-beach/584204204e65fad6a770913b',at9:'20.12 · 16:53',img:'data:image/jpeg;base64,"+SURF+"',st:[{}]},{k:'sci',say:'What is new in science today',title:'Science news',ic:'news',tpl:'feed9',feed:'https://scitechdaily.com/feed/',url:'scitechdaily.com',name9:'SciTechDaily',src9:['SciTechDaily','SciTechDaily'],go:'https://scitechdaily.com/',st:[{}]});\n HE['Show me the Surfline forecast for Hilton Beach']='תראה לי את התחזית של סרפליין לחוף הילטון';HE['Surfline, Hilton Beach']='סרפליין, חוף הילטון';HE['What is new in science today']='מה חדש במדע היום';HE['Science news']='חדשות המדע';\n EX=[own('nw').say,own('sf').say,own('sci').say];",1)
+rep("own('wv').src9=['Open-Meteo · sea forecast','Open-Meteo · תחזית ים'];own('nw').src9=['ynet Sport','ynet ספורט'];", "own('nw').src9=['ynet Sport','ynet ספורט'];own('nw').name9='ynet';own('nw').go='https://www.ynet.co.il/sport';\n OWN.push({k:'sf',say:'Show me the waves in Tel Aviv, from Surfline',title:'Surfline, Tel Aviv',ic:'sea',tpl:'wv',url:'surfline.com',name9:'Surfline',src9:['Surfline','Surfline'],go:'https://www.surfline.com/surf-report/hilton-beach/584204204e65fad6a770913b',st:"+OLDST+"},{k:'sci',say:'What is new in science today',title:'Science news',ic:'news',tpl:'feed9',feed:'https://scitechdaily.com/feed/',url:'scitechdaily.com',name9:'SciTechDaily',src9:['SciTechDaily','SciTechDaily'],go:'https://scitechdaily.com/',st:[{}]});\n HE['Show me the waves in Tel Aviv, from Surfline']='תראה לי את הגלים בתל אביב, מסרפליין';HE['Surfline, Tel Aviv']='סרפליין, תל אביב';HE['What is new in science today']='מה חדש במדע היום';HE['Science news']='חדשות המדע';\n EX=[own('nw').say,own('sf').say,own('sci').say];",1)
 rep("function winIn(o,r){ if(o.tpl==='live')return live9(o);", r"""function shot9(o){ return '<div class="wb9 sh9"><img alt="" src="'+o.img+'"></div>'; }
 function site9(o){ return '<div class="wb9 st9"><iframe src="'+esc(o.page)+'" title="" scrolling="no" tabindex="-1" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe></div>'; }
 function fit9(){ try{ app.querySelectorAll('.wb9.st9').forEach(function(e){ var w=e.clientWidth; if(w)e.style.setProperty('--s',(w/390).toFixed(4)); }); }catch(e){} }
@@ -159,6 +160,12 @@ rep(r"""(x[0]?'<span class="th">'+(TH[x[0]]||TH.fb)+(x[6]?""", r"""(x[0]||x[6]?'
 rep(r"""'"><div class="bi2">'+content+'</div></div></div>';""", r"""'"><div class="bi2">'+content+(preview?'':bar9(own(k)))+'</div></div></div>';""",1)
 rep(r"""+'<span dir="auto">'+esc(o9&&o9.src9?L(o9.src9[0],o9.src9[1]):label)+'</span>';""", r"""+'<span dir="auto">'+esc(o9&&o9.src9?L(o9.src9[0],o9.src9[1]):label)+'</span>'+(o9&&o9.at9?'<em class="at9">'+esc(L('Checked ','נבדק ')+o9.at9)+'</em>':'')+(preview?'':'<i class="cv9"></i>');""",1)
 rep("hr?hr.getAttribute('data-href'):(oo.go||('https://www.'+oo.url)); goWeb(u); return; }","hr?hr.getAttribute('data-href'):''; if(u){ goWeb(u); return; } }",1)
+
+
+# ---- Roi, 20 Dec 17:28: the identifier stays and is marked soon; after "not now" no further offer card comes up (in the demo: until the page is reloaded)
+rep("'</span><em><i></i>'+(on?T('Visible','גלוי'):T('Private','פרטי'))+'</em></div>'","'</span><em><i></i>'+T('Soon','בקרוב')+'</em></div>'",1)
+rep("else { y.dg.no[o[0]]=1; y.dg.nn=y.dg.nn||{};","else { window.QDGQ=1; y.dg.no[o[0]]=1; y.dg.nn=y.dg.nn||{};",1)
+rep("function dgCard(){ if(!QFL.dg)return '';","function dgCard(){ if(!QFL.dg||window.QDGQ)return '';",1)
 
 # ---- first layer of copy (Hebrew and English)
 LINES=[("Your week in Bond’s calendar.","השבוע שלך ביומן של בונד.","Holds your week. Books, moves, and keeps time free.","מחזיק לך את השבוע. קובע, מזיז ושומר לך זמן פנוי."),

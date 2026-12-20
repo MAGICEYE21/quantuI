@@ -210,4 +210,7 @@
      later(function(){ try{ window.bdPrefs('settings'); }catch(x){} later(function(){ try{ var r=$('#b2').shadowRoot.querySelector('#st li[data-si=plan]'); if(r)r.click(); }catch(x){} },700); },900); },600);
    },true);
   },900); }
+/* qx-chip-watch: the modes button shows only on the Voice screen or while one of its scenes is open; the payment ceiling field grows with its number */
+  setInterval(function(){ try{ if(MODE!=='demo'&&chip){ var sc=!!D.querySelector('.qx-tmp'), e=D.elementFromPoint(innerWidth/2,innerHeight*0.42), v=!!(e&&e.closest&&e.closest('.qhero')); chip.style.display=(sc||v||home.classList.contains('on'))?'':'none'; }
+    var b9=D.getElementById('b2'), sr=b9&&b9.shadowRoot; if(sr)[].forEach.call(sr.querySelectorAll('[data-vcapi]'),function(n){ n.style.width=(String(n.value||'').length+0.5)+'ch'; }); }catch(x){} },400);
 })();
