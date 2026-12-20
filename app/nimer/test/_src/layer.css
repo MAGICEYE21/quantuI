@@ -151,3 +151,12 @@ html.qxnet:not(.qtap9)[data-qpage="voice"] .cvoice .qhero::after{content:"אין
 
 /* the month ended: the one button under Bond's line in the conversation */
 .qx-acts.qx-lim{margin-top:12px;min-height:0}
+
+/* the entry: the Home Screen with Bond's icon, and what follows the touch on it */
+.qx-gate{position:absolute;inset:0;z-index:240;overflow:hidden;background:radial-gradient(130% 46% at 50% 61%,rgba(250,252,255,.95) 0%,rgba(250,252,255,0) 62%),linear-gradient(180deg,#40597C 0%,#6F89AB 30%,#B9C8DA 55%,#EEF3F8 61%,#93A6BD 70%,#4E6687 100%);transition:opacity .5s ease .1s}
+.qx-gate .qx-t.me{cursor:pointer;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .45s ease .12s;z-index:2}
+.qx-gate.go{opacity:0;pointer-events:none}
+.qx-gate.go .qx-t.me{transform:scale(12);opacity:0}
+.qx-gate.go .qx-t.me:after{opacity:0}
+.qx-go{position:absolute;z-index:152;left:0;right:0;margin:0 auto;width:max-content;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1);direction:ltr}
+.qx-go.on{opacity:1;transform:none}

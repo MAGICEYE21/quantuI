@@ -285,7 +285,7 @@ if MODE=='empty':
 css=open('layer.css',encoding='utf8').read(); js=open('layer.js',encoding='utf8').read()
 ins='<style id="qx-css">'+css+'</style><bond-script>window.QXM="'+MODE+'";</bond-script><bond-script id="qx-js">'+js+'</bond-script>'
 i=s.rfind('</bond-script>')+len('</bond-script>'); s=s[:i]+ins+s[i:]
-s=re.sub(r"<title>[^<]*</title>","<title>Bond 8.3 · "+("ריק" if MODE=='empty' else "מלא")+"</title>",s,count=1)
+s=re.sub(r"<title>[^<]*</title>","<title>Bond · "+("כניסה" if MODE=='entry' else "8.3 · ריק" if MODE=='empty' else "8.3 · מלא")+"</title>",s,count=1)
 import time
 BID=time.strftime('%m%d%H%M%S')
 VER='<script>(function(){var B="'+BID+'";if(location.protocol.indexOf("http")!==0)return;try{fetch("version-'+MODE+'.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;var m=/[?&]b=([^&]+)/.exec(location.search);if(m&&m[1]===v)return;location.replace(location.pathname+"?b="+encodeURIComponent(v));}).catch(function(){});}catch(e){}})();</script>'
