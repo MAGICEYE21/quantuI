@@ -93,22 +93,42 @@ sub(r"function ask\(opts\)\{\s*if\(blocked\(\)\|\|document\.hidden\)return false
     return true; }""",1)
 
 
-# ---- third example: today's real front page, shown only after its picture has loaded (Roi, 20 Dec: a real working source that shows the news as a newspaper)
-rep('"Sport news on Ynet": "חדשות הספורט בוויינט"','"Sport news on Ynet": "חדשות הספורט בוויינט", "The New York Times front page, every morning": "העמוד הראשון של הניו יורק טיימס, כל בוקר", "The New York Times, front page": "הניו יורק טיימס, העמוד הראשון"',1)
-rep("function winIn(o,r){ if(o.tpl==='live')return live9(o);","""function paper9(o){ return o.img?'<div class="pp9"><img alt="" referrerpolicy="no-referrer" src="'+o.img+'"></div>':''; }
-(function(){ var z=document.createElement('style'); z.textContent='.pp9{border-radius:10px;overflow:hidden;background:#f3f0e8;box-shadow:0 0 0 1px rgba(20,30,50,.10),0 6px 18px rgba(20,30,50,.10)}.pp9 img{display:block;width:100%;height:auto}'; document.head.appendChild(z); })();
-OWN.push({k:'np',say:'The New York Times front page, every morning',title:'The New York Times, front page',ic:'news',tpl:'paper',url:'freedomforum.org',pid:'NY_NYT',go:'https://frontpages.freedomforum.org/',st:[{}]});
-(function(){ try{ var o=own('np'), day=function(ms){ return +new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',day:'numeric'}).format(new Date(Date.now()-ms)); }, list=[day(7*36e5),day(31*36e5)];
-  var at=function(i){ if(i>=list.length)return; var im=new Image(); im.referrerPolicy='no-referrer';
-    im.onload=function(){ if(im.naturalWidth<300)return at(i+1); o.img=im.src; if(OC.indexOf('np')<0){ OC.push('np'); try{ if(S.scr==='add'&&!S.cmp&&!S.say)render(true); }catch(e){} } };
-    im.onerror=function(){ at(i+1); }; im.src='https://cdn.freedomforum.org/dfp/jpg'+list[i]+'/lg/'+o.pid+'.jpg'; };
-  setTimeout(function(){ at(0); },600); }catch(e){} })();
-function winIn(o,r){ if(o.tpl==='live')return live9(o); if(o.tpl==='paper')return paper9(o);""",1)
-
 # ---- headlines never show an error: the last good ones stay, with their time; a first load that fails keeps trying quietly
 rep("v.at=Date.now()}LIVE[o.k]=v;if(o.k==='nw')renderNews5(); };","v.at=Date.now();try{localStorage.setItem('qx_nw',JSON.stringify({items:v.items,at:v.at}))}catch(e9){}}LIVE[o.k]=v;if(o.k==='nw')renderNews5(); };",1)
 rep("function liveGo(o){ if(!o||!o.feed||","try{ var z9=JSON.parse(localStorage.getItem('qx_nw')||'null'); if(z9&&z9.items&&z9.items.length&&!LIVE.nw)LIVE.nw={st:'ok',items:z9.items,at:z9.at,stale:true}; }catch(e9){}\nfunction liveGo(o){ if(!o||!o.feed||",1)
 rep("tr((!error||progress)?'Getting headlines…':'Headlines unavailable')+(error&&!progress?retry:'')","tr('Getting headlines…')",1)
+
+# ---- personal examples in our language (Roi, 20 Dec 16:33): no live broadcast, no camera, no newspaper, no button out. Two examples: sport with the source's own photos and mark, waves with Bond's watch line
+# the Alaska camera is unreachable: not suggested, not matched from typed words
+rep("EX=[own('sky').say,own('wv').say,own('nw').say];","own('sky').raw=1; EX=[own('wv').say,own('nw').say];",1)
+rep("/aurora|northern lights|זוהר/i.test(v)?'sky':","",1)
+rep("['sky',/^(?:(?:מצלמת )?","['sky',/^(?!)(?:(?:מצלמת )?",1)
+rep("HE['Sky cameras, waves, headlines']='למשל, הזוהר הצפוני באלסקה';","HE['Sky cameras, waves, headlines']='למשל, הגלים בתל אביב';HE['Tell me when the waves in Tel Aviv pass one metre']='תגיד לי כשהגלים בתל אביב עוברים מטר';",1)
+rep("own('wv').say='Show me the wave forecast in Tel Aviv';","own('wv').say='Tell me when the waves in Tel Aviv pass one metre';",1)
+rep("own('wv').url='open-meteo.com';","own('wv').url='open-meteo.com';own('wv').src9=['Open-Meteo · sea forecast','Open-Meteo · תחזית ים'];own('nw').src9=['ynet Sport','ynet ספורט'];",1)
+# the head of the card: the source's own mark and name
+rep(r"""return '<span dir="auto">'+esc(label)+'</span>';""", r"""const o9=own(k); return (o9&&o9.src9?'<img alt="" src="'+fav(o9.url)+'" onerror="this.remove()">':'')+'<span dir="auto">'+esc(o9&&o9.src9?L(o9.src9[0],o9.src9[1]):label)+'</span>';""",1)
+# sport: each story keeps its own photo; the first story leads
+rep(r"""return [o.raw?'':guessTh(t+' '+l),t,hhmm(x.pubDate)||host(x.link),l,'L',x.link||''];""", r"""return [o.raw?'':guessTh(t+' '+l),t,hhmm(x.pubDate)||host(x.link),l,'L',x.link||'',pic9(x)];""",1)
+rep("function nwRow(x,fresh,href){", r"""function pic9(x){ try{ var m=String(x.description||x.content||'').match(/<img[^>]+src=["']([^"']+)["']/i), u=(m&&m[1])||x.thumbnail||(x.enclosure&&x.enclosure.link)||''; u=String(u).replace(/&amp;/g,'&').replace(/^http:/,'https:'); return /^https:\/\//.test(u)?u:''; }catch(e){ return ''; } }
+function hero9(x,fresh,href){ return '<li class="nh9"'+(href?' data-href="'+esc(href)+'"':'')+'><span class="nh9p"><img alt="" referrerpolicy="no-referrer" src="'+esc(x[6])+'" onerror="var l=this.parentNode.parentNode;l.className=\'\';this.parentNode.remove()"></span><div class="nt2" dir="'+(/[\u0590-\u05FF]/.test(x[1])?'rtl':'ltr')+'"><b dir="auto">'+esc(x[1])+'</b><i><u>'+esc(x[2])+'</u></i></div></li>'; }
+(function(){ var z=document.createElement('style'); z.textContent='.nws .th{position:relative}.nws .th .ph9{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.nws li.nh9{position:relative;display:block;padding:0;margin:4px 0 2px;border-top:0;border-radius:14px;overflow:hidden;background:rgba(20,28,40,.06)}.nws li.nh9 .nh9p{display:block;aspect-ratio:16/9}.nws li.nh9 .nh9p img{display:block;width:100%;height:100%;object-fit:cover}.nws li.nh9 .nt2{position:absolute;inset:auto 0 0 0;padding:36px 12px 10px;background:linear-gradient(rgba(8,12,20,0),rgba(8,12,20,.8));color:#fff}.nws li.nh9 .nt2 b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#fff;font-size:15.5px;line-height:1.27;font-weight:600;letter-spacing:-.01em}.nws li.nh9 .nt2 i{display:none}.nws li.nh9+li{border-top:0}.news8{font-size:12px;color:rgba(20,23,28,.5)}.ocs .bb2,.pw-card .bb2{justify-content:flex-start;direction:inherit;background:none;height:28px;margin:11px 14px 0;padding:0;gap:8px;font-size:13.5px;font-weight:600;color:#14171C;letter-spacing:-.01em}.ocs .bb2 img,.pw-card .bb2 img{width:20px;height:20px;border-radius:6px;box-shadow:0 0 0 .5px rgba(20,28,40,.14)}.ocs[data-oc="wv"] .ocw::after{opacity:0}.wl9{display:flex;gap:9px;align-items:flex-start;margin:12px 2px 0;font-size:13.5px;line-height:1.36;color:#14171C;letter-spacing:-.005em}.wl9 i{flex:none;width:7px;height:7px;margin-top:6px;border-radius:50%;background:#2E8BDF;box-shadow:0 0 0 4px rgba(46,139,223,.15)}'; document.head.appendChild(z); })();
+function nwRow(x,fresh,href){""",1)
+rep(r"""(x[0]?'<span class="th">'+(TH[x[0]]||TH.fb)+'</span>':'')""", r"""(x[0]?'<span class="th">'+(TH[x[0]]||TH.fb)+(x[6]?'<img class="ph9" alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(x[6])+'" onerror="this.remove()">':'')+'</span>':'')""",1)
+rep(".map(x=>nwRow(x,false,x[5]||'https://www.ynet.co.il/sport'))",".map((x,i9)=>(i9===0&&x[6]?hero9:nwRow)(x,false,x[5]||'https://www.ynet.co.il/sport'))",1)
+# waves: three days ahead, the last good reading stays, and Bond's watch line under the chart
+rep("forecast_days=3'","forecast_days=4'",1)
+rep("let marine=null,fetching=false,nextMarine=0;","let marine=null,fetching=false,nextMarine=0; try{const m9=JSON.parse(localStorage.getItem('qx_wv')||'null');if(m9&&Array.isArray(m9.levels)&&m9.levels.length===13&&Date.now()-m9.at<43200000)marine=m9}catch(e9){}",1)
+rep("marine={levels,times,v:current.wave_height,atHour:current.time.slice(11,16),at:now};","const all9=hourly.wave_height.slice(start,start+73),tt9=hourly.time.slice(start,start+73);let f9=null;for(let i9=1;i9<all9.length;i9++){if(Number.isFinite(all9[i9])&&all9[i9]>=1){f9={t:tt9[i9],v:all9[i9]};break}}\n  marine={levels,times,v:current.wave_height,atHour:current.time.slice(11,16),at:now,first:f9,span:all9.length};try{localStorage.setItem('qx_wv',JSON.stringify(marine))}catch(e9){}",1)
+sub(r"if\(!marine\|\|now-marine\.at>=1800000\)\{\s*r\.empty=true;r\.retry=!!nextMarine&&!fetching;\s*r\.text=r\.retry\?L\('Forecast unavailable','התחזית לא זמינה'\):L\('Checking the forecast…','בודק את התחזית…'\);", "if(!marine||now-marine.at>=43200000){\n  r.empty=true;r.retry=false;\n  r.text=L('Checking the forecast…','בודק את התחזית…');",1)
+rep("r.value=metres(v);r.unit=atHour;", r"""r.value=metres(v);r.unit=atHour;
+ if(marine.span>=60){ const d9=t=>new Intl.DateTimeFormat(L('en-GB','he-IL'),{weekday:'long',timeZone:'UTC'}).format(new Date(t+':00Z')), f=marine.first;
+  r.watch=v>=1?L('Over one metre right now.','הגלים מעל מטר עכשיו.'):f?L('Passing one metre on '+d9(f.t)+', around\u00A0'+f.t.slice(11,16)+'. I will tell you before.','עוברים מטר ב'+d9(f.t)+', בסביבות\u00A0\u2068'+f.t.slice(11,16)+'\u2069. אעדכן אותך לפני.'):L('Staying under one metre for the next three days. I keep checking.','נשארים מתחת למטר בשלושת הימים הקרובים. אני ממשיך לבדוק.'); }""",1)
+rep("const stamp=wave?L('Wave forecast','תחזית גובה הגלים'):src.unit;","const stamp=wave?L('Wave height now','גובה הגלים עכשיו'):src.unit;",1)
+rep(r"""+pulseGraphic(k,src)+
+ ('<ul class="bs2">'+src.rows.map""", r"""+pulseGraphic(k,src)+(wave&&src.watch?'<p class="wl9" dir="auto"><i></i><span>'+esc(src.watch)+'</span></p>':'')+
+ (wave&&preview?'':'<ul class="bs2">'+src.rows.map""",1)
+
 # ---- first layer of copy (Hebrew and English)
 LINES=[("Your week in Bond’s calendar.","השבוע שלך ביומן של בונד.","Holds your week. Books, moves, and keeps time free.","מחזיק לך את השבוע. קובע, מזיז ושומר לך זמן פנוי."),
  ("Syncs your watch. Plans your week.","מתחבר לשעון שלך. מתכנן לך את השבוע.","Reads your body from your watch. Builds the week around it.","קורא את הגוף שלך מהשעון. בונה את השבוע סביבו."),
