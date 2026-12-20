@@ -3015,8 +3015,15 @@ html:root body .ch2 .chatlog .oxc[data-oxid] .o7row button[data-ox]:active{opaci
    layer.querySelector('section').classList.add('approved');
    setTimeout(()=>{if(n===ticket&&!document.hidden&&!away&&active)release(true)},310);
  }
- function ask(opts){
-   if(blocked()||document.hidden)return false;
+ function ask(opts){ if(blocked()||document.hidden)return false;
+  if(opts&&opts.kind!=='app'){ active=opts; const n9=++ticket;
+    const run9=(t9)=>{ let old9=null; if(t9){ old9=t9.innerHTML;
+      t9.innerHTML='<span style="display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:500;color:inherit"><i style="display:block;flex:none;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px currentColor;box-sizing:border-box"><u style="display:block;width:8px;height:4px;margin:10px auto 0;border:2px solid currentColor;border-top:0;border-radius:0 0 6px 6px;box-sizing:content-box;text-decoration:none"></u></i><span>Face ID</span></span>';
+      try{ t9.querySelector('i').animate([{transform:'scale(1)'},{transform:'scale(.84)'}],{duration:550,iterations:2,direction:'alternate',easing:'ease-in-out'}); }catch(e9){} }
+      setTimeout(()=>{ if(t9&&t9.isConnected&&old9!=null)t9.innerHTML=old9; if(n9!==ticket||active!==opts)return; active=null; ticket++; if(opts.accept)opts.accept(); },1180); };
+    if(opts.kind==='vault'){ setTimeout(()=>{ let t=null; try{ t=document.querySelector('#b2').shadowRoot.querySelector('#w > .L.on .pb'); }catch(e9){} run9(t); },380); }
+    else { let t=document.activeElement; while(t&&t.shadowRoot&&t.shadowRoot.activeElement)t=t.shadowRoot.activeElement; run9(t&&t!==document.body&&t.getBoundingClientRect().width>60?t:null); }
+    return true; }
    active=opts;focus=document.activeElement;
    while(focus?.shadowRoot?.activeElement)focus=focus.shadowRoot.activeElement;
    show();return true;
