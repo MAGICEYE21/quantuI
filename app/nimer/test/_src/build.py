@@ -81,18 +81,25 @@ function winIn(o,r){ if(o.tpl==='live')return live9(o);""",1)
 # ---- live sources need to know which site embeds them: the page may say where it comes from
 rep('name="referrer" content="no-referrer"','name="referrer" content="strict-origin-when-cross-origin"',1)
 
-# ---- Face ID everywhere as in the flight approval (Roi, 20 Dec): in place, where the person pressed. A small glyph pulses twice, no dialog.
+# ---- Face ID, one way everywhere (Roi, 20 Dec, again at 21:35): as on the approval card. The row of actions gives its place to a small
+#      glyph and the words Face ID, in the middle of the row; no dialog. The Vault opens from its own button, never by itself.
 sub(r"function ask\(opts\)\{\s*if\(blocked\(\)\|\|document\.hidden\)return false;", """function ask(opts){ if(blocked()||document.hidden)return false;
-  if(opts&&opts.kind!=='app'){ active=opts; const n9=++ticket;
-    const run9=(t9)=>{ let r9=null; try{ if(t9&&t9.isConnected){ r9=t9.getBoundingClientRect(); if(r9.width<8||r9.height<8)r9=null; } }catch(e9){}
-      const f9=document.createElement('div'), cx9=r9?r9.left+r9.width/2:innerWidth/2, cy9=r9?r9.top+r9.height/2:innerHeight*0.6;
-      f9.style.cssText='position:fixed;z-index:2147483000;left:'+cx9+'px;top:'+cy9+'px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:10px;font:500 15px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;color:#18150F;pointer-events:none;white-space:nowrap;direction:ltr';
-      f9.innerHTML='<i style="display:block;flex:none;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px #18150F;box-sizing:border-box"><u style="display:block;width:8px;height:4px;margin:10px auto 0;border:2px solid #18150F;border-top:0;border-radius:0 0 6px 6px;box-sizing:content-box;text-decoration:none"></u></i><span>Face ID</span>';
-      document.body.appendChild(f9); let v9=null; if(t9&&r9){ v9=t9.style.visibility; t9.style.visibility='hidden'; }
-      try{ f9.querySelector('i').animate([{transform:'scale(1)'},{transform:'scale(.84)'}],{duration:550,iterations:2,direction:'alternate',easing:'ease-in-out'}); }catch(e9){}
-      setTimeout(()=>{ f9.remove(); if(t9&&v9!=null&&t9.isConnected)t9.style.visibility=v9; if(n9!==ticket||active!==opts)return; active=null; ticket++; if(opts.accept)opts.accept(); },1180); };
-    if(opts.kind==='vault'){ setTimeout(()=>{ let t=null; try{ t=document.querySelector('#b2').shadowRoot.querySelector('#w > .L.on .pb'); }catch(e9){} run9(t); },380); }
-    else { let t=null; const q9=window.QTAP9; if(q9&&Date.now()-q9.t<4000&&q9.el&&q9.el.isConnected)t=q9.el; if(!t){ t=document.activeElement; while(t&&t.shadowRoot&&t.shadowRoot.activeElement)t=t.shadowRoot.activeElement; if(t===document.body)t=null; } run9(t&&t.getBoundingClientRect().width>40?t:null); }
+  if(opts&&opts.kind!=='app'){
+    let t=null; const q9=window.QTAP9; if(q9&&Date.now()-q9.t<4000&&q9.el&&q9.el.isConnected)t=q9.el;
+    if(!t){ t=document.activeElement; while(t&&t.shadowRoot&&t.shadowRoot.activeElement)t=t.shadowRoot.activeElement; if(t===document.body)t=null; }
+    if(opts.key==='vault.open'&&!(t&&t.matches&&t.matches('.pb')))return false;
+    active=opts; const n9=++ticket;
+    let box=null; try{ box=t&&t.closest?t.closest('.td-act,.vop,.dga,.oxa,.qx-acts,.cbopts'):null; }catch(e9){}
+    if(!box&&t){ try{ const p9=t.parentElement, pr9=p9&&p9.getBoundingClientRect(); if(p9&&pr9.height<=88&&pr9.height>=28&&p9.children.length<=4)box=p9; }catch(e9){} }
+    if(!box&&t){ try{ if(t.getBoundingClientRect().width>40)box=t; }catch(e9){} }
+    let r9=null; try{ if(box&&box.isConnected){ r9=box.getBoundingClientRect(); if(r9.width<8||r9.height<8)r9=null; } }catch(e9){}
+    const big9=!!(r9&&r9.height>96);
+    const f9=document.createElement('div'), cx9=r9?r9.left+r9.width/2:innerWidth/2, cy9=r9?(big9?r9.bottom-34:r9.top+r9.height/2):innerHeight*0.6;
+    f9.style.cssText='position:fixed;z-index:2147483000;left:'+cx9+'px;top:'+cy9+'px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:10px;font:500 15px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;color:#18150F;pointer-events:none;white-space:nowrap;direction:ltr'+(big9?';height:41px;padding:0 20px;border-radius:32px;background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.9),0 5px 16px -6px rgba(50,69,94,.3)':'');
+    f9.innerHTML='<i style="display:block;flex:none;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px #18150F;box-sizing:border-box"><u style="display:block;width:8px;height:4px;margin:10px auto 0;border:2px solid #18150F;border-top:0;border-radius:0 0 6px 6px;box-sizing:content-box;text-decoration:none"></u></i><span>Face ID</span>';
+    document.body.appendChild(f9); let v9=null; if(box&&r9&&!big9){ v9=box.style.visibility; box.style.visibility='hidden'; }
+    try{ f9.querySelector('i').animate([{transform:'scale(1)'},{transform:'scale(.84)'}],{duration:550,iterations:2,direction:'alternate',easing:'ease-in-out'}); }catch(e9){}
+    setTimeout(()=>{ f9.remove(); if(box&&v9!=null&&box.isConnected)box.style.visibility=v9; if(n9!==ticket||active!==opts)return; active=null; ticket++; if(opts.accept)opts.accept(); },1180);
     return true; }""",1)
 
 
@@ -177,9 +184,9 @@ sub(r"function ownerField\(\)\{\s*var value=sset\(\)\.name\|\|sset\(\)\.call\|\|
 # the card form asks for the name on the card; sample cards carry the holder's name
 rep("T('Card name','שם הכרטיס')","T('Name on card','שם בעל הכרטיס')",1)
 rep("T('For example, Travel','למשל, נסיעות')","T('As printed on the card','כמו שמודפס על הכרטיס')",1)
-rep("['v1','Visa','Everyday card',0,'4417'],['v2','Mastercard','Travel',8,'0932']","['v1','Visa','DANI COHEN',0,'4417'],['v2','Mastercard','DANI COHEN',8,'0932']",1)
-rep(r"<u>Everyday card<\/u>", r"<u>DANI COHEN<\/u>")
-rep(r"<b>Mastercard<\/b><u>Travel<\/u>", r"<b>Mastercard<\/b><u>DANI COHEN<\/u>")
+rep("['v1','Visa','Everyday card',0,'4417'],['v2','Mastercard','Travel',8,'0932']","['v1','Visa','DANI LEVI',0,'4417'],['v2','Mastercard','DANI LEVI',8,'0932']",1)
+rep(r"<u>Everyday card<\/u>", r"<u>DANI LEVI<\/u>")
+rep(r"<b>Mastercard<\/b><u>Travel<\/u>", r"<b>Mastercard<\/b><u>DANI LEVI<\/u>")
 rep('"Everyday card, from your Vault": "כרטיס יומיומי, מהכספת שלך"','"Everyday card, from your Vault": "מהכספת שלך"')
 # WhatsApp and Instagram are open to everyone for now
 rep("if(t9!='adv'&&t9!='pro'){bdPlanInfo(o[0]);return;}","",1)
@@ -219,6 +226,31 @@ rep('"in 20 min": "בעוד 20 דק׳"','"in 20 min": "בעוד 20 דקות"')
 rep("הסטנדאפ ב09:00","פגישת הצוות ב09:00")
 rep("הבא: סטנדאפ, 09:00","הבא: פגישת צוות, 09:00")
 rep("לסטנדאפ צריך לצאת עד 08:35","לפגישת הצוות צריך לצאת עד 08:35")
+
+# ---- Roi, 20 Dec 21:35. One button everywhere, changed where the app itself defines it; one Face ID everywhere; the Vault opens
+#      from its own button; the names on the cards are the person's; files are chosen from the same small menu.
+SILVER9="background:linear-gradient(156deg,rgba(255,255,255,.9),rgba(255,255,255,.44) 56%,rgba(248,251,255,.7))!important;color:#19212C!important;box-shadow:inset 0 1px .6px #fff,inset 0 0 0 .6px rgba(255,255,255,.867),0 5px 16px -6px rgba(50,69,94,.26),0 1px 3px rgba(50,69,94,.055)!important"
+rep("var BTN='background:#14171C!important;color:#fff!important;box-shadow:none!important';","var BTN='"+SILVER9+"';",1)
+rep(".pb{margin-top:30px;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px 0 20px;border-radius:25px;background:#18150F;color:#F3F1EB;font-style:normal;font-size:16px;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+    ".pb{margin-top:30px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:41px;padding:0 24px;border-radius:32px;"+SILVER9+";-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);font-style:normal;font-size:15px;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}",1)
+rep(".cwl i{font-style:normal;flex:none;height:30px;padding:0 13px;border-radius:15px;display:grid;place-items:center;font-size:13px;font-weight:590;background:#14171C;color:#F4F2EC}",
+    ".cwl i{font-style:normal;flex:none;height:32px;padding:0 15px;border-radius:16px;display:grid;place-items:center;font-size:13.5px;font-weight:500;"+SILVER9+"}",1)
+# the Vault, locked: a card with a frame like the rest, and one button in its row of actions
+sub(r"""\+'<div class="vst lk" aria-hidden="true" style="height:226px"><div class="vsi"><div class="vc fr" style="--vf:var\(--pz\)"><i class="vcf"></i></div></div><i class="vfr"></i><i class="vlk2">'\+yg\('vt',1\.5\)\+'</i></div>'\s*\+'<div class="vop"><em class="pb" role="button" tabindex="0" data-v="open">'\+yg\('face',1\.6\)\+bxT\('Open with Face ID','פתיחה עם Face ID'\)\+'</em></div>';""",
+    """+'<div class="vlf9"><div class="vst lk" aria-hidden="true" style="height:226px"><div class="vsi"><div class="vc fr" style="--vf:var(--pz)"><i class="vcf"></i></div></div><i class="vfr"></i><i class="vlk2">'+yg('vt',1.5)+'</i></div>'
+      +'<div class="vop"><em class="pb" role="button" tabindex="0" data-v="open">'+bxT('Open','פתיחה')+'</em></div></div>';""",1)
+# the name printed on a card is the person's name
+rep("i?bxT('Travel','נסיעות'):bxT('Everyday','יומיומי')","'DANI LEVI'",1)
+# the month that ended can be shown on the plan page
+rep("function capacity8(p){return 1+(p.packs8||0)/5}","function capacity8(p){return 1+(p.packs8||0)/5}  window.QXPLAN=function(o){ var p=pln(); if(o===undefined){ var c={}; Object.keys(p).forEach(function(k){ c[k]=p[k]; }); return c; } Object.keys(p).forEach(function(k){ delete p[k]; }); Object.keys(o).forEach(function(k){ p[k]=o[k]; }); };",1)
+# files: the two sources sit in the small menu itself, so the sheet with the two large tiles is never needed
+sub(r"function sources\(\)\{\s*const el=pl\(lang\('Files','קבצים'\),","function sources(){ const s9=window.QSRC9;window.QSRC9=null;if(s9==='dev'){local('',cb);return}if(s9==='lib'){library();return}\n     const el=pl(lang('Files','קבצים'),",1)
+rep("""lang('From this device','בחירה מהמכשיר')+'</button>',sources);""","""lang('From this device','בחירה מהמכשיר')+'</button>',null);""",1)
+rep('"Electricity, October": "חשמל, אוקטובר"','"Electricity, October": "חשמל, אוקטובר", "Water, Sep–Oct": "מים, ספטמבר ואוקטובר"')
+
+# the profile: the name is plain text, and the note about the demo leaves the page
+rep("""return '<b dir="auto" style="font-weight:600">'+E(value)+'</b>';""","""return '<b dir="auto" style="font-weight:600;user-select:none;-webkit-user-select:none;cursor:default">'+E(value)+'</b>';""",1)
+sub(r"h\+=foot\(T\('Use sample details\. Edits last until the page reloads\.','[^']*'\)\)\+\s*group\(","h+=group(",1)
 
 # ---- first layer of copy (Hebrew and English)
 LINES=[("Your week in Bond’s calendar.","השבוע שלך ביומן של בונד.","Holds your week. Books, moves, and keeps time free.","מחזיק לך את השבוע. קובע, מזיז ושומר לך זמן פנוי."),

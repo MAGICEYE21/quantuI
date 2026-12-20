@@ -4,7 +4,7 @@
 (function(){
  'use strict';
  var MODE=window.QXM||'demo';
- var D=document,W=null,home=null,chip=null,timers=[],ivs=[],raf=0,G=null,TAP=false,BEEP=null;
+ var D=document,W=null,home=null,chip=null,timers=[],ivs=[],raf=0,G=null,TAP=false,BEEP=null,undo=[],LIMK=null;
  function $(s,p){ return (p||D).querySelector(s); }
  function el(t,c,h){ var e=D.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e; }
  function later(f,ms){ var t=setTimeout(f,ms); timers.push(t); return t; }
@@ -16,7 +16,7 @@
  function boot(){
   home=el('div',''); home.id='qx-home';
   home.innerHTML='<div class="qx-top"><h1>תוספות</h1><p>על האפליקציה עצמה. כפתור המשימות נמצא בהודעות, ליד החיפוש.</p></div><div class="qx-g"><ul class="qx-w">'
-   +[['open','פתיחה','המפץ, המנהרה, ובונד בקצה שלה'],['incall','בונד מתקשר','שיחה נכנסת, עם נושא בלבד'],['call','מסך ההתקשרות','בונד עגול, בלי מילים'],['out','מחוץ לאפליקציה','מסך הנעילה ומסך הבית'],['doc','מסמך פתוח','הקובץ עצמו, עמוד אחרי עמוד'],['net','אין רשת','שום דבר לא הולך לאיבוד'],['limit','החודש בתוכנית נגמר','הרגע בשיחה, והדרך לעמוד המנוי']]
+   +[['incall','בונד מתקשר','שיחה נכנסת, עם נושא בלבד'],['call','מסך ההתקשרות','בונד עגול, בלי מילים'],['out','מחוץ לאפליקציה','מסך הנעילה ומסך הבית'],['doc','מסמך פתוח','הקובץ עצמו, עמוד אחרי עמוד'],['net','אין רשת','שום דבר לא הולך לאיבוד'],['limit','החודש בתוכנית נגמר','הרגע בשיחה, והדרך לעמוד המנוי']]
      .map(function(r){ return '<li data-qx="'+r[0]+'">'+orb(26)+'<div><b>'+r[1]+'</b><span>'+r[2]+'</span></div><svg viewBox="0 0 8 14"><path d="M7 1 1 7l6 6"/></svg></li>'; }).join('')
    +'</ul></div><div class="qx-skip" role="button" data-qx="app">לאפליקציה</div>';
   W.appendChild(home);
@@ -24,7 +24,6 @@
   home.addEventListener('click',function(e){ var r=e.target.closest('[data-qx]'); if(r)show(r.getAttribute('data-qx')); });
   chip.addEventListener('click',goHome);
   if(MODE==='demo')home.classList.add('on'); else { chip.classList.add('on'); chip.textContent='מצבים'; var h1=$('h1',home),pp=$('.qx-top p',home); if(h1)h1.textContent='מצבים'; if(pp)pp.textContent='מה שאי אפשר להגיע אליו בנגיעה: שיחה נכנסת, מחוץ לאפליקציה, אין רשת.'; var sk=$('.qx-skip',home); if(sk)sk.textContent='חזרה לאפליקציה'; }
-  if(MODE==='empty')later(function(){ show('open'); },250);
   /* day, until the night is designed */
   var day=function(){ try{ if(window.parent&&window.parent.bondTheme)window.parent.bondTheme('day'); }catch(e){} }; day(); setTimeout(day,1200); setTimeout(day,3000);
   tasksBtn(); setInterval(tasksBtn,1500);
@@ -36,7 +35,7 @@
  function endCall(){ var c=$('.ccall'); if(c){ c.classList.remove('qx-in'); var e=$('.cc-end',c); if(e)e.click(); } }
  function unstyle(){ if(TAP){ D.documentElement.classList.remove('qtap9'); TAP=false; }
   ['.qhero','#footer','.vtopc','.qcap'].forEach(function(s){ var n=$(s); if(!n)return; ['opacity','translate','scale','transition'].forEach(function(p){ n.style.removeProperty(p); }); }); }
- function stop(){ timers.forEach(clearTimeout); timers=[]; ivs.forEach(clearInterval); ivs=[]; if(raf){ cancelAnimationFrame(raf); raf=0; }
+ function stop(){ planBack(); timers.forEach(clearTimeout); timers=[]; ivs.forEach(clearInterval); ivs=[]; if(raf){ cancelAnimationFrame(raf); raf=0; } undo.splice(0).forEach(function(f){ try{ f(); }catch(e){} });
   endCall(); [].forEach.call(D.querySelectorAll('.qx-tmp'),function(n){ n.remove(); }); unstyle(); }
  function goHome(){ stop(); home.classList.add('on'); chip.classList.remove('on'); }
  function show(k){ stop(); home.classList.remove('on'); chip.classList.add('on'); var f={open:sOpen,incall:sIn,call:sCall,out:sOut,doc:sDoc,net:sNet,limit:sLimit}[k]; if(f)f(); }
@@ -110,27 +109,35 @@
  function when(on,f){ var n=0; (function w(){ if(!!$('.ccall')===on){ later(f,80); return; } if(++n<60)later(w,50); })(); }
  function dial(f){ voiceTab(); later(function(){ var b=$('button[data-act=ccall]'); if(b)b.click(); when(true,f||function(){}); },260); }
  function sCall(){ dial(); }
- function sIn(){ dial(function(){ var c=$('.ccall'); if(!c)return; c.classList.add('qx-in');
+ function sIn(){ dial(function(){ var c=$('.ccall'); if(!c)return;
+   var ctl=$('.cc-ctl',c), sw=W.getBoundingClientRect(), k=(sw.width/W.offsetWidth)||1, cr=ctl?ctl.getBoundingClientRect():null, y=cr&&cr.height?Math.round((cr.top-sw.top)/k):623;
+   c.classList.add('qx-in');
    var top=$('.cc-top',c); if(top)top.appendChild(el('span','qx-tmp qx-sub','מתקשר אליך'));
    c.appendChild(el('div','qx-tmp qx-why','<span class="qx-glass">מנויים</span>'));
-   var end=$('.cc-end',c),dialB=$('button[data-act=ccall]');
-   var row=el('div','qx-tmp qx-ans','<div class="qb qx-yes" role="button" aria-label="לענות">'+(dialB?dialB.innerHTML:'')+'<em>לענות</em></div><div class="qb qx-no" role="button" aria-label="לא עכשיו">'+(end?end.innerHTML:'')+'<em>לא עכשיו</em></div>');
-   c.appendChild(row); $('.qx-no',row).addEventListener('click',goHome);
+   var PH='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+   var row=el('div','qx-tmp qx-ans','<button type="button" class="cc-b qx-yes" aria-label="לענות">'+PH+'<em>לענות</em></button><button type="button" class="cc-b qx-no" aria-label="לא עכשיו">'+PH+'<em>לא עכשיו</em></button>');
+   row.style.top=y+'px'; c.appendChild(row);
+   $('.qx-no',row).addEventListener('click',goHome);
    $('.qx-yes',row).addEventListener('click',function(){ [].forEach.call(c.querySelectorAll('.qx-tmp'),function(n){ n.remove(); }); endCall(); when(false,function(){ var b=$('button[data-act=ccall]'); if(b)b.click(); }); }); }); }
 
  /* ═════ 3 · Bond outside the app. On the Lock Screen: a small white Bond among the widgets under the clock, always there;
     the beeper, as it is drawn in Settings, as a Live Activity at the bottom; and a card of ours when something waits for a yes. ═════ */
- function card(title,when,text,acts){ return '<div class="qx-n"><div class="qx-pl"><div class="qx-r">'+orb(34)+'<div class="qx-nb"><div class="qx-nh"><b>'+title+'</b><i>'+when+'</i></div><div class="qx-nt">'+text+'</div></div></div>'+(acts?'<div class="qx-act"><s class="k">'+acts[0]+'</s><s>'+acts[1]+'</s></div>':'')+'</div></div>'; }
+ function card(text,acts){ return '<div class="qx-n"><div class="qx-pl"><div class="qx-r">'+orb(32)+'<div class="qx-nb"><div class="qx-nh"><b>בונד</b><i>עכשיו</i></div><div class="qx-nt">'+text+'</div></div></div></div>'+(acts?'<div class="qx-acts"><span class="qx-sv" role="button">'+acts[0]+'</span><span class="qx-later" role="button">'+acts[1]+'</span></div>':'')+'</div>'; }
  function sOut(){ var o=el('div','qx-tmp qx-out lk'),tiles='',i; for(i=0;i<16;i++)tiles+=i===5?'<div class="qx-t me">'+orb(46)+'</div>':'<div class="qx-t"></div>';
   o.innerHTML='<div class="qx-pane qx-lock on"><div class="qx-date">יום ראשון, 20 בדצמבר</div><div class="qx-time">9:41</div>'
-   +'<div class="qx-wg"><div class="qx-wc">'+orb(40)+'</div><div class="qx-wr"><b>בונד</b><span>שניים מחכים לאישור שלך</span></div></div>'
-   +'<div class="qx-stack">'+card('בונד','עכשיו','שני מנויים לא נפתחו מאז אוגוסט. לבטל את שניהם?',['לבטל את שניהם','לא עכשיו'])+'</div>'
+   +'<div class="qx-wg"><div class="qx-wc">'+orb(40)+'</div><div class="qx-wr"><b>בונד</b><span>אחד מחכה לאישור שלך</span></div></div>'
+   +'<div class="qx-stack">'+card('שני מנויים לא נפתחו מאז אוגוסט. לבטל את שניהם?',['לבטל את שניהם','לא עכשיו'])+'</div>'
    +'<div class="qx-beep"></div></div>'
    +'<div class="qx-pane qx-hs"><div class="qx-grid">'+tiles+'</div><div class="qx-dock"><div class="qx-t"></div><div class="qx-t"></div><div class="qx-t"></div><div class="qx-t"></div></div>'
    +'<div class="qx-ban"><div class="qx-ios"><div class="qx-ic">'+orb(30)+'</div><div class="qx-ib"><div class="qx-ih"><b>בונד</b><i>עכשיו</i></div><p>הטיסה לאתונה ירדה ל־412 ₪. מחכה לאישור שלך.</p></div></div></div></div>'
    +'<div class="qx-seg qx-glass"><i class="on" data-p="lock">מסך נעילה</i><i data-p="hs">מסך הבית</i><i data-p="x">סגירה</i></div>';
   W.appendChild(o); chip.classList.remove('on'); requestAnimationFrame(function(){ o.classList.add('on'); });
   later(function(){ var b=$('.qx-n',o); if(b)b.classList.add('in'); },600);
+  o.addEventListener('click',function(e){ var a=e.target.closest('.qx-n .qx-sv,.qx-n .qx-later'); if(!a)return; var n=a.closest('.qx-n'), acts=$('.qx-acts',n);
+   if(a.classList.contains('qx-later')){ n.classList.remove('in'); return; }
+   acts.innerHTML='<span class="qx-fid"><i><u></u></i><span>Face ID</span></span>';
+   try{ $('.qx-fid i',acts).animate([{transform:'scale(1)'},{transform:'scale(.84)'}],{duration:550,iterations:2,direction:'alternate',easing:'ease-in-out'}); }catch(x){}
+   later(function(){ acts.remove(); var t=$('.qx-nt',n); if(t)t.textContent='ביטלתי את שניהם.'; var w=$('.qx-wr span',o); if(w)w.textContent='הכול מטופל'; },1180); });
   $('.qx-seg',o).addEventListener('click',function(e){ var b=e.target.closest('[data-p]'); if(!b)return; if(b.getAttribute('data-p')==='x'){ goHome(); return; } var hs=b.getAttribute('data-p')==='hs';
    [].forEach.call(b.parentNode.children,function(x){ x.classList.toggle('on',x===b); });
    $('.qx-lock',o).classList.toggle('on',!hs); $('.qx-hs',o).classList.toggle('on',hs); o.classList.toggle('lk',!hs);
@@ -160,11 +167,11 @@
   function cl(a,b){ var h='',i; for(i=a;i<b;i++)h+='<h4>'+(i+1)+'. '+C[i][0]+'</h4><p>'+C[i][1]+'</p>'; return h; }
   var pages=['<h3>הסכם שכירות בלתי מוגנת</h3><p class="c">שנערך ונחתם בתל אביב ביום 2 בינואר 2026</p><p><b>בין:</b> יעקב שטרן, ת״ז ‎•••‎, להלן ״המשכיר״<br><b>לבין:</b> דני לוי, ת״ז ‎•••‎, להלן ״השוכר״</p>'+cl(0,3),cl(3,6),cl(6,9),
    '<h4>10. חתימות</h4><p>ולראיה באו הצדדים על החתום:</p><div class="sg"><div><svg viewBox="0 0 120 40"><path d="M6 28c10-18 16-20 20-8s8 6 14-4 10-8 14 2 12 10 22-6 14-6 20 8 12 2 18-2"/></svg><span>המשכיר</span></div><div><svg viewBox="0 0 120 40"><path d="M8 24c8-14 18-18 22-6s-6 16 4 10 12-20 20-10 6 12 16 4 14-12 20-2 10 6 20-2"/></svg><span>השוכר</span></div></div>'];
-  var d=el('div','qx-tmp qx-pdf'); d.innerHTML='<div class="qx-ph"><b>חוזה שכירות</b><span>קובץ · 4 עמודים · תיקיית בית</span></div><div class="qx-sc">'+pages.map(function(p,i){ return '<div class="qx-pg">'+p+'<i>'+(i+1)+'</i></div>'; }).join('')+'</div>'
-   +'<div class="qx-pn qx-glass">1 / 4</div>'
+  var d=el('div','qx-tmp qx-pdf'); d.innerHTML='<div class="qx-ph"><b>חוזה שכירות</b><span>קובץ · 4 עמודים · תיקיית בית</span></div>'
+   +'<div class="qx-dfr"><div class="qx-sc">'+pages.map(function(p,i){ return '<div class="qx-pg">'+p+'<i>'+(i+1)+'</i></div>'; }).join('')+'</div><div class="qx-pn">1 / 4</div></div>'
    +'<div class="qx-bar qx-glass"><div class="ask">'+orb(24)+'<span>לשאול את בונד על המסמך</span></div><b aria-label="שיתוף"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11.5v7.5h12v-7.5"/></svg></b><b aria-label="עוד"><svg viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.6"/></svg></b></div>';
   W.appendChild(d); requestAnimationFrame(function(){ d.classList.add('on'); });
-  var sc=$('.qx-sc',d),pn=$('.qx-pn',d); var fr=el('div','qx-dfr'); while(sc.firstChild)fr.appendChild(sc.firstChild); sc.appendChild(fr); sc.addEventListener('scroll',function(){ var ps=sc.querySelectorAll('.qx-pg'),mid=sc.scrollTop+sc.clientHeight*.4,n=1; [].forEach.call(ps,function(p,i){ if(p.offsetTop<=mid)n=i+1; }); pn.textContent=n+' / '+ps.length; }); }
+  var sc=$('.qx-sc',d),pn=$('.qx-pn',d); sc.addEventListener('scroll',function(){ var ps=sc.querySelectorAll('.qx-pg'),mid=sc.scrollTop+sc.clientHeight*.4,n=1; [].forEach.call(ps,function(p,i){ if(p.offsetTop<=mid)n=i+1; }); pn.textContent=n+' / '+ps.length; }); }
 
  /* ═════ 5 · Tasks, beside Search in Messages. It opens the Tasks window the app already has, and adds the one group
     that was missing there: what Bond does again and again. ═════ */
@@ -179,7 +186,7 @@
     var row=function(x){ return '<li><div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'+(x[2]?'<em class="qx-st'+(x[3]?' '+x[3]:'')+'">'+x[2]+'</em>':'')+'</li>'; };
     var list=function(rows){ return '<ul class="qx-w">'+rows.map(row).join('')+'</ul>'; };
     var grp=function(n,inner){ return '<p class="qx-gl">'+n+'</p><div class="qx-g">'+inner+'</div>'; };
-    var head='<div class="qx-bk qx-glass" role="button" aria-label="חזרה"><svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg></div><div class="qx-top"><h1>משימות</h1></div>';
+    var head='<div class="qx-bk" role="button" aria-label="חזרה"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></div><div class="qx-top"><h1>משימות</h1></div>';
     if(empty){ t.innerHTML=head+'<p class="qx-none">עוד אין משימות. כל מה שתבקש מבונד יופיע כאן.</p>'; }
     else {
       var need=window.QXFL?'':grp('מחכה לך','<div class="qx-w qx-need"><div class="qx-nr"><b>הטיסה לאתונה</b><span>חמישי 06:40 · ₪412</span></div><div class="qx-acts"><span class="qx-sv" role="button" data-qa="ok">לאשר</span><span class="qx-later" role="button" data-qa="no">לא עכשיו</span></div></div>');
@@ -200,39 +207,43 @@
       try{ $('.qx-fid i',acts).animate([{transform:'scale(1)'},{transform:'scale(.84)'}],{duration:550,iterations:2,direction:'alternate',easing:'ease-in-out'}); }catch(x){}
       setTimeout(function(){ window.QXFL=1; t.remove(); tasks(); tasksBtn(); },1180); }); }
 
-  /* no network: nothing is lost. One capsule, one line from Bond. */
- function sNet(){ voiceTab(); if(!D.documentElement.classList.contains('qtap9')){ D.documentElement.classList.add('qtap9'); TAP=true; }
-  later(function(){ G=geo(); var cap=$('.qcap'); if(cap)cap.style.opacity='0';
-   var p=el('div','qx-tmp qx-net qx-glass','<i></i><span>אין רשת</span>'); W.appendChild(p); requestAnimationFrame(function(){ p.classList.add('on'); });
-   var line=function(t){ say(t,1); var l=$('.qx-line',W); if(l)l.classList.add('he'); };
-   line('אין לי רשת כרגע. מה שתגיד לי יחכה, וייצא כשאחזור.');
+  /* no network: this is Bond's place. He stands still, without his colour, and the line under him says it. A touch brings the network back. */
+ function sNet(){ voiceTab();
+  later(function(){ var hero=$('.qhero'), fq=hero&&$('.fq',hero), live=fq&&$('canvas',fq), cap=$('.qcap'), H=D.documentElement; if(!fq||!live)return;
+   G=geo(); if(cap)cap.style.opacity='0'; fq.classList.remove('coff');
+   H.classList.add('qxnet'); fq.classList.add('qx-offl');
+   var still=null, back=function(){ if(still){ still.remove(); still=null; } live.style.visibility=''; fq.classList.remove('qx-offl'); H.classList.remove('qxnet'); if(cap)cap.style.opacity=''; };
+   undo.push(back);
+   later(function(){ try{ still=D.createElement('canvas'); still.className='qx-still'; still.width=live.width; still.height=live.height; still.getContext('2d').drawImage(live,0,0); fq.appendChild(still); live.style.visibility='hidden'; }catch(e){ still=null; } },950);
    var hit=el('div','qx-tmp qx-hit'); hit.style.cssText='left:'+(G.cx-G.d/2)+'px;top:'+(G.cy-G.d/2)+'px;width:'+G.d+'px;height:'+G.d+'px'; W.appendChild(hit);
-   var back=function(){ if(hit.parentNode)hit.remove(); p.classList.add('ok'); $('span',p).textContent='הרשת חזרה'; line('חזרתי. ממשיך מאיפה שעצרנו.'); later(function(){ p.classList.remove('on'); },2600); later(function(){ line(''); },5600); };
-   var t=later(back,9000);
-   hit.addEventListener('click',function(){ hit.remove(); clearTimeout(t); line('שמרתי. זה יוצא ברגע שהרשת חוזרת.'); later(back,4200); });
+   hit.addEventListener('click',function(){ hit.remove(); back(); });
   },320); }
 
- /* the month's use is done: Bond says it in the conversation, the way he raises anything else */
+ /* the month's use is done: Bond says it in the conversation, and the plan page shows it. What "ended" means is still to be decided */
  function sLimit(){ var tb=$('.cnav .qseg[data-m="text"]'); if(tb&&!tb.classList.contains('on'))tb.click();
-  later(function(){ var log=$('.chatlog'); if(!log)return;
-   var put=function(n){ log.appendChild(n); try{ n.scrollIntoView({block:'end',behavior:'smooth'}); }catch(e){} return n; };
-   var bond=function(txt,opts){ return put(el('div','cmr qrtl qx-tmp','<span class="cmo">'+orb(24)+'</span><div class="cb q">'+txt+(opts?'<div class="cbopts">'+opts.map(function(o){ return '<button type="button" data-qxl="'+o[0]+'">'+o[1]+'</button>'; }).join('')+'</div>':'')+'</div>')); };
-   var me=function(txt){ var u=el('div','cb a qrtl qx-tmp'); u.textContent=txt; return put(u); };
-   var m=bond('החודש בתוכנית נגמר. מה שכבר רץ מסתיים כרגיל. משימות חדשות יחכו ל־1 בינואר, או שנוסיף מקום במנוי.',[['room','לראות את המנוי'],['wait','לחכות ל־1 בינואר']]);
-   m.addEventListener('click',function(e){ var b=e.target.closest('[data-qxl]'); if(!b)return; e.preventDefault(); e.stopPropagation(); var k=b.getAttribute('data-qxl'),o=$('.cbopts',m); me(b.textContent); if(o)o.remove();
-    if(k==='wait'){ later(function(){ bond('סגור. מה שרץ ממשיך, ואזכיר לך ב־1 בינואר.'); },700); return; }
-    later(function(){ var tab=$('.cnav .qseg.cpro-b')||D.querySelectorAll('.cnav .qseg')[2]; if(tab)tab.click();
-     later(function(){ try{ window.bdPrefs('settings'); }catch(x){} later(function(){ try{ var r=$('#b2').shadowRoot.querySelector('#st li[data-si=plan]'); if(r)r.click(); }catch(x){} },700); },900); },600);
-   },true);
+  later(function(){ var log=null; [].forEach.call(D.querySelectorAll('.chatlog'),function(l){ if(l.getBoundingClientRect().height>40)log=l; }); if(!log)return;
+   var m=el('div','cmr qrtl qx-tmp qx-chat','<span class="cmo">'+orb(24)+'</span><div class="cb q">החודש בתוכנית נגמר. מה שכבר רץ מסתיים כרגיל.<div class="qx-acts qx-lim"><span class="qx-sv" role="button">לראות את המנוי</span></div></div>');
+   var put=function(){ var lg=null; [].forEach.call(D.querySelectorAll('.chatlog'),function(l){ if(l.getBoundingClientRect().height>40)lg=l; }); if(!lg)return; if(m.parentNode===lg&&!m.nextElementSibling)return; lg.appendChild(m); try{ var bd=$('#c2body'); if(bd)bd.scrollTop=bd.scrollHeight; m.scrollIntoView({block:'end'}); }catch(e){} };
+   put(); ivs.push(setInterval(put,250)); /* the conversation redraws itself while it plays: Bond's line stays the last one */
+   $('.qx-sv',m).addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
+    try{ if(window.QXPLAN&&!LIMK){ LIMK={keep:window.QXPLAN(),seen:false}; window.QXPLAN({tier:'bond',use:1,seenEnd:1}); } }catch(x){}
+    var tab=$('.cnav .qseg.cpro-b')||D.querySelectorAll('.cnav .qseg')[2]; if(tab)tab.click();
+    later(function(){ try{ window.bdPrefs('settings'); }catch(x){} later(function(){ try{ var r=$('#b2').shadowRoot.querySelector('#st li[data-si=plan]'); if(r)r.click(); }catch(x){} },700); },900); });
   },900); }
-/* qx-chip-watch: the modes button shows only on the Voice screen or while one of its scenes is open; the payment ceiling field grows with its number */
-  setInterval(function(){ try{ if(MODE!=='demo'&&chip){ var sc=!!D.querySelector('.qx-tmp:not(.qx-tasks)')&&!D.querySelector('.qx-tasks'), e=D.elementFromPoint(innerWidth/2,innerHeight*0.42), v=!!(e&&e.closest&&e.closest('.qhero')); chip.style.display=(sc||v||home.classList.contains('on'))?'':'none'; }
-    [].forEach.call(D.querySelectorAll('#td .td-b.ok'),function(n){ if(n.__sv)return; n.__sv=1; var z=n.style; z.setProperty('background','linear-gradient(156deg,rgba(255,255,255,.9),rgba(255,255,255,.44) 56%,rgba(248,251,255,.7))','important'); z.setProperty('color','rgb(25,33,44)','important'); z.setProperty('box-shadow','inset 0 1px .6px #fff,inset 0 0 0 .6px rgba(255,255,255,.867),0 5px 16px -6px rgba(50,69,94,.26),0 1px 3px rgba(50,69,94,.055)','important'); z.setProperty('border-radius','32px','important'); });
-    [].forEach.call(D.querySelectorAll('.cwl i'),function(n){ if(n.__sv)return; var k=getComputedStyle(n).backgroundColor.match(/[\d.]+/g); if(k&&k.length>=3&&(+k[0]+ +k[1]+ +k[2])/3<70&&(k[3]===undefined||+k[3]>.5)&&n.textContent.trim()){ n.__sv=1; n.classList.add('qx-svs'); } });
-    var b9=D.getElementById('b2'), sr=b9&&b9.shadowRoot; if(sr)[].forEach.call(sr.querySelectorAll('[data-vcapi]'),function(n){ n.style.width=(String(n.value||'').length+0.5)+'ch'; }); }catch(x){} },400);
+ function planBack(){ if(!LIMK)return; try{ window.QXPLAN(LIMK.keep); }catch(x){} LIMK=null; }
+/* qx-chip-watch: the modes button shows only on the Voice screen or while one of its scenes is open, never over a call; the payment ceiling field grows with its number; the plan returns to what it was once its page is left; files are chosen from the small menu itself */
+  function menu9(){ try{ if(window.QFCX)return; var m=D.getElementById('bcm'); if(!m)return; var d=m.querySelector('button[data-at="doc"]:not([data-src9])'); if(!d)return;
+    d.setAttribute('data-src9','lib'); var sp=d.querySelector('span'); if(sp){ sp.removeAttribute('data-he'); sp.textContent='המסמכים של בונד'; }
+    var n=d.cloneNode(true); n.setAttribute('data-src9','dev'); var ic=n.querySelector('i'); if(ic){ ic.className='fc-file'; ic.style.setProperty('--c','#5142AD'); ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.5" width="10" height="17" rx="2.6"></rect><path d="M10.8 17.4h2.4"></path></svg>'; } var ns=n.querySelector('span'); if(ns)ns.textContent='קבצים מהמכשיר';
+    d.parentNode.insertBefore(n,d); }catch(x){} }
+  window.addEventListener('click',function(e){ try{ if(e.target&&e.target.closest&&e.target.closest('.qplus'))setTimeout(menu9,0); }catch(x){} },true);
+  setInterval(function(){ try{ menu9();
+    if(MODE!=='demo'&&chip){ var sc=!!D.querySelector('.qx-tmp:not(.qx-tasks):not(.qx-chat)')&&!D.querySelector('.qx-tasks'), e=D.elementFromPoint(innerWidth/2,innerHeight*0.42), v=!!(e&&e.closest&&e.closest('.qhero')), call=!!D.querySelector('.ccall'); chip.style.display=(!call&&(sc||v||home.classList.contains('on')))?'':'none'; }
+    var b9=D.getElementById('b2'), sr=b9&&b9.shadowRoot; if(sr)[].forEach.call(sr.querySelectorAll('[data-vcapi]'),function(n){ n.style.width=(String(n.value||'').length+0.5)+'ch'; });
+    if(LIMK){ var on=!!(sr&&sr.querySelector('#pl.on')); if(on)LIMK.seen=true; else if(LIMK.seen)planBack(); } }catch(x){} },400);
 /* qx-tap-watch: remember the control that was touched (the iPhone gives no focus to a tapped button), keep the page from sliding when a field takes focus, soften what scrolls under the clock, and a few fixes inside the Bond pages */
-  D.addEventListener('pointerdown',function(e){ try{ var p=e.composedPath?e.composedPath():[e.target]; for(var i=0;i<p.length&&i<9;i++){ var n=p[i]; if(n&&n.nodeType===1&&n.matches&&n.matches('button,[role="button"],[role="switch"],.pb,[data-bdp],[data-dg],[data-pl],[data-b],li[tabindex]')){ window.QTAP9={el:n,t:Date.now()}; break; } } }catch(x){} },true);
+  D.addEventListener('pointerdown',function(e){ try{ var s9=e.target&&e.target.closest&&e.target.closest('#bcm [data-src9]'); window.QSRC9=s9?s9.getAttribute('data-src9'):null; }catch(x){} try{ var p=e.composedPath?e.composedPath():[e.target]; for(var i=0;i<p.length&&i<9;i++){ var n=p[i]; if(n&&n.nodeType===1&&n.matches&&n.matches('button,[role="button"],[role="switch"],.pb,[data-bdp],[data-dg],[data-pl],[data-b],li[tabindex]')){ window.QTAP9={el:n,t:Date.now()}; break; } } }catch(x){} },true);
   try{ var pd=window.parent.document, pr=pd.createElement('div'); pr.style.cssText='position:fixed;top:0;left:0;height:0;padding-top:env(safe-area-inset-top)'; pd.body.appendChild(pr); var sat=parseFloat(window.parent.getComputedStyle(pr).paddingTop)||0; pr.remove();
     if(sat>20){ var mk=D.createElement('div'); mk.id='qx-sb'; mk.style.cssText='position:fixed;top:0;left:0;right:0;height:'+sat+'px;z-index:2147480000;pointer-events:none;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)'; D.body.appendChild(mk); } }catch(x){}
-  setInterval(function(){ try{ var b8=D.getElementById('b2'), s8=b8&&b8.shadowRoot; if(s8&&!s8.getElementById('qx-sr')){ var st=D.createElement('style'); st.id='qx-sr'; st.textContent='.times4 input[type=time]{min-width:122px!important;width:122px!important;max-width:none!important;text-align:center!important;justify-content:center;box-sizing:border-box}.times4 input::-webkit-date-and-time-value{text-align:center;min-width:0;margin:0 auto}.x-sh:has(.plx){margin-bottom:20px}#pl::after{content:"";display:block;height:120px}'; s8.appendChild(st); } }catch(x){} },700);
+  setInterval(function(){ try{ var b8=D.getElementById('b2'), s8=b8&&b8.shadowRoot; if(s8&&!s8.getElementById('qx-sr')){ var st=D.createElement('style'); st.id='qx-sr'; st.textContent='.times4 input[type=time]{min-width:122px!important;width:122px!important;max-width:none!important;text-align:center!important;justify-content:center;box-sizing:border-box}.times4 input::-webkit-date-and-time-value{text-align:center;min-width:0;margin:0 auto}.x-sh:has(.plx){margin-bottom:20px}#pl::after{content:"";display:block;height:120px}.vlf9{margin-top:22px;border-radius:32px;padding:8px;background:rgba(84,92,106,.28);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.72),inset 0 0 0 1px rgba(255,255,255,.32),0 1px 2px rgba(20,30,50,.05),0 16px 36px -24px rgba(20,30,50,.3)}.vlf9 .vst.lk{margin:0!important;border-radius:24px;overflow:hidden}.vlf9 .vfr{left:0!important;right:0!important;top:0!important;bottom:0!important;border-radius:24px!important}.vlf9 .vop{display:flex;justify-content:flex-start;align-items:center;padding:10px 6px 2px;min-height:41px}.vlf9 .vop .pb{margin-top:0}#vt .vf-modal .vcb9 .pri,#vt #vs2 .vcb9 em.pri{background:linear-gradient(156deg,rgba(255,255,255,.9),rgba(255,255,255,.44) 56%,rgba(248,251,255,.7))!important;color:#19212C!important;box-shadow:inset 0 1px .6px #fff,inset 0 0 0 .6px rgba(255,255,255,.867),0 5px 16px -6px rgba(50,69,94,.26),0 1px 3px rgba(50,69,94,.055)!important}#vt .vf-modal [data-vdo=cancel]{background:none!important;box-shadow:none!important;color:rgba(24,21,15,.62)!important}'; s8.appendChild(st); } }catch(x){} },700);
 })();
