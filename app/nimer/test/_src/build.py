@@ -291,6 +291,9 @@ if MODE=='empty':
     rep("if(s.length>1)h+='<div class=\"part\"><div class=\"bond\">","if(s.length>1&&!(window.QE9&&QE9.off(d.k)))h+='<div class=\"part\"><div class=\"bond\">",1)
     rep("const goals=[","const goals=window.QE9G=[",1)
     sub(r"window\.render=function\(keep\)\{\s*if\(S\.scr==='lens'\)return;","window.render=function(keep){ if(window.QE9G&&!window.QE9Gd){window.QE9Gd=1;window.QE9G.length=0} if(S.scr==='lens')return;",1)
+# ---- Roi, 21 Dec 01:08: circles of one kind share one shape. Yoga had the days of the week; Pilates and training now have them too
+rep('"when": "Fri 08:30", "act": "Confirm",','"when": "Fri 08:30", "act": "Confirm", "week": [0, 0, 0, 0, 0, 2, 0],',1)
+rep('"when": "Sun 06:30", "act": "Move",','"when": "Sun 06:30", "act": "Move", "week": [2, 0, 0, 0, 0, 0, 0],',1)
 # ---- Roi, 20 Dec 23:26: a number where everything is connected; the ceiling line without commas and a full stop; one silver button inside the cards too
 if MODE!='empty':
     rep("const duration=LANG==='he'?'טרם נמדד':'Not measured yet';","const duration=LANG==='he'?'3 שעות ו־40 דקות':'3 h 40 min';",1)
