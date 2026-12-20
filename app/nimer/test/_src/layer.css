@@ -136,3 +136,21 @@
 
 #tc-lens.qx-pair>.tc-icon{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;position:relative;z-index:1}
 #qx-tk{z-index:1}
+
+/* one silver button everywhere, the same as the buy button in Messages */
+.qx-sv,html:root body #td .td-b.ok,.qx-svs{background:linear-gradient(156deg,rgba(255,255,255,.9),rgba(255,255,255,.44) 56%,rgba(248,251,255,.7))!important;color:rgb(25,33,44)!important;box-shadow:inset 0 1px .6px #fff,inset 0 0 0 .6px rgba(255,255,255,.867),0 5px 16px -6px rgba(50,69,94,.26),0 1px 3px rgba(50,69,94,.055)!important;-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);border:0!important}
+.qx-sv,html:root body #td .td-b.ok{display:inline-flex;align-items:center;justify-content:center;height:41px!important;padding:0 24px!important;border-radius:32px!important;font-size:15px!important;font-weight:500!important;font-style:normal;cursor:pointer}
+.qx-later{display:inline-flex;align-items:center;height:40px;padding:0 14px;font-size:15px;color:rgba(24,21,15,.62);cursor:pointer}
+.qx-w.qx-need{padding:15px 16px 14px}
+.qx-nr b{display:block;font-size:16.5px;font-weight:500;letter-spacing:-.01em}.qx-nr span{display:block;margin-top:2px;font-size:13px;color:rgba(24,21,15,.52)}
+.qx-acts{display:flex;align-items:center;gap:6px;margin-top:13px;min-height:41px}
+.qx-fid{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:15px;font-weight:500;color:#18150F;direction:ltr}
+.qx-fid i{display:block;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px #18150F;box-sizing:border-box}
+.qx-fid u{display:block;width:8px;height:4px;margin:10px auto 0;border:2px solid #18150F;border-top:0;border-radius:0 0 6px 6px;box-sizing:content-box;text-decoration:none}
+.qx-w li em.qx-st{flex:none;font-style:normal;font-size:12px;font-weight:500;color:rgba(24,21,15,.55);padding:4px 10px;border-radius:999px;background:rgba(24,21,15,.055)}
+.qx-w li em.qx-st.go{color:#1E6FB8;background:rgba(46,139,223,.12)}
+.qx-tasks .qx-all svg{transform:rotate(180deg);transition:transform .25s ease}.qx-tasks .qx-all.open svg{transform:rotate(90deg)}
+.qx-hist{padding:0 0 4px}.qx-hd{margin:14px 14px 6px;font-size:12.5px;color:rgba(24,21,15,.5)}
+.qx-hist .qx-w{background:rgba(255,255,255,.62);box-shadow:none;margin:0 0 4px}
+.qx-none{margin:44px 10px;font-size:16px;line-height:1.45;color:rgba(24,21,15,.6)}
+#qx-tk .qx-dot{position:absolute;top:9px;inset-inline-end:9px;width:7px;height:7px;border-radius:50%;background:#2E8BDF;box-shadow:0 0 0 2px rgba(255,255,255,.92)}

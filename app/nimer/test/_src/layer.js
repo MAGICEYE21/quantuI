@@ -168,24 +168,39 @@
 
  /* ═════ 5 · Tasks, beside Search in Messages. It opens the Tasks window the app already has, and adds the one group
     that was missing there: what Bond does again and again. ═════ */
- function tasksBtn(){ var lens=$('#tc-lens'),sb=lens&&$('.tc-icon',lens); if(lens){ var open=lens.getBoundingClientRect().width>120, tk=$('#qx-tk'); lens.classList.toggle('qx-pair',!!tk&&!open); if(tk){ tk.style.display=open?'none':''; tk.style.left='48px';
+ function tasksBtn(){ var lens=$('#tc-lens'),sb=lens&&$('.tc-icon',lens); var dt9=$('#qx-tk .qx-dot'); if(dt9)dt9.style.display=(window.QXFL||MODE==='empty')?'none':''; if(lens){ var open=lens.getBoundingClientRect().width>120, tk=$('#qx-tk'); lens.classList.toggle('qx-pair',!!tk&&!open); if(tk){ tk.style.display=open?'none':''; tk.style.left='48px';
     var bg=$('#qx-pbg',lens); if(!bg){ bg=el('i',''); bg.id='qx-pbg'; bg.style.cssText='position:absolute;top:0;left:0;width:92px;height:42px;border-radius:21px;pointer-events:none;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.65),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.45),inset 0 -12px 16px -14px rgba(24,21,15,.1),0 8px 18px -12px rgba(20,30,50,.35)'; bg.innerHTML='<u style="position:absolute;top:11px;left:46px;width:.5px;height:20px;background:rgba(24,21,15,.18)"></u>'; lens.insertBefore(bg,lens.firstChild); }
     bg.style.display=open?'none':''; } } if(!sb||$('#qx-tk'))return; if(getComputedStyle(lens).position==='static')lens.style.position='relative';
   var b=D.createElement('button'); b.type='button'; b.id='qx-tk'; b.className='tc-icon'; b.setAttribute('aria-label','משימות');
-  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 7H19M10.5 12H19M10.5 17H19"/><path d="m4.6 7 1.3 1.3L8 6.2M4.6 12l1.3 1.3L8 11.2"/><circle cx="6.2" cy="17" r="1.2"/></svg>';
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 7H19M10.5 12H19M10.5 17H19"/><path d="m4.6 7 1.3 1.3L8 6.2M4.6 12l1.3 1.3L8 11.2"/><circle cx="6.2" cy="17" r="1.2"/></svg><i class="qx-dot"></i>';
   b.style.position='absolute'; b.style.top='0px'; b.style.left='50px'; lens.appendChild(b);
   b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); tasks(); }); }
- function tasks(){ if($('.qx-tasks'))return; var t=el('div','qx-tmp qx-tasks'),row=function(x){ return '<li>'+(x[3]||'')+'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'+(x[2]?'<em'+(x[4]?' class="k"':'')+'>'+x[2]+'</em>':'')+'</li>'; },grp=function(n,rows){ return '<p class="qx-gl">'+n+'</p><div class="qx-g"><ul class="qx-w">'+rows.map(row).join('')+'</ul></div>'; };
-  t.innerHTML='<div class="qx-bk qx-glass" role="button" aria-label="חזרה"><svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg></div><div class="qx-top"><h1>משימות</h1></div>'
-   +grp('מחכה לך',[['אישור הטיסה לאתונה','חמישי, 06:40 · 412 ₪','לאשר','',1]])
-   +grp('עובד עכשיו',[['מזמין את הטיסה לאתונה','שלב 2 מתוך 5','',orb(26,'think')]])
-   +grp('חוזרות',[['קניות שבועיות','כל חמישי, 17:00 · עד 600 ₪','הבא: חמישי'],['בריף בוקר','ראשון עד חמישי, 07:30','הבא: מחר'],['מחיר הטיסה לליסבון','כל יום, עד שיירד מ־1,000 ₪','הבא: הלילה']])
-   +'<div class="qx-skip" role="button">כל מה שבונד עשה</div>';
-  W.appendChild(t); requestAnimationFrame(function(){ t.classList.add('on'); });
-  $('.qx-bk',t).addEventListener('click',function(){ t.remove(); });
-  $('.qx-skip',t).addEventListener('click',function(){ t.remove(); var tab=$('.cnav .qseg.cpro-b')||D.querySelectorAll('.cnav .qseg')[2]; if(tab)tab.click(); setTimeout(function(){ try{ if(window.QTrack)window.QTrack('history'); }catch(e){} },800); }); }
+ function tasks(){ if($('.qx-tasks'))return; var empty=(MODE==='empty'), t=el('div','qx-tmp qx-tasks');
+    var row=function(x){ return '<li><div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'+(x[2]?'<em class="qx-st'+(x[3]?' '+x[3]:'')+'">'+x[2]+'</em>':'')+'</li>'; };
+    var list=function(rows){ return '<ul class="qx-w">'+rows.map(row).join('')+'</ul>'; };
+    var grp=function(n,inner){ return '<p class="qx-gl">'+n+'</p><div class="qx-g">'+inner+'</div>'; };
+    var head='<div class="qx-bk qx-glass" role="button" aria-label="חזרה"><svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg></div><div class="qx-top"><h1>משימות</h1></div>';
+    if(empty){ t.innerHTML=head+'<p class="qx-none">עוד אין משימות. כל מה שתבקש מבונד יופיע כאן.</p>'; }
+    else {
+      var need=window.QXFL?'':grp('מחכה לך','<div class="qx-w qx-need"><div class="qx-nr"><b>הטיסה לאתונה</b><span>חמישי 06:40 · ₪412</span></div><div class="qx-acts"><span class="qx-sv" role="button" data-qa="ok">לאשר</span><span class="qx-later" role="button" data-qa="no">לא עכשיו</span></div></div>');
+      var hold=[['מקום בטיסה לליסבון','שמור עד הערב','בטיפול','go'],['מחיר הטיסה לליסבון','אעדכן כשיירד מתחת ל־₪1,000','עוקב'],['ת״א 125','אעדכן אם יירד ב־3%','עוקב'],['קניות שבועיות','כל חמישי 17:00 · עד ₪600','קבוע'],['בריף בוקר','ראשון עד חמישי 07:30','קבוע']];
+      if(window.QXFL)hold.unshift(['הטיסה לאתונה','מזמין עכשיו','בטיפול','go']);
+      var done=[['תור לרופא שיניים','נקבע לחמישי 16:30'],['השיחה של 14:00','עברה למחר'],['הפרחים לנועה','הוזמנו, יגיעו בשישי עד 11:00']];
+      var hist=[['אתמול',[['חשבון החשמל','שולם · ₪418'],['היוגה של שלישי','עברה לרביעי'],['אינסטלטור','נקבע לרביעי 10:00']]],['השבוע',[['4 חשבונות','שולמו בזמן · ₪1,240'],['2 תורים','הוזזו בלי עמלות'],['הקניות הקבועות','הוזמנו לחמישי']]]];
+      t.innerHTML=head+need+grp('בונד מחזיק',list(hold))+grp('בוצע היום',list(done))
+        +'<p class="qx-gl"></p><div class="qx-g"><ul class="qx-w"><li class="qx-all" role="button" aria-expanded="false"><div><b>כל מה שבונד עשה</b></div><svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg></li></ul><div class="qx-hist" hidden>'+hist.map(function(h){ return '<p class="qx-hd">'+h[0]+'</p><ul class="qx-w">'+h[1].map(row).join('')+'</ul>'; }).join('')+'</div></div>';
+    }
+    W.appendChild(t); requestAnimationFrame(function(){ t.classList.add('on'); });
+    $('.qx-bk',t).addEventListener('click',function(){ t.remove(); });
+    t.addEventListener('click',function(e){ var a=e.target.closest('[data-qa]'), all=e.target.closest('.qx-all');
+      if(all){ var h=$('.qx-hist',t), open=h.hasAttribute('hidden'); if(open)h.removeAttribute('hidden'); else h.setAttribute('hidden',''); all.setAttribute('aria-expanded',open?'true':'false'); all.classList.toggle('open',open); if(open)setTimeout(function(){ try{ t.scrollTo({top:t.scrollHeight,behavior:'smooth'}); }catch(x){} },60); return; }
+      if(!a)return; var box=a.closest('.qx-need'), acts=$('.qx-acts',box);
+      if(a.getAttribute('data-qa')==='no'){ var g=box.closest('.qx-g'), l=g.previousElementSibling; g.remove(); if(l)l.remove(); return; }
+      acts.innerHTML='<span class="qx-fid"><i><u></u></i><span>Face ID</span></span>';
+      try{ $('.qx-fid i',acts).animate([{transform:'scale(1)'},{transform:'scale(.84)'}],{duration:550,iterations:2,direction:'alternate',easing:'ease-in-out'}); }catch(x){}
+      setTimeout(function(){ window.QXFL=1; t.remove(); tasks(); tasksBtn(); },1180); }); }
 
- /* no network: nothing is lost. One capsule, one line from Bond. */
+  /* no network: nothing is lost. One capsule, one line from Bond. */
  function sNet(){ voiceTab(); if(!D.documentElement.classList.contains('qtap9')){ D.documentElement.classList.add('qtap9'); TAP=true; }
   later(function(){ G=geo(); var cap=$('.qcap'); if(cap)cap.style.opacity='0';
    var p=el('div','qx-tmp qx-net qx-glass','<i></i><span>אין רשת</span>'); W.appendChild(p); requestAnimationFrame(function(){ p.classList.add('on'); });
@@ -211,7 +226,9 @@
    },true);
   },900); }
 /* qx-chip-watch: the modes button shows only on the Voice screen or while one of its scenes is open; the payment ceiling field grows with its number */
-  setInterval(function(){ try{ if(MODE!=='demo'&&chip){ var sc=!!D.querySelector('.qx-tmp'), e=D.elementFromPoint(innerWidth/2,innerHeight*0.42), v=!!(e&&e.closest&&e.closest('.qhero')); chip.style.display=(sc||v||home.classList.contains('on'))?'':'none'; }
+  setInterval(function(){ try{ if(MODE!=='demo'&&chip){ var sc=!!D.querySelector('.qx-tmp:not(.qx-tasks)')&&!D.querySelector('.qx-tasks'), e=D.elementFromPoint(innerWidth/2,innerHeight*0.42), v=!!(e&&e.closest&&e.closest('.qhero')); chip.style.display=(sc||v||home.classList.contains('on'))?'':'none'; }
+    [].forEach.call(D.querySelectorAll('#td .td-b.ok'),function(n){ if(n.__sv)return; n.__sv=1; var z=n.style; z.setProperty('background','linear-gradient(156deg,rgba(255,255,255,.9),rgba(255,255,255,.44) 56%,rgba(248,251,255,.7))','important'); z.setProperty('color','rgb(25,33,44)','important'); z.setProperty('box-shadow','inset 0 1px .6px #fff,inset 0 0 0 .6px rgba(255,255,255,.867),0 5px 16px -6px rgba(50,69,94,.26),0 1px 3px rgba(50,69,94,.055)','important'); z.setProperty('border-radius','32px','important'); });
+    [].forEach.call(D.querySelectorAll('.cwl i'),function(n){ if(n.__sv)return; var k=getComputedStyle(n).backgroundColor.match(/[\d.]+/g); if(k&&k.length>=3&&(+k[0]+ +k[1]+ +k[2])/3<70&&(k[3]===undefined||+k[3]>.5)&&n.textContent.trim()){ n.__sv=1; n.classList.add('qx-svs'); } });
     var b9=D.getElementById('b2'), sr=b9&&b9.shadowRoot; if(sr)[].forEach.call(sr.querySelectorAll('[data-vcapi]'),function(n){ n.style.width=(String(n.value||'').length+0.5)+'ch'; }); }catch(x){} },400);
 /* qx-tap-watch: remember the control that was touched (the iPhone gives no focus to a tapped button), keep the page from sliding when a field takes focus, soften what scrolls under the clock, and a few fixes inside the Bond pages */
   D.addEventListener('pointerdown',function(e){ try{ var p=e.composedPath?e.composedPath():[e.target]; for(var i=0;i<p.length&&i<9;i++){ var n=p[i]; if(n&&n.nodeType===1&&n.matches&&n.matches('button,[role="button"],[role="switch"],.pb,[data-bdp],[data-dg],[data-pl],[data-b],li[tabindex]')){ window.QTAP9={el:n,t:Date.now()}; break; } } }catch(x){} },true);

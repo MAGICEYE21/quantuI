@@ -211,6 +211,12 @@ rep("function mdLabel(){return MODES[choice8()][2]+(pendingLevel8?levelText8(' �
 rep("'<div class=\"onceNote8\">'+levelText8('For this request only','לבקשה הזאת בלבד')+' · '+levelText8('Default','ברירת המחדל')+' '+MODES[mode()][2]+'</div>'","'<div class=\"onceNote8\">'+levelText8('This task only. The default is in Settings.','רק למשימה הזאת. הקבוע בהגדרות.')+'</div>'",1)
 rep("'</b><span>'+MODES[k][1]+'</span><i></i></button>'; }).join('');", "'</b><span>'+levelText8({adv:'The last press is yours.',ask:'Then does it.',act:'Tells you right after.'}[k],{adv:'הלחיצה האחרונה שלך.',ask:'ואז מבצע.',act:'ומעדכן מיד אחרי.'}[k])+'</span><i></i></button>'; }).join('');",1)
 
+
+# ---- Roi, 20 Dec 20:25: plain words in the calendar
+rep('"Standup, 20 min": "סטנדאפ, 20 דק׳"','"Standup, 20 min": "פגישת צוות, 20 דקות"')
+rep('"Standup": "סטנדאפ"','"Standup": "פגישת צוות"')
+rep('"in 20 min": "בעוד 20 דק׳"','"in 20 min": "בעוד 20 דקות"')
+
 # ---- first layer of copy (Hebrew and English)
 LINES=[("Your week in Bond’s calendar.","השבוע שלך ביומן של בונד.","Holds your week. Books, moves, and keeps time free.","מחזיק לך את השבוע. קובע, מזיז ושומר לך זמן פנוי."),
  ("Syncs your watch. Plans your week.","מתחבר לשעון שלך. מתכנן לך את השבוע.","Reads your body from your watch. Builds the week around it.","קורא את הגוף שלך מהשעון. בונה את השבוע סביבו."),
