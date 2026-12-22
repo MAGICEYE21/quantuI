@@ -174,3 +174,5 @@ html body .btc-sheet.d4 .d4-sources{display:flex!important;gap:10px!important}
 html body .btc-sheet.d4 .d4-sources>button{flex:1 1 auto!important;flex-direction:row!important;gap:9px!important;min-height:52px!important;padding:8px 12px!important;border-radius:26px!important;font-size:15px!important;white-space:nowrap}
 html body .btc-sheet.d4 .d4-sources .d4-phone,html body .btc-sheet.d4 .d4-sources .d4-stack{zoom:.5}
 html body .btc-sheet.d4 .d4-sources .d4-phone{width:27px}
+html body .btc-sheet.d4 .d4-sources>button>span:last-child{white-space:nowrap!important}
+@media (max-width:372px){html body .btc-sheet.d4 .d4-sources{gap:8px!important}html body .btc-sheet.d4 .d4-sources>button{padding:8px 8px!important;gap:6px!important;font-size:14px!important}html body .btc-sheet.d4 .d4-sources .d4-stack{zoom:.44}}
