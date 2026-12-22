@@ -168,3 +168,9 @@ html:root:root body #ch2 .chatlog .cb.oxc .oxr{display:grid!important;grid-templ
 html:root:root body #ch2 .chatlog .cb.oxc .oxr>span{grid-column:1;display:flex!important;align-items:baseline;gap:10px;white-space:nowrap;font-size:14px!important;line-height:1.3!important}
 html:root:root body #ch2 .chatlog .cb.oxc .oxr>span small{flex:none;display:block;width:62px;margin:0!important;font-size:13px!important;color:rgba(24,21,15,.52)!important}
 html:root:root body #ch2 .chatlog .cb.oxc .oxr>b{grid-column:2;grid-row:1 / span 2;align-self:end;margin:0!important}
+
+/* the files sheet (Roi, 20 Dec 21:35 and 22 Dec): the same sheet and the same two tiles with their own drawings, at the size of the sheet's own small button instead of two large squares */
+html body .btc-sheet.d4 .d4-sources{display:flex!important;gap:10px!important}
+html body .btc-sheet.d4 .d4-sources>button{flex:1 1 auto!important;flex-direction:row!important;gap:9px!important;min-height:52px!important;padding:8px 12px!important;border-radius:26px!important;font-size:15px!important;white-space:nowrap}
+html body .btc-sheet.d4 .d4-sources .d4-phone,html body .btc-sheet.d4 .d4-sources .d4-stack{zoom:.5}
+html body .btc-sheet.d4 .d4-sources .d4-phone{width:27px}

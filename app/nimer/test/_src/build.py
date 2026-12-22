@@ -243,9 +243,7 @@ sub(r"""\+'<div class="vst lk" aria-hidden="true" style="height:226px"><div clas
 rep("i?bxT('Travel','נסיעות'):bxT('Everyday','יומיומי')","'DANI LEVI'",1)
 # the month that ended can be shown on the plan page
 rep("function capacity8(p){return 1+(p.packs8||0)/5}","function capacity8(p){return 1+(p.packs8||0)/5}  window.QXPLAN=function(o){ var p=pln(); if(o===undefined){ var c={}; Object.keys(p).forEach(function(k){ c[k]=p[k]; }); return c; } Object.keys(p).forEach(function(k){ delete p[k]; }); Object.keys(o).forEach(function(k){ p[k]=o[k]; }); };",1)
-# files: the two sources sit in the small menu itself, so the sheet with the two large tiles is never needed
-sub(r"function sources\(\)\{\s*const el=pl\(lang\('Files','קבצים'\),","function sources(){ const s9=window.QSRC9;window.QSRC9=null;if(s9==='dev'){local('',cb);return}if(s9==='lib'){library();return}\n     const el=pl(lang('Files','קבצים'),",1)
-rep("""lang('From this device','בחירה מהמכשיר')+'</button>',sources);""","""lang('From this device','בחירה מהמכשיר')+'</button>',null);""",1)
+# files (Roi, 22 Dec): the plus menu and the files sheet are the app's own again: one 'Files' entry, then the sheet with its two tiles, then the list with its way back. Only the tiles' size changes, in layer.css
 rep('"Electricity, October": "חשמל, אוקטובר"','"Electricity, October": "חשמל, אוקטובר", "Water, Sep–Oct": "מים, ספטמבר ואוקטובר"')
 
 # the profile: the name is plain text, and the note about the demo leaves the page
@@ -289,8 +287,12 @@ if MODE=='empty':
     # an empty account: a chosen circle shows its place on the board without sample content, and no sample line from Bond under the board
     rep("function part(d,c){ var hd=","function part(d,c){ if(window.QE9&&QE9.off(d.k))return QE9.part(d,c); var hd=",1)
     rep("if(s.length>1)h+='<div class=\"part\"><div class=\"bond\">","if(s.length>1&&!(window.QE9&&QE9.off(d.k)))h+='<div class=\"part\"><div class=\"bond\">",1)
+    # an empty account has no past conversation: after sign-in Messages holds only Bond's first lines
+    rep("function homeSeed(){ if(S.hv!==2&&!S.th&&!S.wm){ S.h=null; S.hv=2; } if(S.h)return; S.h=[","function homeSeed(){ if(S.hv!==2&&!S.th&&!S.wm){ S.h=null; S.hv=2; } if(S.h)return; if(!S.th&&!S.wm){ S.h=[]; return; } S.h=[",1)
     rep("const goals=[","const goals=window.QE9G=[",1)
     sub(r"window\.render=function\(keep\)\{\s*if\(S\.scr==='lens'\)return;","window.render=function(keep){ if(window.QE9G&&!window.QE9Gd){window.QE9Gd=1;window.QE9G.length=0} if(S.scr==='lens')return;",1)
+# ---- final pass, 21 Dec: one line on the home page was left in English
+rep('"Morning brief": "בריף בוקר",','"Morning brief": "בריף בוקר", "₪2,140 of ₪2,800 this month": "₪2,140 מתוך ₪2,800 החודש",')
 # ---- Roi, 21 Dec 01:08: circles of one kind share one shape. Yoga had the days of the week; Pilates and training now have them too
 rep('"when": "Fri 08:30", "act": "Confirm",','"when": "Fri 08:30", "act": "Confirm", "week": [0, 0, 0, 0, 0, 2, 0],',1)
 rep('"when": "Sun 06:30", "act": "Move",','"when": "Sun 06:30", "act": "Move", "week": [2, 0, 0, 0, 0, 0, 0],',1)
